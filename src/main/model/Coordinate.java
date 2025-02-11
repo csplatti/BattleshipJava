@@ -9,7 +9,8 @@ public class Coordinate {
     // MODIFIES: this
     // EFFECTS: initializes a coordinate with specified x and y coordinates
     public Coordinate(int x, int y) {
-        // stub
+        this.x = x;
+        this.y = y;
     }
 
     // REQUIRES: 0 <= c.getX() <= MAX_AXIS_DISTANCE, 
@@ -19,7 +20,11 @@ public class Coordinate {
     //          the provided coordinate point with which it shares
     //          a vertical or horizontal axis
     public int getAxisParallelDistance(Coordinate c) {
-        return 0; //stub
+        if (this.x == c.getX()) {
+            return Math.abs(this.y - c.getY());
+        } else {
+            return Math.abs(this.x - c.getX());
+        }
     }
 
     public int getX() {
