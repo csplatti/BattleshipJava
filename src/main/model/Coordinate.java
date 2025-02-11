@@ -6,7 +6,7 @@ public class Coordinate {
     private int y;
 
     // REQUIRES: 0 <= x <= MAX_AXIS_DISTANCE, 0 <= y <= MAX_AXIS_DISTANCE
-    // MODIFIES: x, y
+    // MODIFIES: this
     // EFFECTS: initializes a coordinate with specified x and y coordinates
     public Coordinate(int x, int y) {
         // stub
