@@ -1,0 +1,40 @@
+package model;
+
+public class Coordinate {
+    private static final int MAX_AXIS_DISTANCE = 10;
+    private int x;
+    private int y;
+
+    // REQUIRES: 0 <= x <= MAX_AXIS_DISTANCE, 0 <= y <= MAX_AXIS_DISTANCE
+    // MODIFIES: x, y
+    // EFFECTS: initializes a coordinate with specified x and y coordinates
+    public Coordinate(int x, int y) {
+        // stub
+    }
+
+    // REQUIRES: 0 <= c.getX() <= MAX_AXIS_DISTANCE, 
+    //           0 <= c.getY() <= MAX_AXIS_DISTANCE
+    //           c.getX() == this.x OR c.getY() = this.y
+    // EFFECTS: Returns distance between this coordinate point and
+    //          the provided coordinate point with which it shares
+    //          a vertical or horizontal axis
+    public int getAxisParallelDistance(Coordinate c) {
+        return 0; //stub
+    }
+
+    public int getX() {
+        return this.x;
+    }
+
+    public int getY() {
+        return this.y;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+}
