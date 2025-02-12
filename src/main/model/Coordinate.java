@@ -29,10 +29,15 @@ public class Coordinate {
         }
     }
 
-    // TODO: implement this method
     // EFFECTS: returns true if all coordinate points in the list are colinear and parallel to the x or y axis
     public static boolean colinearAndParallelToAxis(ArrayList<Coordinate> coords) {
-        return true; // stub
+        Coordinate lastCoord = coords.get(0);
+        for (int i = 1; i < coords.size(); i++) {
+            if (!(coords.get(i).getX() == lastCoord.getX() || coords.get(i).getY() == lastCoord.getY())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public int getX() {
