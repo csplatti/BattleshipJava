@@ -21,15 +21,14 @@ public class TestShip {
     ArrayList<Coordinate> shipOneCoordList;
     ArrayList<Coordinate> shipTwoCoordList;
 
- 
     @BeforeEach
     void runBefore() {
         p11 = new Coordinate(5, 3);
         p12 = new Coordinate(5, 4);
         p13 = new Coordinate(5, 5);
 
-        p21 = new Coordinate (9, 8);
-        p21 = new Coordinate (10, 8);
+        p21 = new Coordinate(9, 8);
+        p21 = new Coordinate(10, 8);
 
         shipOneCoordList = new ArrayList<Coordinate>();
         shipOneCoordList.add(p11);
@@ -49,13 +48,13 @@ public class TestShip {
         assertEquals("destroyer", testShip1.getName());
         assertEquals("short", testShip2.getName());
 
-        assertEquals(3, testShip1.getCoords().size());
-        assertEquals(2, testShip2.getCoords().size());
+        assertEquals(3, testShip1.getOccupiedSquares().size());
+        assertEquals(2, testShip2.getOccupiedSquares().size());
     }
 
     @Test
     void moveShipParallelOrientation() {
-        assertEquals(shipOneCoordList, testShip1.getCoords());
+        assertEquals(shipOneCoordList, testShip1.getOccupiedSquares());
 
         Coordinate c1 = new Coordinate(3, 1);
         Coordinate c2 = new Coordinate(3, 2);
@@ -68,12 +67,12 @@ public class TestShip {
 
         testShip1.moveShip(newCoords);
 
-        assertEquals(newCoords, testShip1.getCoords());
+        assertEquals(newCoords, testShip1.getOccupiedSquares());
     }
 
-    @Test 
+    @Test
     void moveShipPerpindicularOrientation() {
-        assertEquals(shipTwoCoordList, testShip2.getCoords());
+        assertEquals(shipTwoCoordList, testShip2.getOccupiedSquares());
 
         Coordinate c1 = new Coordinate(5, 1);
         Coordinate c2 = new Coordinate(5, 2);
@@ -84,7 +83,7 @@ public class TestShip {
 
         testShip2.moveShip(newCoords);
 
-        assertEquals(newCoords, testShip2.getCoords());
+        assertEquals(newCoords, testShip2.getOccupiedSquares());
     }
 
 }
