@@ -2,6 +2,8 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -42,5 +44,53 @@ public class TestCoordinate {
     @Test
     void testZeroDistanceSamePoint() {
         assertEquals(0, testCoord2.getAxisParallelDistance(testCoord2));
+    }
+
+    @Test
+    void testColinearAndParallelToAxisTrueYAxis() {
+        ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
+
+        coords.add(new Coordinate(5, 10));
+        coords.add(new Coordinate(3, 10));
+        coords.add(new Coordinate(7, 10));
+        coords.add(new Coordinate(8, 10));
+
+        assertTrue(Coordinate.colinearAndParallelToAxis(coords));
+    }
+
+    @Test
+    void testColinearAndParallelToAxisTrueXAxis() {
+        ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
+
+        coords.add(new Coordinate(1, 3));
+        coords.add(new Coordinate(1, 9));
+        coords.add(new Coordinate(1, 4));
+        coords.add(new Coordinate(1, 1));
+
+        assertTrue(Coordinate.colinearAndParallelToAxis(coords));
+    }
+
+    @Test
+    void testColinearAndParallelToAxisFalseButColinear() {
+        ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
+
+        coords.add(new Coordinate(1, 1));
+        coords.add(new Coordinate(2, 2));
+        coords.add(new Coordinate(3, 3));
+        coords.add(new Coordinate(4, 4));
+
+        assertFalse(Coordinate.colinearAndParallelToAxis(coords));
+    }
+
+    @Test
+    void testColinearAndParallelToAxisFalseNotColinear() {
+        ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
+
+        coords.add(new Coordinate(3, 8));
+        coords.add(new Coordinate(1, 1));
+        coords.add(new Coordinate(9, 1));
+        coords.add(new Coordinate(0, 9));
+
+        assertFalse(Coordinate.colinearAndParallelToAxis(coords));
     }
 }
