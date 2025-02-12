@@ -13,6 +13,7 @@ public class Ship {
 
     // REQUIRES: newCoords.size() = coords.size() && all c in newCoords must be consecutive and parallel to an axis
     // MODIFIES: this
+    // EFFECTS: changes the ship's coordinates to a new set of coordinates, effectively moving the ship
     // TODO: how should i approach the idea that ship sizes should not change when they are being moved?
     public void moveShip(ArrayList<Coordinate> newCoords) {
         // stub
