@@ -20,7 +20,7 @@ public abstract class Board {
     //          - returns true if the piece is placed successfully
     //          - returns false if the place cannot be placed there
     //            - will be different depending on which of subclass the board takes on
-    public boolean placePieceAtCoord(Coordinate c, Integer p) {
+    public boolean placePieceAtCoord(Coordinate c, GamePiece p) {
         return false; //stub
     }
 
