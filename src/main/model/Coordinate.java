@@ -1,5 +1,7 @@
 package model;
 
+import java.util.ArrayList;
+
 public class Coordinate {
     private static final int MAX_AXIS_DISTANCE = 10;
     private int x;
@@ -25,6 +27,12 @@ public class Coordinate {
         } else {
             return Math.abs(this.x - c.getX());
         }
+    }
+
+    // TODO: implement this method
+    // EFFECTS: returns true if all coordinate points in the list are colinear and parallel to the x or y axis
+    public static boolean colinearAndParallelToAxis(ArrayList<Coordinate> coords) {
+        return true; // stub
     }
 
     public int getX() {
