@@ -5,7 +5,7 @@ import java.util.ArrayList;
 // board for player's own ships and opponent's attack markers
 public class PlayerShipBoard extends Board {
 
-    // constructs an empty board with no ships
+    // constructs an board with ships in positions specified in default shiplist
     public PlayerShipBoard() {
         // stub
     }
@@ -18,11 +18,16 @@ public class PlayerShipBoard extends Board {
         return false; // stub
     }
 
-    // REQUIRES: !boardLocked
+    // REQUIRES: shipList MUST contain ONE AND ONLY ONE ship with the name shipName
     // MODIFIES: this
-    // EFFECTS: places SHIP game piece on all squares occupied by ships in shipList
-    public void setupShips() {
+    // EFFECTS: changes the ship in shipList with shipName's coordinates/occupied squares
+    public void moveShip(String shipName, ArrayList<Coordinate> newCoords) {
         // stub
+    }
+
+    // EFFECTS: returns arraylist of all ships in shipList which have been sunk
+    public ArrayList<Ship> getSunkShips() {
+        return new ArrayList<Ship>(); //stub
     }
 
     // EFFECTS: returns true if all ships in shipList have been sunk
