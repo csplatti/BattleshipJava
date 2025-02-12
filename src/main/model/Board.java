@@ -7,16 +7,11 @@ import java.util.ArrayList;
 //  - player's board to keep track of attacks on opponent
 public abstract class Board {
     protected static final int MAX_BOARD_SIZE = 10;
-    protected ArrayList<ArrayList<Integer>> boardArray;
+    protected ArrayList<ArrayList<GamePiece>> boardArray;
 
     // EFFECTS: creates an empty new board
     public Board() {
         // stub
-    }
-
-    // EFFECTS: returns the piece on the board at coordinate c
-    public Integer checkPieceAtCoord(Coordinate c) {
-        return 0; // stub
     }
 
     // REQUIRES: 0 <= p <= 2 //TODO: ask TA how I should represent the different game pieces
@@ -27,6 +22,16 @@ public abstract class Board {
     //            - will be different depending on which of subclass the board takes on
     public boolean placePieceAtCoord(Coordinate c, Integer p) {
         return false; //stub
+    }
+
+    // EFFECTS: returns the piece on the board at coordinate c
+    public GamePiece getPieceAtCoord(Coordinate c) {
+        return GamePiece.EMPTY; // stub
+    }
+
+    // EFFECTS: returns boardArray
+    public ArrayList<ArrayList<GamePiece>> getGameArray() {
+        return boardArray;
     }
 
 }
