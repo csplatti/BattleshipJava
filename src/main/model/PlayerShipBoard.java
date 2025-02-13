@@ -26,7 +26,7 @@ public class PlayerShipBoard extends Board {
         return false; //stub
     }
 
-    // EFFECTS: returns arraylist of all ships in shipList which have been sunk
+    // EFFECTS: returns arraylist of all sunk ships in the order they were sunk
     public ArrayList<Ship> getSunkShips() {
         return new ArrayList<Ship>(); //stub
     }
