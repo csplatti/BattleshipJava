@@ -33,6 +33,7 @@ public class TestPlayerShipBoard {
         // TODO: make sure that the .equals() compares by value and not reference
         assertTrue(defaultGameBoard.equals(testPlayerShipBoard.getGameArray()));
         assertTrue(defaultShipList.equals(testPlayerShipBoard.getRemainingShips()));
+        assertTrue(testPlayerShipBoard.getSunkShips().isEmpty());
     }
 
     //placePieceAtCoord tests
