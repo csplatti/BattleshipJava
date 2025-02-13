@@ -20,14 +20,20 @@ public class PlayerShipBoard extends Board {
 
     // REQUIRES: shipList MUST contain ONE AND ONLY ONE ship with the name shipName
     // MODIFIES: this
-    // EFFECTS: changes the ship in shipList with shipName's coordinates/occupied squares
-    public void moveShip(String shipName, ArrayList<Coordinate> newCoords) {
-        // stub
+    // EFFECTS: changes the ship in shipList with shipName's coordinates/occupied squares.
+    //           - returns true if the ship is moved successfully, false otherwise
+    public boolean moveShip(String shipName, ArrayList<Coordinate> newCoords) {
+        return false; //stub
     }
 
     // EFFECTS: returns arraylist of all ships in shipList which have been sunk
     public ArrayList<Ship> getSunkShips() {
         return new ArrayList<Ship>(); //stub
+    }
+
+    // EFFECTS: returns shipList
+    public ArrayList<Ship> getShipList() {
+        return new ArrayList<Ship>();
     }
 
     // EFFECTS: returns true if all ships in shipList have been sunk
