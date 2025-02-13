@@ -298,11 +298,11 @@ public class TestPlayerShipBoard {
 
     // Setup Methods
     void initShips() {
-        initCarrierShip();
-        initCruiserShip();
         initDestroyerShip();
-        initSubmarineShip();
         initBattleshipShip();
+        initCruiserShip();
+        initCarrierShip();
+        initSubmarineShip();
     }
 
     void initCarrierShip() {
