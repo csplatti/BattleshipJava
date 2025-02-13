@@ -31,8 +31,8 @@ public class PlayerShipBoard extends Board {
         return new ArrayList<Ship>(); //stub
     }
 
-    // EFFECTS: returns shipList
-    public ArrayList<Ship> getShipList() {
+    // EFFECTS: returns all ships that have not been sunk
+    public ArrayList<Ship> getRemainingShips() {
         return new ArrayList<Ship>();
     }
 
