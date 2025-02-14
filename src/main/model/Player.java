@@ -12,7 +12,6 @@ public class Player {
     // EFFECTS: Initializes a player with 
     //          - default PlayerAttackBoard
     //          - default PlayerShipBoard 
-    //          - 0 ships sunk
     //          - given name
     public Player(String name) {
         // stub TODO:
@@ -21,7 +20,7 @@ public class Player {
     // MODIFIES: this, opp
     // EFFECTS: attacks the opposing player at coordinate c
     //           - returns true if the attack is a hit, adding a hit marker at coordinate c to
-    //          this.attackBoard, the opponents PlayerShipBoard, and increments numShipsSunk
+    //          this.attackBoard and the opponents PlayerShipBoard
     //           - returns false if the attack is a miss, adding MISS to this.attackboard and
     //          the opponent'ss PlayerShipBoard at coordinate c
     public boolean attackOpponent(Player opp, Coordinate c) {
@@ -54,6 +53,16 @@ public class Player {
     // EFFECTS: returns the player's ships that have been sunk (i.e. shipBoard.getSunkShips())
     public ArrayList<Ship> getShipsSunk() {
         return new ArrayList<Ship>(); // stub TODO:
+    }
+
+    // EFFECTS: returns the player's ship board
+    public PlayerShipBoard getShipBoard() {
+        return new PlayerShipBoard(); // stub TODO:
+    }
+
+    // EFFECTS: returns the player's attack board
+    public PlayerAttackBoard getAttackBoard() {
+        return new PlayerAttackBoard(); // stub TODO:
     }
 
 }
