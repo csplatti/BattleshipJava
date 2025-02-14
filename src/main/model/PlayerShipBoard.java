@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 // board for player's own ships and opponent's attack markers
 public class PlayerShipBoard extends Board {
-    private static final int NUM_DEFAULT_SHIPS = 5;
+    public static final int NUM_DEFAULT_SHIPS = 5;
     private ArrayList<Ship> sunkShips;
     private ArrayList<Ship> remainingShips;
 
