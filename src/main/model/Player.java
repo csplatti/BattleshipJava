@@ -55,6 +55,11 @@ public class Player {
         return new ArrayList<Ship>(); // stub TODO:
     }
 
+    // EFFECTS: returns the player's remaining/unsunk ships (i.e. shipBoard.getRemainingShips())
+    public ArrayList<Ship> getRemainingShips() {
+        return new ArrayList<Ship>(); // stub TODO:
+    }
+
     // EFFECTS: returns the player's ship board
     public PlayerShipBoard getShipBoard() {
         return new PlayerShipBoard(); // stub TODO:
