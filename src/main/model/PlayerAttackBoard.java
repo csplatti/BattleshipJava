@@ -7,7 +7,7 @@ public class PlayerAttackBoard extends Board {
 
     // EFFECTS: creates an emtpy PlayerAttackBoard
     public PlayerAttackBoard() {
-        // stub
+        super();
     }
 
 
@@ -19,14 +19,17 @@ public class PlayerAttackBoard extends Board {
     //          - otherwise returns false
     @Override
     public boolean placePieceAtCoord(Coordinate c, GamePiece p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'placePieceAtCoord'");
+        if (getPieceAtCoord(c).equals(GamePiece.EMPTY)) {
+            boardArray.get(c.getY()).set(c.getX(), p);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     // EFFECTS: returns the gamePiece at coordinate c on playerAttackBoard
     public GamePiece getPieceAtCoord(Coordinate c) {
-        return GamePiece.EMPTY;
+        return boardArray.get(c.getY()).get(c.getX());
     }
-    
 
 }
