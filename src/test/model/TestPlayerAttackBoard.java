@@ -1,11 +1,11 @@
 package model;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import java.util.ArrayList;
 
-import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 public class TestPlayerAttackBoard {
     PlayerAttackBoard testPlayerAttackBoard;
