@@ -37,7 +37,24 @@ public class Ship {
     // EFFECTS: produces true if the values in all fields of ship s 
     //          are equal to all of those in this ship
     public boolean equalsShip(Ship s) {
-        return false; // stub
+        if (!this.name.equals(s.getName())) {
+            return false;
+        }
+
+        for (Coordinate thisCoord : this.occupiedSquares) {
+            boolean match = false;
+            for (Coordinate paramCoord : s.getOccupiedSquares()) {
+                if (thisCoord.equalsCoord(paramCoord)) {
+                    match = true;
+                }
+            }
+
+            if (!match) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
 }
