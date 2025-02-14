@@ -18,7 +18,7 @@ public class TestPlayer {
     PlayerAttackBoard defaultAttackBoard = new PlayerAttackBoard();
 
     ArrayList<ArrayList<GamePiece>> defaultShipBoardArray = defaultShipBoard.getGameArray();
-    ArrayList<ArrayList<GamePiece>> defaultAttackBoardArray = defaultShipBoard.getGameArray();
+    ArrayList<ArrayList<GamePiece>> defaultAttackBoardArray = defaultAttackBoard.getGameArray();
     private Coordinate c;
 
 
@@ -39,8 +39,8 @@ public class TestPlayer {
 
         // check that player attackBoard is equal to expected default
         for (int i = 0; i < playerOneAttackBoard.size(); i++) {
-            for (int j = 0; j < playerOneAttackBoard.get(i).size(); i++) {
-                assertEquals(playerOneAttackBoard.get(i).get(j), defaultAttackBoardArray.get(i).get(j));
+            for (int j = 0; j < playerOneAttackBoard.get(i).size(); j++) {
+                assertEquals(defaultAttackBoardArray.get(i).get(j), playerOneAttackBoard.get(i).get(j));
             }
         }
 
@@ -49,7 +49,7 @@ public class TestPlayer {
 
         // check that player shipBoard is equal to expected default
         for (int i = 0; i < playerOneShipBoard.size(); i++) {
-            for (int j = 0; j < playerOneShipBoard.get(i).size(); i++) {
+            for (int j = 0; j < playerOneShipBoard.get(i).size(); j++) {
                 assertEquals(playerOneShipBoard.get(i).get(j), defaultShipBoardArray.get(i).get(j));
             }
         }
