@@ -29,6 +29,11 @@ public class Coordinate {
         }
     }
 
+    // EFFECTS: return true if c.getX() == this.x && c.getY() == this.y
+    public boolean equalsCoord(Coordinate c) {
+        return false; //stub
+    }
+
     // EFFECTS: returns true if all coordinate points in the list are colinear and parallel to the x or y axis
     public static boolean colinearAndParallelToAxis(ArrayList<Coordinate> coords) {
         Coordinate lastCoord = coords.get(0);
