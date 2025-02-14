@@ -11,27 +11,38 @@ public abstract class Board {
 
     // EFFECTS: creates an empty new board
     public Board() {
-        // stub
+        boardArray = new ArrayList<ArrayList<GamePiece>>();
+        fillDefaultGameBoard();
     }
 
-    // REQUIRES: 0 <= p <= 2 //TODO: ask TA how I should represent the different game pieces
     // MODIFIES: this
     // EFFECTS: places the game piece p at the specified coordinate
     //          - returns true if the piece is placed successfully
     //          - returns false if the place cannot be placed there
     //            - will be different depending on which of subclass the board takes on
-    public boolean placePieceAtCoord(Coordinate c, GamePiece p) {
-        return false; //stub
-    }
+    public abstract boolean placePieceAtCoord(Coordinate c, GamePiece p);
 
     // EFFECTS: returns the piece on the board at coordinate c
     public GamePiece getPieceAtCoord(Coordinate c) {
-        return GamePiece.EMPTY; // stub
+        return boardArray.get(c.getY()).get(c.getX()); // stub
     }
 
     // EFFECTS: returns boardArray
     public ArrayList<ArrayList<GamePiece>> getGameArray() {
         return boardArray;
+    }
+
+    // helpers
+    void fillDefaultGameBoard() {
+        boardArray = new ArrayList<ArrayList<GamePiece>>();
+
+        for (int i = 0; i < MAX_BOARD_SIZE; i++) {
+            ArrayList<GamePiece> nextRow = new ArrayList<GamePiece>();
+            for (int j = 0; j < MAX_BOARD_SIZE; j++) {
+                nextRow.add(GamePiece.EMPTY);
+            }
+            boardArray.add(nextRow);
+        }
     }
 
 }
