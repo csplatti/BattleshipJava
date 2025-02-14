@@ -8,13 +8,18 @@ import java.util.ArrayList;
 //  - ship board
 //  - number of ships sunk
 public class Player {
+    PlayerAttackBoard attackBoard;
+    PlayerShipBoard shipBoard;
+    String name;
 
     // EFFECTS: Initializes a player with 
     //          - default PlayerAttackBoard
     //          - default PlayerShipBoard 
     //          - given name
     public Player(String name) {
-        // stub TODO:
+        attackBoard = new PlayerAttackBoard();
+        shipBoard = new PlayerShipBoard();
+        this.name = name;
     }
 
     // MODIFIES: this, opp
@@ -24,50 +29,74 @@ public class Player {
     //           - returns false if the attack is a miss, adding MISS to this.attackboard and
     //          the opponent'ss PlayerShipBoard at coordinate c
     public boolean attackOpponent(Player opp, Coordinate c) {
-        return false; // stub TODO:
+        boolean attackHit = opp.receiveAttack(c);
+        if (attackHit) { //attack is a hit
+            this.attackBoard.placePieceAtCoord(c, GamePiece.HIT);
+            return true;
+        } else { // attack is not a hit
+            this.attackBoard.placePieceAtCoord(c, GamePiece.MISS);
+            return false;
+        }
     }
 
+    // REQUIRE: shipBoard.getPieceAtCoord(c) is equal to GamePiece.SHIP OR GamePiece.EMPTY
     // MODIFIES: this
     // EFFECTS: returns true if there is a ship at coordinate c and changes the square to HIT
     //          returns false otherwise and places MISS at coordinate c
     public boolean receiveAttack(Coordinate c) {
-        return false; // stub TODO:
+        return shipBoard.receiveAttack(c);
     }
 
     // EFFECTS: returns true if all player's ships have been sunk 
     //          (i.e. if shipBoard.defeated() returns true)
     public boolean defeated() {
-        return false; // stub TODO:
+        boolean noRemainingShips = shipBoard.getRemainingShips().isEmpty();
+        if (!noRemainingShips) {
+            return false;
+        }
+
+        for (Ship s : shipBoard.getSunkShips()) {
+            for (Coordinate c : s.getOccupiedSquares()) {
+                if (shipBoard.getPieceAtCoord(c) != GamePiece.HIT) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
+    // REQUIRES: coordinates in newCoords all map to a square with GamePiece.EMPTY
+    // MODIFIES: this
+    // EFFECTS: moves ship with the given name to the new specified coordinates
     public boolean moveShip(String shipName, ArrayList<Coordinate> newCoords) {
-        return false; // stub TODO:
+        return shipBoard.moveShip(shipName, newCoords);
     }
 
 
-    //EFFECTS: returns the player's name
+    // EFFECTS: returns the player's name
     public String getName() {
-        return ""; // stub TODO:
+        return this.name;
     }
 
     // EFFECTS: returns the player's ships that have been sunk (i.e. shipBoard.getSunkShips())
     public ArrayList<Ship> getShipsSunk() {
-        return new ArrayList<Ship>(); // stub TODO:
+        return shipBoard.getSunkShips();
     }
 
     // EFFECTS: returns the player's remaining/unsunk ships (i.e. shipBoard.getRemainingShips())
     public ArrayList<Ship> getRemainingShips() {
-        return new ArrayList<Ship>(); // stub TODO:
+        return shipBoard.getRemainingShips();
     }
 
     // EFFECTS: returns the player's ship board
     public PlayerShipBoard getShipBoard() {
-        return new PlayerShipBoard(); // stub TODO:
+        return shipBoard;
     }
 
     // EFFECTS: returns the player's attack board
     public PlayerAttackBoard getAttackBoard() {
-        return new PlayerAttackBoard(); // stub TODO:
+        return attackBoard;
     }
 
 }
