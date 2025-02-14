@@ -86,4 +86,52 @@ public class TestShip {
         assertEquals(newCoords, testShip2.getOccupiedSquares());
     }
 
+    @Test
+    void testShipEqualsTrue() {
+        ArrayList<Coordinate> coordList1 = new ArrayList<Coordinate>();
+        ArrayList<Coordinate> coordList2 = new ArrayList<Coordinate>();
+
+        Coordinate p11 = new Coordinate(1, 3);
+        Coordinate p12 = new Coordinate(2, 3);
+
+        Coordinate p21 = new Coordinate(1, 3);
+        Coordinate p22 = new Coordinate(2, 3);
+
+        coordList1.add(p11);
+        coordList1.add(p12);
+
+        coordList2.add(p21);
+        coordList2.add(p22);
+
+        Ship s1 = new Ship("S1", coordList1);
+        Ship s2 = new Ship("S1", coordList2);
+
+        assertTrue(s1.equalsShip(s2));
+        assertTrue(s2.equalsShip(s1));
+    }
+
+    @Test
+    void testShipEqualsFalse() {
+        ArrayList<Coordinate> coordList1 = new ArrayList<Coordinate>();
+        ArrayList<Coordinate> coordList2 = new ArrayList<Coordinate>();
+
+        Coordinate p11 = new Coordinate(5, 3);
+        Coordinate p12 = new Coordinate(5, 2);
+
+        Coordinate p21 = new Coordinate(4, 8);
+        Coordinate p22 = new Coordinate(5, 8);
+
+        coordList1.add(p11);
+        coordList1.add(p12);
+
+        coordList2.add(p21);
+        coordList2.add(p22);
+
+        Ship s1 = new Ship("s3", coordList1);
+        Ship s2 = new Ship("s2", coordList2);
+
+        assertFalse(s1.equalsShip(s2));
+        assertFalse(s2.equalsShip(s1));
+    }
+
 }
