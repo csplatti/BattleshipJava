@@ -1,0 +1,32 @@
+package model;
+
+// Game board for player to track their attacks on their opponent
+// Board can only have HIT, MISS, and EMPTY squares
+public class PlayerAttackBoard extends Board {
+
+
+    // EFFECTS: creates an emtpy PlayerAttackBoard
+    public PlayerAttackBoard() {
+        // stub
+    }
+
+
+    // REQUIRES: p != SHIP && p != EMPTY
+    // MODIFIES: THIS
+    // EFFECTS: places the specified gamePiece p at coordinate c on gameboard
+    //          - returns true if the current game piece at coord c is EMPTY and
+    //          places the new piece at c
+    //          - otherwise returns false
+    @Override
+    public boolean placePieceAtCoord(Coordinate c, GamePiece p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'placePieceAtCoord'");
+    }
+
+    // EFFECTS: returns the gamePiece at coordinate c on playerAttackBoard
+    public GamePiece getPieceAtCoord(Coordinate c) {
+        return GamePiece.EMPTY;
+    }
+    
+
+}
