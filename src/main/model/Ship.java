@@ -34,4 +34,10 @@ public class Ship {
         return this.name; // stub
     }
 
+    // EFFECTS: produces true if the values in all fields of ship s 
+    //          are equal to all of those in this ship
+    public boolean equalsShip(Ship s) {
+        return false; // stub
+    }
+
 }
