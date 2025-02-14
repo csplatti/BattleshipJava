@@ -30,9 +30,11 @@ public class TestPlayerShipBoard {
 
     @Test
     void testConstructor() {
-        // TODO: make sure that the .equals() compares by value and not reference
         assertTrue(defaultGameBoard.equals(testPlayerShipBoard.getGameArray()));
-        assertTrue(defaultShipList.equals(testPlayerShipBoard.getRemainingShips()));
+
+        for (int i = 0; i < defaultShipList.size(); i++) {
+            assertTrue(defaultShipList.get(i).equalsShip(testPlayerShipBoard.getRemainingShips().get(i)));
+        }
         assertTrue(testPlayerShipBoard.getSunkShips().isEmpty());
     }
 
@@ -121,11 +123,13 @@ public class TestPlayerShipBoard {
 
         // gets coordinates of Carrier ship
         for (Ship s : defaultShipList) {
-            if (s.getName().equals("Carrier")); {
+            if (s.getName().equals("Carrier")) {
                 originalCoords = s.getOccupiedSquares();
                 break;
             }
         }
+
+        assertEquals(newCoords.size(), originalCoords.size());
 
         // checks that carrier ship is in the expected position
         for (Coordinate c : originalCoords) {
@@ -166,7 +170,7 @@ public class TestPlayerShipBoard {
 
         // gets coordinates of cruiser ship
         for (Ship s : defaultShipList) {
-            if (s.getName().equals("Cruiser")); {
+            if (s.getName().equals("Cruiser")) {
                 originalCoords = s.getOccupiedSquares();
                 break;
             }
@@ -206,14 +210,11 @@ public class TestPlayerShipBoard {
 
     @Test
     void testGetSunkShipsSomeSunkShips() {
-        assertTrue(testPlayerShipBoard.receiveAttack(new Coordinate(6, 8)));
-        assertTrue(testPlayerShipBoard.receiveAttack(new Coordinate(7, 8)));
-        assertTrue(testPlayerShipBoard.receiveAttack(new Coordinate(8, 8)));
-
+        sinkSubmarine();
         sinkBattleship();
 
         assertFalse(testPlayerShipBoard.getSunkShips().isEmpty());
-        assertEquals(2, testPlayerShipBoard.getSunkShips());
+        assertEquals(2, testPlayerShipBoard.getSunkShips().size());
 
         assertEquals("Submarine", testPlayerShipBoard.getSunkShips().get(0).getName());
         assertEquals("Battleship", testPlayerShipBoard.getSunkShips().get(1).getName());
@@ -229,7 +230,7 @@ public class TestPlayerShipBoard {
 
         assertEquals("Submarine", sunkShips.get(0).getName());
         assertEquals("Battleship", sunkShips.get(1).getName());
-        assertEquals("Destoyer", sunkShips.get(2).getName());
+        assertEquals("Destroyer", sunkShips.get(2).getName());
         assertEquals("Carrier", sunkShips.get(3).getName());
         assertEquals("Cruiser", sunkShips.get(4).getName());
     }
@@ -375,8 +376,8 @@ public class TestPlayerShipBoard {
         defaultShipList.add(destroyer);
         defaultShipList.add(battleship);
         defaultShipList.add(cruiser);
-        defaultShipList.add(submarine);
         defaultShipList.add(carrier);
+        defaultShipList.add(submarine);
     }
 
     void fillDefaultGameBoard() {
