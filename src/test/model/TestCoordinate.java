@@ -93,4 +93,40 @@ public class TestCoordinate {
 
         assertFalse(Coordinate.colinearAndParallelToAxis(coords));
     }
+
+    @Test
+    void testEqualsCoordTrue() {
+        Coordinate p1 = new Coordinate(5, 10);
+        Coordinate p2 = new Coordinate(5, 10);
+
+        assertTrue(p1.equalsCoord(p2));
+        assertTrue(p2.equalsCoord(p1));
+    }
+
+    @Test
+    void testEqualsCoordXNotEqualButYEqual() {
+        Coordinate p1 = new Coordinate(3, 8);
+        Coordinate p2 = new Coordinate(7, 8);
+
+        assertFalse(p1.equalsCoord(p2));
+        assertFalse(p2.equalsCoord(p1));
+    }
+
+    @Test
+    void testEqualsCoordYNotEqualButXEqual() {
+        Coordinate p1 = new Coordinate(1, 2);
+        Coordinate p2 = new Coordinate(1, 6);
+
+        assertFalse(p1.equalsCoord(p2));
+        assertFalse(p2.equalsCoord(p1));
+    }
+
+    @Test
+    void testEqualsCoordNeitherComponentEqual() {
+        Coordinate p1 = new Coordinate(2, 3);
+        Coordinate p2 = new Coordinate(5, 7);
+
+        assertFalse(p1.equalsCoord(p2));
+        assertFalse(p2.equalsCoord(p1));
+    }
 }
