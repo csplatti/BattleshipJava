@@ -15,7 +15,7 @@ public class Player {
     //          - 0 ships sunk
     //          - given name
     public Player(String name) {
-        // stub
+        // stub TODO:
     }
 
     // MODIFIES: this, opp
@@ -25,31 +25,35 @@ public class Player {
     //           - returns false if the attack is a miss, adding MISS to this.attackboard and
     //          the opponent'ss PlayerShipBoard at coordinate c
     public boolean attackOpponent(Player opp, Coordinate c) {
-        return false; // stub
+        return false; // stub TODO:
     }
 
     // MODIFIES: this
     // EFFECTS: returns true if there is a ship at coordinate c and changes the square to HIT
     //          returns false otherwise and places MISS at coordinate c
     public boolean receiveAttack(Coordinate c) {
-        return false; // stub
+        return false; // stub TODO:
     }
 
     // EFFECTS: returns true if all player's ships have been sunk 
     //          (i.e. if shipBoard.defeated() returns true)
     public boolean defeated() {
-        return false; // stub
+        return false; // stub TODO:
+    }
+
+    public boolean moveShip(String shipName, ArrayList<Coordinate> newCoords) {
+        return false; // stub TODO:
     }
 
 
     //EFFECTS: returns the player's name
     public String getName() {
-        return ""; // stub
+        return ""; // stub TODO:
     }
 
     // EFFECTS: returns the player's ships that have been sunk (i.e. shipBoard.getSunkShips())
     public ArrayList<Ship> getShipsSunk() {
-        return new ArrayList<Ship>(); // stub
+        return new ArrayList<Ship>(); // stub TODO:
     }
 
 }
