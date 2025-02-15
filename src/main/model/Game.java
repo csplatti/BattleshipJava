@@ -2,6 +2,15 @@ package model;
 
 // Object storing all information in an ongoing or finished Battleship game
 public class Game {
+    Player playerOne;
+    Player playerTwo;
+    Player turnPlayer;
+    Player opposingPlayer;
+    
+    boolean gameStarted;
+    boolean gameFinished;
+
+    String winStatus;
 
     // EFFECTS: creates two new players with the given names
     //          sets gameStarted to false
@@ -10,14 +19,24 @@ public class Game {
     //          sets gameFinished to false
     //          sets winStatus to "Game Not Started..."
     public Game(String playerOneName, String playerTwoName) {
-        //stub
+        playerOne = new Player(playerOneName);
+        turnPlayer = playerOne;
+
+        playerTwo = new Player(playerTwoName);
+        opposingPlayer = playerTwo;
+
+        gameStarted = false;
+        gameFinished = false;
+
+        winStatus = "Game Not Started...";
     }
 
     // REQUIRES: !gameStarted
     // MODIFIES: this
     // EFFECTS: sets gameStarted to true and winStatus to "Game Ongoing..."
     public void start() {
-        // stub TODO:
+        winStatus = "Game Ongoing...";
+        gameStarted = true;
     }
 
     // REQUIRES: gameStarted is true
@@ -25,7 +44,25 @@ public class Game {
     // EFFECTS: if one of the players has been defeated...
     //              - set gameFinished to true and winStatus to Player.getName() + " Has Won!"
     public boolean isOver() {
-        return false; // stub TODO:
+        if (playerOne.defeated()) {
+            setWinner(playerTwo);
+            return true;
+        } else if (playerTwo.defeated()) {
+            setWinner(playerOne);
+            return true;
+        }
+        return false;
+    }
+
+    // REQUIRES: p is one of playerOne or playerTwo
+    //           if p is playerOne, then playerTwo.defeated() must be true
+    //           if p is playerTwo, then playerOne.defeated() must be true
+    // MODIFIES: this
+    // EFFECTS: sets player p as the winner by setting gameFinished to true
+    //         and adding their name to the winStatus
+    private void setWinner(Player p) {
+        gameFinished = true;
+        winStatus = p.getName() + " Has Won!";
     }
 
     // REQUIRES: gameStarted is true
@@ -33,36 +70,42 @@ public class Game {
     // EFFECTS: plays a turn on behalf of turnPlayer, attacking opposingPlayer
     //          then calls isOver() to check if the move ended the game
     public void playTurn(Coordinate c) {
-        // stub TODO:
+        turnPlayer.attackOpponent(opposingPlayer, c);
+
+        Player temp = turnPlayer;
+        turnPlayer = opposingPlayer;
+        opposingPlayer = temp;
+
+        isOver();
     }
 
     // EFFECTS: returns playerOne
     public Player getPlayerOne() {
-        return new Player(""); // stub TODO:
+        return playerOne;
     }
 
     // EFFECTS: returns playerTwo
     public Player getPlayerTwo() {
-        return new Player(""); // stub TODO:
+        return playerTwo;
     }
 
     // EFFECTS: returns turnPlayer
     public Player getTurnPlayer() {
-        return new Player(""); // stub TODO:
+        return turnPlayer;
     } 
 
     // EFFECTS: returns opposingPlayer
     public Player getOpposingPlayer() {
-        return new Player(""); // stub TODO:
+        return opposingPlayer;
     }
 
     // EFFECTS: returns gameStarted
     public boolean started() {
-        return false; // stub TODO:
+        return gameStarted; 
     }
 
     // EFFECTS: returns winStatus
     public String getWinStatus() {
-        return ""; // stub TODO:
+        return winStatus; 
     }
 }

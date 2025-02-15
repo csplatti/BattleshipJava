@@ -145,7 +145,7 @@ public class TestGame {
         TestPlayer.sinkCruiser(testGame.getPlayerTwo());
         TestPlayer.sinkSubmarine(testGame.getPlayerTwo());
 
-        testGame.getTurnPlayer().getShipBoard().placePieceAtCoord(new Coordinate(7,1), GamePiece.HIT);
+        testGame.getOpposingPlayer().getShipBoard().placePieceAtCoord(new Coordinate(7,1), GamePiece.HIT);
 
         assertEquals("Game Not Started...", testGame.getWinStatus()); 
 
@@ -170,7 +170,5 @@ public class TestGame {
 
         assertTrue(testGame.isOver());
         assertEquals("Jerry Has Won!", testGame.getWinStatus());
-
-        assertEquals("Game Ongoing...", testGame.getWinStatus());
     }
 }
