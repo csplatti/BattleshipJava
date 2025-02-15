@@ -1,0 +1,33 @@
+package model;
+
+import java.util.ArrayList;
+
+// holds list of games with methods for user to select and play games in it
+public class GamePlayer {
+
+    // EFFECTS: initializes gameList to an empty list and leaves currentGame uninitialized
+    public GamePlayer() {
+        // stub TODO:
+    }
+
+
+    // REQUIRES: gameList.size() > 0
+    //           0 <= gameIndex < gameList.size()
+    // MODIFIES: this
+    // EFFECTS: sets the currentGame to the game at the specified
+    //          index in gameList
+    public void playGame(int gameIndex) {
+        // stub TODO:
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds game g to the end of gameList
+    public void addNewGame(Game g) {
+        // stub TODO:
+    }
+
+    // EFFECTS: returns gameList
+    public ArrayList<Game> getGameList() {
+        return new ArrayList<Game>(); // stub TODO:
+    }
+}
