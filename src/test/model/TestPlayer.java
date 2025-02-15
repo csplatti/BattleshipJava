@@ -205,7 +205,7 @@ public class TestPlayer {
     }
 
     // utility
-    void sinkAllShips(Player p) {
+    static void sinkAllShips(Player p) {
         sinkSubmarine(p);
         sinkBattleship(p);
         sinkDestroyer(p);
@@ -213,25 +213,25 @@ public class TestPlayer {
         sinkCruiser(p);
     }
 
-    void sinkBattleship(Player p) {
+    static void sinkBattleship(Player p) {
         assertTrue(p.receiveAttack(new Coordinate(3, 3)));
         assertTrue(p.receiveAttack(new Coordinate(4, 3)));
         assertTrue(p.receiveAttack(new Coordinate(5, 3)));
         assertTrue(p.receiveAttack(new Coordinate(6, 3)));
     }
 
-    void sinkSubmarine(Player p) {
+    static void sinkSubmarine(Player p) {
         assertTrue(p.receiveAttack(new Coordinate(6, 8)));
         assertTrue(p.receiveAttack(new Coordinate(7, 8)));
         assertTrue(p.receiveAttack(new Coordinate(8, 8))); 
     }
 
-    void sinkDestroyer(Player p) {
+    static void sinkDestroyer(Player p) {
         assertTrue(p.receiveAttack(new Coordinate(7, 1)));
         assertTrue(p.receiveAttack(new Coordinate(8, 1)));
     }
 
-    void sinkCarrier(Player p) {
+    static void sinkCarrier(Player p) {
         assertTrue(p.receiveAttack(new Coordinate(1, 2)));
         assertTrue(p.receiveAttack(new Coordinate(1, 3)));
         assertTrue(p.receiveAttack(new Coordinate(1, 4)));
@@ -239,7 +239,7 @@ public class TestPlayer {
         assertTrue(p.receiveAttack(new Coordinate(1, 6)));
     }
 
-    void sinkCruiser(Player p) {
+    static void sinkCruiser(Player p) {
         assertTrue(p.receiveAttack(new Coordinate(4, 5)));
         assertTrue(p.receiveAttack(new Coordinate(4, 6)));
         assertTrue(p.receiveAttack(new Coordinate(4, 7)));
