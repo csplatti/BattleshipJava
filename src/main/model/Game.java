@@ -13,6 +13,7 @@ public class Game {
         //stub
     }
 
+    // REQUIRES: !gameStarted
     // MODIFIES: this
     // EFFECTS: sets gameStarted to true and winStatus to "Game Ongoing..."
     public void start() {
@@ -32,16 +33,36 @@ public class Game {
     // EFFECTS: plays a turn on behalf of turnPlayer, attacking opposingPlayer
     //          then calls isOver() to check if the move ended the game
     public void playTurn(Coordinate c) {
-        // stub
+        // stub TODO:
     }
 
     // EFFECTS: returns playerOne
     public Player getPlayerOne() {
-        return new Player("");
+        return new Player(""); // stub TODO:
     }
 
     // EFFECTS: returns playerTwo
     public Player getPlayerTwo() {
-        return new Player("");
+        return new Player(""); // stub TODO:
+    }
+
+    // EFFECTS: returns turnPlayer
+    public Player getTurnPlayer() {
+        return new Player(""); // stub TODO:
+    } 
+
+    // EFFECTS: returns opposingPlayer
+    public Player getOpposingPlayer() {
+        return new Player(""); // stub TODO:
+    }
+
+    // EFFECTS: returns gameStarted
+    public boolean started() {
+        return false; // stub TODO:
+    }
+
+    // EFFECTS: returns winStatus
+    public String getWinStatus() {
+        return ""; // stub TODO:
     }
 }
