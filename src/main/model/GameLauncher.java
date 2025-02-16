@@ -46,4 +46,10 @@ public class GameLauncher {
     public Game getCurrentGame() {
         return currentGame;
     }
+
+    // MODIFIES: this
+    // EFFECTS: changes the currentGame to the specified game
+    public void setCurrentGame(Game g) {
+        this.currentGame = g;
+    }
 }
