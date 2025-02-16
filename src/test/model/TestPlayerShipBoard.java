@@ -147,6 +147,30 @@ public class TestPlayerShipBoard {
         for (Coordinate c : originalCoords) {
             assertEquals(GamePiece.EMPTY, testPlayerShipBoard.getPieceAtCoord(c));
         }
+
+        ArrayList<Coordinate> currentCoords = new ArrayList<Coordinate>();
+        // gets current coordinates of cruiser ship
+        for (Ship s : testPlayerShipBoard.getRemainingShips()) {
+            if (s.getName().equals("Carrier")) {
+                currentCoords = s.getOccupiedSquares();
+                break;
+            }
+        }
+
+        // verifies that cruiser coords references newCoords array
+        assertEquals(newCoords, currentCoords);
+
+        // verifies that cruiser ship object updated its coords (by value);
+        for (Coordinate p1 : newCoords) {
+            boolean foundCoord = false;
+            for (Coordinate p2 : currentCoords) {
+                if (p1.getX() == p2.getX() && p1.getY() == p2.getY()) {
+                    foundCoord = true;
+                    break;
+                }
+            }
+            assertTrue(foundCoord);
+        }
     }
 
     @Test
@@ -191,6 +215,30 @@ public class TestPlayerShipBoard {
 
         for (Coordinate c : originalCoords) {
             assertEquals(GamePiece.EMPTY, testPlayerShipBoard.getPieceAtCoord(c));
+        }
+
+        ArrayList<Coordinate> currentCoords = new ArrayList<Coordinate>();
+        // gets current coordinates of cruiser ship
+        for (Ship s : testPlayerShipBoard.getRemainingShips()) {
+            if (s.getName().equals("Cruiser")) {
+                currentCoords = s.getOccupiedSquares();
+                break;
+            }
+        }
+
+        // verifies that cruiser coords references newCoords array
+        assertEquals(newCoords, currentCoords);
+
+        // verifies that cruiser ship object updated its coords (by value);
+        for (Coordinate p1 : newCoords) {
+            boolean foundCoord = false;
+            for (Coordinate p2 : currentCoords) {
+                if (p1.getX() == p2.getX() && p1.getY() == p2.getY()) {
+                    foundCoord = true;
+                    break;
+                }
+            }
+            assertTrue(foundCoord);
         }
     }
 
