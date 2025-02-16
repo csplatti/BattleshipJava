@@ -3,10 +3,10 @@ package model;
 import java.util.ArrayList;
 
 // holds list of games with methods for user to select and play games in it
-public class GamePlayer {
+public class GameLauncher {
 
     // EFFECTS: initializes gameList to an empty list and leaves currentGame uninitialized
-    public GamePlayer() {
+    public GameLauncher() {
         // stub TODO:
     }
 
@@ -24,6 +24,14 @@ public class GamePlayer {
     // EFFECTS: adds game g to the end of gameList
     public void addNewGame(Game g) {
         // stub TODO:
+    }
+
+    // REQUIRES: gameList.size() > 0
+    //           0 <= removalIndex < gameList.size()
+    // MODIFIES: this
+    // EFFECTS: removes the game at the specified index in gameList from gameList
+    public void removeGame(int removalIndex) {
+        // TODO:
     }
 
     // EFFECTS: returns gameList
