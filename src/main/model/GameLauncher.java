@@ -16,12 +16,12 @@ public class GameLauncher {
     // MODIFIES: this
     // EFFECTS: sets the currentGame to the game at the specified
     //          index in gameList
-    public void playGame(int gameIndex) {
-        // stub TODO:
+    public Game playGame(int gameIndex) {
+        return new Game("p1", "p2"); // stub TODO:
     }
 
     // MODIFIES: this
-    // EFFECTS: adds game g to the end of gameList
+    // EFFECTS: adds game g to the beginning of gameList
     public void addNewGame(Game g) {
         // stub TODO:
     }
@@ -37,5 +37,10 @@ public class GameLauncher {
     // EFFECTS: returns gameList
     public ArrayList<Game> getGameList() {
         return new ArrayList<Game>(); // stub TODO:
+    }
+
+    // EFFECTS: returns currentGame
+    public Game getCurrentGame() {
+        return new Game("", ""); // stub TODO:
     }
 }
