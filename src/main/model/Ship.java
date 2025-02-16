@@ -57,6 +57,7 @@ public class Ship {
         return true;
     }
 
+    // MODIFIES: this
     // EFFECTS: sets occupiedSquares to newCoords
     public void setNewCoords(ArrayList<Coordinate> newCoords) {
         this.occupiedSquares = newCoords;
