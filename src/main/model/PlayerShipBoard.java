@@ -83,6 +83,7 @@ public class PlayerShipBoard extends Board {
             this.placePieceAtCoord(targetShip.getOccupiedSquares().get(i), GamePiece.EMPTY);
         }
         
+        targetShip.setNewCoords(newCoords);
         return true;
     }
 
