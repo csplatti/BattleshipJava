@@ -41,12 +41,12 @@ public class TestGameLauncher {
         testLauncher.addNewGame(g1);
         testLauncher.addNewGame(g2);
 
-        Game gameOne = testLauncher.playGame(0);
+        Game gameOne = testLauncher.playGame(1);
 
         assertEquals("Corbin", gameOne.getPlayerOne().getName());
         assertEquals("Jacob", gameOne.getPlayerTwo().getName());
 
-        Game gameTwo = testLauncher.playGame(1);
+        Game gameTwo = testLauncher.playGame(0);
 
         assertEquals("Sora", gameTwo.getPlayerOne().getName());
         assertEquals("Joseph", gameTwo.getPlayerTwo().getName());
@@ -84,7 +84,7 @@ public class TestGameLauncher {
 
         assertEquals(2, testLauncher.getGameList().size());
 
-        Game gameTwo = testLauncher.getGameList().get(1);
+        Game gameTwo = testLauncher.getGameList().get(0);
 
         assertEquals("Sora", gameTwo.getPlayerOne().getName());
         assertEquals("Joseph", gameTwo.getPlayerTwo().getName());
@@ -107,8 +107,13 @@ public class TestGameLauncher {
         testLauncher.addNewGame(g1);
         assertEquals(2, testLauncher.getGameList().size());
 
-        testLauncher.removeGame(2);
+        testLauncher.removeGame(1);
 
         assertEquals(1, testLauncher.getGameList().size());
+
+        Game g = testLauncher.getGameList().get(0);
+
+        assertEquals("Corbin", g.getPlayerOne().getName());
+        assertEquals("Jacob", g.getPlayerTwo().getName());
     }
 }
