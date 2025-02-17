@@ -69,14 +69,17 @@ public class Game {
     // MODIFIES: this
     // EFFECTS: plays a turn on behalf of turnPlayer, attacking opposingPlayer
     //          then calls isOver() to check if the move ended the game
-    public void playTurn(Coordinate c) {
-        turnPlayer.attackOpponent(opposingPlayer, c);
+    public boolean playTurn(Coordinate c) {
+        boolean attackHit = turnPlayer.attackOpponent(opposingPlayer, c);
 
-        Player temp = turnPlayer;
-        turnPlayer = opposingPlayer;
-        opposingPlayer = temp;
-
-        isOver();
+        if (!attackHit) {
+            Player temp = turnPlayer;
+            turnPlayer = opposingPlayer;
+            opposingPlayer = temp;
+        } else {
+            isOver();
+        }
+        return attackHit;
     }
 
     // EFFECTS: returns playerOne
