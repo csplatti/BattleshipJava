@@ -16,6 +16,7 @@ public class GamePlayer {
         viewLauncher(launcher);
     }
 
+    // MODIFIES: launcher
     // EFFECTS: Gives the user all launcher information (currentGame & gameList)
     public static void viewLauncher(GameLauncher launcher) {
         ArrayList<Game> gameList = launcher.getGameList();
@@ -35,6 +36,10 @@ public class GamePlayer {
         
     }
 
+    // MODIFIES: launcher
+    // EFFECTS: gives user a number of main commands and handles their usage
+    //          any modifications made as a result of calling this class are
+    //          from calling other classes.
     public static void giveMainCommands(GameLauncher launcher) {
         Scanner scanner = new Scanner(System.in); // TODO: what is this warning?
 
@@ -69,6 +74,9 @@ public class GamePlayer {
         }
     }
 
+    // EFFECTS: guides the user through initializing a new game,
+    //          adding the game to the game list and (if the user chooses so)
+    //          makes the game the current game in the launcher
     public static void initNewGame(GameLauncher launcher) {
         Game newGame;
 
@@ -90,6 +98,10 @@ public class GamePlayer {
         setupGame(newGame, launcher);
     }
 
+    // REQUIRES: !g.started()
+    // MODIFIES: g, gameLauncher
+    // EFFECTS: Guides the user through setting up the ship positions for both players
+    //          in the specified game g
     public static void setupGame(Game g, GameLauncher gameLauncher) {
         Scanner scanner = new Scanner(System.in);
         System.out.println();
@@ -133,6 +145,9 @@ public class GamePlayer {
         viewLauncher(gameLauncher);
     }
 
+    // MODIFIES: p
+    // EFFECTS: guides the user through selecting a ship to move for
+    //          the specified player p
     public static void setupPlayerShips(Player p) {
         Scanner scanner = new Scanner(System.in);
         System.out.println();
@@ -159,6 +174,8 @@ public class GamePlayer {
         }
     }
 
+    // MODIFIES: p
+    // EFFECTS: Guides the user through changing the actual coordinates of a ship of their choosing
     public static void editShipOrientation(Player p) {
         Scanner scanner = new Scanner(System.in);
         ArrayList<String> shipNames = getShipNames(p.getRemainingShips());
@@ -211,6 +228,7 @@ public class GamePlayer {
         }
     }
 
+    // EFFECTS: returns the names of all ships in provided ships array
     public static ArrayList<String> getShipNames(ArrayList<Ship> ships) {
         ArrayList<String> names = new ArrayList<String>();
 
@@ -221,6 +239,7 @@ public class GamePlayer {
         return names;
     }
 
+    // EFFECTS: Prints information about the provided ship to the console
     public static void displayShipInfo(Ship s) {
         System.out.print(s.getName() + "; COORDINATES: ");
         for (Coordinate c : s.getOccupiedSquares()) {
@@ -229,6 +248,7 @@ public class GamePlayer {
         System.out.println();
     }
 
+    // EFFECTS: Prints information about each ship in provided ship list
     public static void displayShipList(ArrayList<Ship> ships) {
         for (Ship s : ships) {
             displayShipInfo(s);
