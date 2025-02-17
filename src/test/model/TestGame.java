@@ -111,8 +111,6 @@ public class TestGame {
 
     @Test
     void testPlayTurnHitSinkNotGameOver() {
-        testGame.getOpposingPlayer().getShipBoard().placePieceAtCoord(new Coordinate(7,1), GamePiece.HIT);
-        
         assertEquals("Game Not Started...", testGame.getWinStatus());
 
         assertFalse(testGame.started());
@@ -121,20 +119,22 @@ public class TestGame {
 
         assertEquals("Game Ongoing...", testGame.getWinStatus());
 
+        assertTrue(testGame.playTurn(new Coordinate(7, 1)));
+
         assertEquals("Jerry", testGame.getTurnPlayer().getName());
         assertEquals("Thomas", testGame.getOpposingPlayer().getName());
 
         Coordinate c = new Coordinate(8, 1);
 
-        testGame.playTurn(c);
+        assertTrue(testGame.playTurn(c));
 
-        assertEquals("Thomas", testGame.getTurnPlayer().getName());
-        assertEquals("Jerry", testGame.getOpposingPlayer().getName());
+        assertEquals("Jerry", testGame.getTurnPlayer().getName());
+        assertEquals("Thomas", testGame.getOpposingPlayer().getName());
         
-        assertEquals(GamePiece.HIT, testGame.getOpposingPlayer().getAttackBoard().getPieceAtCoord(c));
-        assertEquals(GamePiece.HIT, testGame.getTurnPlayer().getShipBoard().getPieceAtCoord(c));
+        assertEquals(GamePiece.HIT, testGame.getTurnPlayer().getAttackBoard().getPieceAtCoord(c));
+        assertEquals(GamePiece.HIT, testGame.getOpposingPlayer().getShipBoard().getPieceAtCoord(c));
 
-        assertEquals(1, testGame.getTurnPlayer().getShipBoard().getSunkShips().size());
+        assertEquals(1, testGame.getOpposingPlayer().getShipBoard().getSunkShips().size());
         assertEquals("Game Ongoing...", testGame.getWinStatus());
     }
 
@@ -162,11 +162,11 @@ public class TestGame {
 
         testGame.playTurn(c);
 
-        assertEquals("Thomas", testGame.getTurnPlayer().getName());
-        assertEquals("Jerry", testGame.getOpposingPlayer().getName());
+        assertEquals("Jerry", testGame.getTurnPlayer().getName());
+        assertEquals("Thomas", testGame.getOpposingPlayer().getName());
         
-        assertEquals(GamePiece.HIT, testGame.getOpposingPlayer().getAttackBoard().getPieceAtCoord(c));
-        assertEquals(GamePiece.HIT, testGame.getTurnPlayer().getShipBoard().getPieceAtCoord(c));
+        assertEquals(GamePiece.HIT, testGame.getTurnPlayer().getAttackBoard().getPieceAtCoord(c));
+        assertEquals(GamePiece.HIT, testGame.getOpposingPlayer().getShipBoard().getPieceAtCoord(c));
 
         assertTrue(testGame.isOver());
         assertEquals("Jerry Has Won!", testGame.getWinStatus());
