@@ -1,12 +1,14 @@
 package ui;
 
 import model.GameLauncher;
+import model.GamePiece;
 import model.Player;
 import model.Ship;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import model.Board;
 import model.Coordinate;
 import model.Game;
 
@@ -26,7 +28,9 @@ public class GamePlayer {
         System.out.println("Welcome to the BattleShip Launcher!");
         System.out.println();
         if (currentGame != null) {
-            System.out.println("The current game is: " + currentGame.getPlayerOne().getName() + " vs " + currentGame.getPlayerTwo().getName());
+            String playerOneName = currentGame.getPlayerOne().getName();
+            String playerTwoName = currentGame.getPlayerTwo().getName();
+            System.out.println("The current game is: " + playerOneName + " vs " + playerTwoName);
         } else {
             System.out.println("There is no current game!");
         }
@@ -43,34 +47,180 @@ public class GamePlayer {
     public static void giveMainCommands(GameLauncher launcher) {
         Scanner scanner = new Scanner(System.in); // TODO: what is this warning?
 
-        System.out.println("Enter \"c\" to continue playing the current game");
-        System.out.println("Enter \"gl\" to see the game list");
-        System.out.println("Enter \"ng\" to add a new game to the game list");
-        System.out.println("Enter \"q\" to quit the launcher");
+        printMainCommandInstructions();
 
         String userCmd = scanner.nextLine();
 
-        System.out.println("\n\n\n\n\n");
-
         if (userCmd.equals("c")) {
            // playCurrentGame(launcher);  TODO: write playCurrentGame
-           if (launcher.getCurrentGame() != null) {
-            System.out.println("Continuing Current Game!");
-           } else {
-            System.out.println("No Current Game in Progress. Try a Different Action.");
-            System.out.println();
-            giveMainCommands(launcher);
-           }
+            if (launcher.getCurrentGame() != null) {
+                playCurrentGame(launcher);
+                viewLauncher(launcher);
+            } else {
+                System.out.println("No Current Game in Progress. Try a Different Action.");
+                System.out.println();
+                giveMainCommands(launcher);
+            }
         } else if (userCmd.equals("gl")) {
-            System.out.println("Viewing Game List!");
+            if (launcher.getGameList().size() == 0) {
+                System.out.println("Empty Game List, Nothing to See!");
+                giveMainCommands(launcher);
+            } else {
+                viewGameList(launcher);
+                giveMainCommands(launcher);
+            }
         } else if (userCmd.equals("ng")) {
             System.out.println("Making a New Game!");
             initNewGame(launcher);
         } else if (userCmd.equals("q")) {
             System.out.println("Thanks for playing! Goodbye!");
+        } else if (userCmd.equals("s")) {
+            if (launcher.getGameList().size() == 0) {
+                System.out.println("No Games in the Game List!");
+                giveMainCommands(launcher);
+            } else {
+                setGameListGameAsCurrent(launcher);
+                giveMainCommands(launcher);
+            }
         } else {
             System.out.println("Invalid Command! Please try again.");
             giveMainCommands(launcher);
+        }
+    }
+
+    // EFFECTS: prints the instructions for main commands run from the main menu
+    private static void printMainCommandInstructions() {
+        System.out.println("Enter \"c\" to continue playing the current game");
+        System.out.println("Enter \"gl\" to see the game list");
+        System.out.println("Enter \"s\" to set a game in the game list as the current game");
+        System.out.println("Enter \"ng\" to add a new game to the game list");
+        System.out.println("Enter \"q\" to quit the launcher");
+    }
+
+    // MODIFIES: gl
+    // EFFECTS: takes user through turns of player one and player two
+    //          in current game in provided launcher
+    public static void playCurrentGame(GameLauncher gl) {
+        Scanner scanner = new Scanner(System.in);
+        Game g = gl.getCurrentGame();
+        String currentGameTitle = g.getPlayerOne().getName() + " vs " + g.getPlayerTwo().getName();
+        System.out.println("Playing: " + currentGameTitle);
+
+        while (true) {
+
+            if (g.isOver()) {
+                System.out.println("The Game has Ended!");
+                System.out.println(g.getWinStatus());
+
+                System.out.println("Returning to main menu...");
+                break;
+            }
+
+            String turnName = g.getTurnPlayer().getName();
+            String oppName = g.getOpposingPlayer().getName();
+            System.out.println("It is currently: " + turnName + "'s turn to attack " + oppName + "!");
+            System.out.println("Enter an x coordinate to attack");
+            String xString = scanner.nextLine();
+
+            int x;
+            try {
+                x = Integer.valueOf(xString);
+                if (!(0 <= x && x < Board.MAX_BOARD_SIZE)) { 
+                    //TODO: this logic should probably be handled by the model...
+                    System.out.println("Not a valid coordinate, try again...");
+                    continue;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input, try again...");
+                continue;
+            }
+
+            System.out.println("Enter a y coordinate to attack");
+            String yString = scanner.nextLine();
+            
+            int y;
+            try {
+                y = Integer.valueOf(yString);
+                if (!(0 <= y && y < Board.MAX_BOARD_SIZE)) { 
+                    //TODO: this logic should probably be handled by the model...
+                    System.out.println("Not a valid coordinate, try again...");
+                    continue;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input, try again...");
+                continue;
+            }
+
+            Coordinate attackCoord = new Coordinate(x, y);
+
+            GamePiece pieceAtAttackCoord = g.getTurnPlayer().getAttackBoard().getPieceAtCoord(attackCoord);
+            if (!pieceAtAttackCoord.equals(GamePiece.EMPTY)) {
+                System.out.println("You have already attacked this coordinate! It was a " + pieceAtAttackCoord.name());
+                continue;
+            }
+
+            boolean attackHit = g.playTurn(attackCoord);
+
+            if (attackHit) {
+                System.out.println("( " + x + ", " + y + ") is a HIT!");
+            } else {
+                System.out.println("( " + x + ", " + y + ") is a MISS...");
+            }
+
+            System.out.println("Enter \"n\" to initiate the next turn");
+            System.out.println("Enter any other key to return to the launcher menu");
+            String resp = scanner.nextLine();
+
+            if (!resp.equals("n")) {
+                break;
+            }
+        }
+    }
+
+    public static void setGameListGameAsCurrent(GameLauncher gl) {
+        viewGameList(gl);
+
+        Scanner scanner = new Scanner(System.in);
+
+        ArrayList<Integer> indeces = new ArrayList<Integer>();
+
+        for (int i = 0; i < gl.getGameList().size(); i++) {
+            indeces.add(i);
+        }
+
+        System.out.println("Enter the index of the game to set as current game: ");
+        String indexString = scanner.nextLine();
+
+        try {
+            int index = Integer.valueOf(indexString);
+
+            if (!(0 <= index && index < gl.getGameList().size())) {
+                System.out.println("Invalid index, please start again.");
+                return;
+            }
+
+            gl.setCurrentGame(gl.getGameList().get(index));
+
+            System.out.println("Current game set to index: " + index + "!");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input, please start again.");
+        }
+
+    }
+
+    public static void viewGameList(GameLauncher gl) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\n\n\n");
+        System.out.println("Viewing Game List!");
+
+        ArrayList<Game> gameList = gl.getGameList();
+
+        for (int i = 0; i < gameList.size(); i++) {
+            Game g = gameList.get(i);
+            System.out.print(i + ": ");
+            System.out.print(g.getPlayerOne().getName() + " vs " + g.getPlayerTwo().getName() + "; ");
+            System.out.print(g.getWinStatus());
+            System.out.println();
         }
     }
 
@@ -105,15 +255,13 @@ public class GamePlayer {
     public static void setupGame(Game g, GameLauncher gameLauncher) {
         Scanner scanner = new Scanner(System.in);
         System.out.println();
-        System.out.println("Setting up Player One's Ships!");
-        System.out.println("Hide the screen from Player Two!");
+        System.out.println("Setting up Player One's Ships! Hide the screen from Player Two!");
         System.out.println("Enter anything when ready to setup Player 1's ships:");
         scanner.nextLine();
 
         setupPlayerShips(g.getPlayerOne());
 
-        System.out.println("Setting up Player Two's Ships!");
-        System.out.println("Hide the screen from Player One!");
+        System.out.println("Setting up Player Two's Ships! Hide the screen from Player One!");
         System.out.println("Enter anything when ready to setup Player 2's ships:");
         scanner.nextLine();
 
@@ -255,6 +403,5 @@ public class GamePlayer {
         }
         System.out.println();
     }
-
 
 }
