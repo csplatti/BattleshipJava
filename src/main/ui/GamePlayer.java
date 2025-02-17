@@ -5,6 +5,7 @@ import model.GamePiece;
 import model.Player;
 import model.Ship;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -27,12 +28,10 @@ public class GamePlayer {
         System.out.flush();
         System.out.println("Welcome to the BattleShip Launcher!");
         System.out.println();
-        if (currentGame != null) {
-            String playerOneName = currentGame.getPlayerOne().getName();
-            String playerTwoName = currentGame.getPlayerTwo().getName();
-            System.out.println("The current game is: " + playerOneName + " vs " + playerTwoName);
+        if (gameList.size() != 0) {
+            viewGameList(launcher);
         } else {
-            System.out.println("There is no current game!");
+            System.out.println("No games in game list!");
         }
         System.out.println();
 
@@ -49,14 +48,20 @@ public class GamePlayer {
         printMainCommandInstructions();
         String userCmd = scanner.nextLine();
 
-        if (userCmd.equals("c")) {
-            if (launcher.getCurrentGame() != null) {
+        if (userCmd.equals("g")) {
+            viewGameList(launcher);
+            System.out.println("Enter the index of the game you would like to play:");
+            String indexString = scanner.nextLine();
+            int index;
+
+            try {
+                index = Integer.valueOf(indexString);
+                launcher.playGame(index);
                 playCurrentGame(launcher);
-                viewLauncher(launcher);
-                return;
-            } else {
-                System.out.println("No Current Game in Progress. Try a Different Action.");
-                System.out.println();
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid index, try again...");
+            } catch (Exception e) {
+                System.out.println("Invalid input, try again...");
             }
         } else if (userCmd.equals("gl")) {
             if (launcher.getGameList().size() == 0) {
@@ -71,12 +76,6 @@ public class GamePlayer {
         } else if (userCmd.equals("q")) {
             System.out.println("Thanks for playing! Goodbye!");
             return;
-        } else if (userCmd.equals("s")) {
-            if (launcher.getGameList().size() == 0) {
-                System.out.println("No Games in the Game List!");
-            } else {
-                setGameListGameAsCurrent(launcher);
-            }
         } else {
             System.out.println("Invalid Command! Please try again.");
         }
@@ -111,9 +110,8 @@ public class GamePlayer {
 
     // EFFECTS: prints the instructions for main commands run from the main menu
     private static void printMainCommandInstructions() {
-        System.out.println("Enter \"c\" to continue playing the current game");
+        System.out.println("Enter \"g\" to continue playing a game in the game list");
         System.out.println("Enter \"gl\" to see and remove games from the game list");
-        System.out.println("Enter \"s\" to set a game in the game list as the current game");
         System.out.println("Enter \"ng\" to add a new game to the game list");
         System.out.println("Enter \"q\" to quit the launcher");
     }
@@ -282,31 +280,15 @@ public class GamePlayer {
         setupPlayerShips(g.getPlayerTwo());
 
         setupCompleteMessage();
-        String resp = scanner.nextLine();
-
-        while (!(resp.equals("y") || resp.equals("n"))) {
-            System.out.println("Invalid response, try again.\n");
-
-            System.out.println("Do you want to make this game the current game in the launcher? (y/n)");
-            resp = scanner.nextLine();
-        }
-
-        if (resp.equals("y")) {
-            System.out.println("Adding to launcher as current game!");
-        }
 
         g.start();
         gameLauncher.addNewGame(g);
-        if (resp.equals("y")) {
-            gameLauncher.setCurrentGame(g);
-        }
 
         viewLauncher(gameLauncher);
     }
 
     private static void setupCompleteMessage() {
         System.out.println("Setup Complete! Starting game and adding to game list!");
-        System.out.println("Do you want to make this game the current game in the launcher? (y/n)");
     }
 
     // EFFECTS: Prints message for setting up ships of player p1
