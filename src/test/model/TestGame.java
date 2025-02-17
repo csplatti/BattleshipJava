@@ -72,7 +72,7 @@ public class TestGame {
         assertEquals("Jerry", testGame.getTurnPlayer().getName());
         assertEquals("Thomas", testGame.getOpposingPlayer().getName());
 
-        testGame.playTurn(c);
+        assertFalse(testGame.playTurn(c));
 
         assertEquals("Thomas", testGame.getTurnPlayer().getName());
         assertEquals("Jerry", testGame.getOpposingPlayer().getName());
@@ -98,7 +98,7 @@ public class TestGame {
         assertEquals("Jerry", testGame.getTurnPlayer().getName());
         assertEquals("Thomas", testGame.getOpposingPlayer().getName());
 
-        testGame.playTurn(c);
+        assertFalse(testGame.playTurn(c));
 
         assertEquals("Thomas", testGame.getTurnPlayer().getName());
         assertEquals("Jerry", testGame.getOpposingPlayer().getName());
@@ -160,7 +160,7 @@ public class TestGame {
 
         Coordinate c = new Coordinate(8, 1);
 
-        testGame.playTurn(c);
+        assertTrue(testGame.playTurn(c));
 
         assertEquals("Jerry", testGame.getTurnPlayer().getName());
         assertEquals("Thomas", testGame.getOpposingPlayer().getName());
