@@ -46,52 +46,73 @@ public class GamePlayer {
     //          from calling other classes.
     public static void giveMainCommands(GameLauncher launcher) {
         Scanner scanner = new Scanner(System.in); // TODO: what is this warning?
-
         printMainCommandInstructions();
-
         String userCmd = scanner.nextLine();
 
         if (userCmd.equals("c")) {
-           // playCurrentGame(launcher);  TODO: write playCurrentGame
             if (launcher.getCurrentGame() != null) {
                 playCurrentGame(launcher);
                 viewLauncher(launcher);
+                return;
             } else {
                 System.out.println("No Current Game in Progress. Try a Different Action.");
                 System.out.println();
-                giveMainCommands(launcher);
             }
         } else if (userCmd.equals("gl")) {
             if (launcher.getGameList().size() == 0) {
                 System.out.println("Empty Game List, Nothing to See!");
-                giveMainCommands(launcher);
             } else {
-                viewGameList(launcher);
-                giveMainCommands(launcher);
+                viewAndEditGameList(launcher);
             }
         } else if (userCmd.equals("ng")) {
             System.out.println("Making a New Game!");
             initNewGame(launcher);
+            return;
         } else if (userCmd.equals("q")) {
             System.out.println("Thanks for playing! Goodbye!");
+            return;
         } else if (userCmd.equals("s")) {
             if (launcher.getGameList().size() == 0) {
                 System.out.println("No Games in the Game List!");
-                giveMainCommands(launcher);
             } else {
                 setGameListGameAsCurrent(launcher);
-                giveMainCommands(launcher);
             }
         } else {
             System.out.println("Invalid Command! Please try again.");
-            giveMainCommands(launcher);
         }
+        giveMainCommands(launcher);
+    }
+
+    public static void viewAndEditGameList(GameLauncher gl) {
+        Scanner scanner = new Scanner(System.in);
+        viewGameList(gl);
+
+        System.out.println("Do you want to remove any games? (y/n)");
+        String resp = scanner.nextLine();
+
+        if (resp.equals("y")) {
+            viewGameList(gl);
+            System.out.println("Enter the index you would like to remove:");
+            String indexString = scanner.nextLine();
+
+            try {
+                int index = Integer.valueOf(indexString);
+                gl.getGameList().remove(index);
+                System.out.println("Removed index: " + index + "!");
+                viewGameList(gl);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input, please try again...");
+            } catch (IndexOutOfBoundsException e) {
+                System.out.println("Index out of bounds, please try again...");
+            }
+        }
+
     }
 
     // EFFECTS: prints the instructions for main commands run from the main menu
     private static void printMainCommandInstructions() {
         System.out.println("Enter \"c\" to continue playing the current game");
-        System.out.println("Enter \"gl\" to see the game list");
+        System.out.println("Enter \"gl\" to see and remove games from the game list");
         System.out.println("Enter \"s\" to set a game in the game list as the current game");
         System.out.println("Enter \"ng\" to add a new game to the game list");
         System.out.println("Enter \"q\" to quit the launcher");
@@ -107,7 +128,6 @@ public class GamePlayer {
         System.out.println("Playing: " + currentGameTitle);
 
         while (true) {
-
             if (g.isOver()) {
                 System.out.println("The Game has Ended!");
                 System.out.println(g.getWinStatus());
@@ -115,16 +135,15 @@ public class GamePlayer {
                 System.out.println("Returning to main menu...");
                 break;
             }
-
             String turnName = g.getTurnPlayer().getName();
             String oppName = g.getOpposingPlayer().getName();
             System.out.println("It is currently: " + turnName + "'s turn to attack " + oppName + "!");
             System.out.println("Enter an x coordinate to attack");
-            String xString = scanner.nextLine();
+            String stringX = scanner.nextLine();
 
             int x;
             try {
-                x = Integer.valueOf(xString);
+                x = Integer.valueOf(stringX);
                 if (!(0 <= x && x < Board.MAX_BOARD_SIZE)) { 
                     //TODO: this logic should probably be handled by the model...
                     System.out.println("Not a valid coordinate, try again...");
@@ -134,13 +153,12 @@ public class GamePlayer {
                 System.out.println("Invalid input, try again...");
                 continue;
             }
-
             System.out.println("Enter a y coordinate to attack");
-            String yString = scanner.nextLine();
+            String stringY = scanner.nextLine();
             
             int y;
             try {
-                y = Integer.valueOf(yString);
+                y = Integer.valueOf(stringY);
                 if (!(0 <= y && y < Board.MAX_BOARD_SIZE)) { 
                     //TODO: this logic should probably be handled by the model...
                     System.out.println("Not a valid coordinate, try again...");
@@ -209,7 +227,6 @@ public class GamePlayer {
     }
 
     public static void viewGameList(GameLauncher gl) {
-        Scanner scanner = new Scanner(System.in);
         System.out.println("\n\n\n");
         System.out.println("Viewing Game List!");
 
@@ -254,21 +271,17 @@ public class GamePlayer {
     //          in the specified game g
     public static void setupGame(Game g, GameLauncher gameLauncher) {
         Scanner scanner = new Scanner(System.in);
-        System.out.println();
-        System.out.println("Setting up Player One's Ships! Hide the screen from Player Two!");
-        System.out.println("Enter anything when ready to setup Player 1's ships:");
+        playerShipSetupMessage(g.getPlayerOne(), g.getPlayerTwo());
         scanner.nextLine();
 
         setupPlayerShips(g.getPlayerOne());
 
-        System.out.println("Setting up Player Two's Ships! Hide the screen from Player One!");
-        System.out.println("Enter anything when ready to setup Player 2's ships:");
+        playerShipSetupMessage(g.getPlayerTwo(), g.getPlayerOne());
         scanner.nextLine();
 
         setupPlayerShips(g.getPlayerTwo());
 
-        System.out.println("Setup Complete! Starting game and adding to game list!");
-        System.out.println("Do you want to make this game the current game in the launcher? (y/n)");
+        setupCompleteMessage();
         String resp = scanner.nextLine();
 
         while (!(resp.equals("y") || resp.equals("n"))) {
@@ -282,8 +295,6 @@ public class GamePlayer {
             System.out.println("Adding to launcher as current game!");
         }
 
-        System.out.println("\n\n\n");
-
         g.start();
         gameLauncher.addNewGame(g);
         if (resp.equals("y")) {
@@ -291,6 +302,17 @@ public class GamePlayer {
         }
 
         viewLauncher(gameLauncher);
+    }
+
+    private static void setupCompleteMessage() {
+        System.out.println("Setup Complete! Starting game and adding to game list!");
+        System.out.println("Do you want to make this game the current game in the launcher? (y/n)");
+    }
+
+    // EFFECTS: Prints message for setting up ships of player p1
+    private static void playerShipSetupMessage(Player p1, Player p2) {
+        System.out.println("Setting up " + p1.getName() + "\'s Ships! Hide the screen from " + p2.getName() + "!");
+        System.out.println("Enter anything when ready to setup " + p1.getName() + "\'s ships:");
     }
 
     // MODIFIES: p
@@ -332,7 +354,6 @@ public class GamePlayer {
         System.out.println("Current Ship Coordinates");
         displayShipList(p.getRemainingShips());
 
-        System.out.println();
         System.out.println("Enter the name of the ship you would like to move: ");
 
         String shipToEditName = scanner.nextLine();
@@ -340,27 +361,22 @@ public class GamePlayer {
         while (!shipNames.contains(shipToEditName)) {
             System.out.println("Invalid ship name");
             displayShipList(p.getRemainingShips());
-
-            System.out.println();
             System.out.println("Please enter a valid ship name: ");
             shipToEditName = scanner.nextLine();
         }
 
         Ship shipToEdit = p.getRemainingShips().get(shipNames.indexOf(shipToEditName));
-
         System.out.println("Selected ship: ");
         displayShipInfo(shipToEdit);
-        System.out.println();
 
         ArrayList<Coordinate> newCoords = new ArrayList<Coordinate>();
-
         for (int i = 0; i < shipToEdit.getOccupiedSquares().size(); i++) {
             System.out.println("Coordinate" + (i + 1) + "/" + shipToEdit.getOccupiedSquares().size() + "\n");
 
             System.out.println("Enter an x-coordinate (Integer from 0 to 9):");
             int x = Integer.valueOf(scanner.nextLine());
 
-            System.out.println("Enter a y-coordinate (Integer form 0 to 9)");
+            System.out.println("Enter a y-coordinate (Integer from 0 to 9)");
             int y = Integer.valueOf(scanner.nextLine());
 
             newCoords.add(new Coordinate(x, y));
@@ -368,11 +384,16 @@ public class GamePlayer {
 
         boolean moveSuccessful = p.moveShip(shipToEditName, newCoords);
 
+        printShipMoveFeedback(moveSuccessful);
+    }
+
+    // EFFECTS: if moveSuccessful, then prints "Ship Moved Successfully!"
+    //          otherwise prints "Ship Move Failed! Try Again..."
+    private static void printShipMoveFeedback(boolean moveSuccessful) {
         if (moveSuccessful) {
             System.out.println("Ship Moved Successfully!");
         } else {
-            System.out.println("Ship Move Failed!");
-            System.out.println("Make sure the coordinates you enter are all empty and consecutively linear!");
+            System.out.println("Ship Move Failed! Try again...");
         }
     }
 
