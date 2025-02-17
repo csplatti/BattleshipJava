@@ -6,7 +6,7 @@ import java.util.ArrayList;
 //  - player's = board with their own ships and opponents attacks on them
 //  - player's board to keep track of attacks on opponent
 public abstract class Board {
-    protected static final int MAX_BOARD_SIZE = 10;
+    public static final int MAX_BOARD_SIZE = 10;
     protected ArrayList<ArrayList<GamePiece>> boardArray;
 
     // EFFECTS: creates an empty new board
