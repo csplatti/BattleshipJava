@@ -72,6 +72,10 @@ public class GamePlayer {
         viewLauncher(launcher);
     }
 
+    // REQUIRES: !launcher.getGameList().isEmpty()
+    // MODIFIES: launcher
+    // EFFECTS: guides the user through picking a game to play in the game list
+    //          and calling playCurrentGame to allow the user to play that game
     private static void playGameInGameList(GameLauncher launcher) {
         viewGameList(launcher);
         System.out.println("Enter the index of the game you would like to play:");
@@ -89,6 +93,9 @@ public class GamePlayer {
         }
     }
 
+    // REQUIRES: !gl.getGameList().isEmpty()
+    // MODIFIES: gl
+    // EFFECTS: guides user through viewing and removing games from the launcher game list
     public static void viewAndEditGameList(GameLauncher gl) {
         viewGameList(gl);
 
@@ -123,6 +130,7 @@ public class GamePlayer {
         System.out.println("Enter \"q\" to quit the launcher");
     }
 
+    // REQUIRES: currentGame is assigned to a game g that has been started
     // MODIFIES: gl
     // EFFECTS: takes user through turns of player one and player two
     //          in current game in provided launcher
@@ -242,35 +250,8 @@ public class GamePlayer {
         }
     }
 
-    public static void setGameListGameAsCurrent(GameLauncher gl) {
-        viewGameList(gl);
-
-        ArrayList<Integer> indeces = new ArrayList<Integer>();
-
-        for (int i = 0; i < gl.getGameList().size(); i++) {
-            indeces.add(i);
-        }
-
-        System.out.println("Enter the index of the game to set as current game: ");
-        String indexString = scanner.nextLine();
-
-        try {
-            int index = Integer.valueOf(indexString);
-
-            if (!(0 <= index && index < gl.getGameList().size())) {
-                System.out.println("Invalid index, please start again.");
-                return;
-            }
-
-            gl.setCurrentGame(gl.getGameList().get(index));
-
-            System.out.println("Current game set to index: " + index + "!");
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid input, please start again.");
-        }
-
-    }
-
+    // REQUIRES: !gl.getGameList().isEmpty()
+    // EFFECTS: prints out the index, title, and win status of each game in the game list
     public static void viewGameList(GameLauncher gl) {
         System.out.println("Viewing Game List!");
 
@@ -285,6 +266,7 @@ public class GamePlayer {
         }
     }
 
+    // MODIFIES: launcher
     // EFFECTS: guides the user through initializing a new game,
     //          adding the game to the game list and (if the user chooses so)
     //          makes the game the current game in the launcher
@@ -322,14 +304,10 @@ public class GamePlayer {
 
         setupPlayerShips(g.getPlayerTwo());
 
-        setupCompleteMessage();
+        System.out.println("Setup Complete! Starting game and adding to game list!");
 
         g.start();
         gameLauncher.addNewGame(g);
-    }
-
-    private static void setupCompleteMessage() {
-        System.out.println("Setup Complete! Starting game and adding to game list!");
     }
 
     // EFFECTS: Prints message for setting up ships of player p1
