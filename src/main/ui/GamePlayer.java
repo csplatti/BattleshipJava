@@ -244,9 +244,9 @@ public class GamePlayer {
     //          otherwise, prints "( " + x + ", " + y + ") is a MISS..."
     private static void printAttackHitResult(int x, int y, boolean attackHit) {
         if (attackHit) {
-            System.out.println("( " + x + ", " + y + ") is a HIT!");
+            System.out.println("(" + x + ", " + y + ") is a HIT!");
         } else {
-            System.out.println("( " + x + ", " + y + ") is a MISS...");
+            System.out.println("(" + x + ", " + y + ") is a MISS...");
         }
     }
 
