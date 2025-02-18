@@ -33,6 +33,8 @@ public abstract class Board {
     }
 
     // helpers
+    // MODIFIES: this
+    // EFFECTS: fills boardArray with empty game pieces
     void fillDefaultGameBoard() {
         boardArray = new ArrayList<ArrayList<GamePiece>>();
 
