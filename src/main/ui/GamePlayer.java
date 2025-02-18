@@ -14,7 +14,8 @@ import model.Game;
 
 public class GamePlayer {
 
-    public static Scanner scanner = new Scanner(System.in);
+    private static Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) throws Exception {
         GameLauncher launcher = new GameLauncher();
         viewLauncher(launcher);
@@ -47,9 +48,13 @@ public class GamePlayer {
     public static void giveMainCommands(GameLauncher launcher) {
         printMainCommandInstructions();
         String userCmd = scanner.nextLine();
-
+        
         if (userCmd.equals("g")) {
-            playGameInGameList(launcher);
+            if (launcher.getGameList().isEmpty()) {
+                System.out.println("Empty Game List, Initialize a Game First!");
+            } else {
+                playGameInGameList(launcher);
+            }
         } else if (userCmd.equals("gl")) {
             if (launcher.getGameList().size() == 0) {
                 System.out.println("Empty Game List, Nothing to See!");
@@ -57,16 +62,14 @@ public class GamePlayer {
                 viewAndEditGameList(launcher);
             }
         } else if (userCmd.equals("ng")) {
-            System.out.println("Making a New Game!");
             initNewGame(launcher);
-            return;
         } else if (userCmd.equals("q")) {
             System.out.println("Thanks for playing! Goodbye!");
             return;
         } else {
             System.out.println("Invalid Command! Please try again.");
         }
-        giveMainCommands(launcher);
+        viewLauncher(launcher);
     }
 
     private static void playGameInGameList(GameLauncher launcher) {
@@ -101,12 +104,13 @@ public class GamePlayer {
                 int index = Integer.valueOf(indexString);
                 gl.getGameList().remove(index);
                 System.out.println("Removed index: " + index + "!");
-                viewGameList(gl);
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input, please try again...");
             } catch (IndexOutOfBoundsException e) {
                 System.out.println("Index out of bounds, please try again...");
             }
+        } else {
+            System.out.println("Invalid response, returning to launcher...");
         }
 
     }
@@ -268,7 +272,6 @@ public class GamePlayer {
     }
 
     public static void viewGameList(GameLauncher gl) {
-        System.out.println("\n\n\n");
         System.out.println("Viewing Game List!");
 
         ArrayList<Game> gameList = gl.getGameList();
@@ -323,8 +326,6 @@ public class GamePlayer {
 
         g.start();
         gameLauncher.addNewGame(g);
-
-        viewLauncher(gameLauncher);
     }
 
     private static void setupCompleteMessage() {
