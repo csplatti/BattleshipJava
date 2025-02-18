@@ -189,19 +189,20 @@ public class GamePlayer {
 
     // EFFECTS: receives and returns an input i where 0 <= i < Board.MAX_BOARD_SIZE
     public static Coordinate receiveCoordinateInput() {
-        int x = getCoordComponentInput();
+        int x = getCoordComponentInput("x");
         
-        int y = getCoordComponentInput();
+        int y = getCoordComponentInput("y");
 
         return new Coordinate(x, y);
     }
 
+    // REQUIRES: axis is one of "x" or "y"
     // EFFECTS: receives a coordinate component input from user
     //          and returns that input as an integer
-    private static int getCoordComponentInput() {
+    private static int getCoordComponentInput(String axis) {
         int n = -1;
         while (!(0 <= n && n < Board.MAX_BOARD_SIZE)) {
-            System.out.println("Enter an x coordinate to attack");
+            System.out.println("Enter a(n) " + axis + " coordinate to attack");
             String stringX = scanner.nextLine();
             try {
                 n = Integer.valueOf(stringX);
