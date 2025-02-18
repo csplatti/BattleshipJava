@@ -204,6 +204,20 @@ public class TestPlayer {
         }
     }
 
+    @Test
+    void moveShipInvalid() {
+        ArrayList<Coordinate> newCoords = new ArrayList<Coordinate>();
+        Coordinate c1 = new Coordinate(0, 5);
+        Coordinate c2 = new Coordinate(0, 6);
+        Coordinate c3 = new Coordinate(0, 7);
+
+        newCoords.add(c1);
+        newCoords.add(c2);
+        newCoords.add(c3);
+        
+        assertFalse(testPlayerOne.moveShip("Destroyer", newCoords));
+    }
+
     // utility
     static void sinkAllShips(Player p) {
         sinkSubmarine(p);
