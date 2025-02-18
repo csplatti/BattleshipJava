@@ -111,7 +111,7 @@ public class TestShip {
     }
 
     @Test
-    void testShipEqualsFalse() {
+    void testShipEqualsFalseDiffName() {
         ArrayList<Coordinate> coordList1 = new ArrayList<Coordinate>();
         ArrayList<Coordinate> coordList2 = new ArrayList<Coordinate>();
 
@@ -129,6 +129,30 @@ public class TestShip {
 
         Ship s1 = new Ship("s3", coordList1);
         Ship s2 = new Ship("s2", coordList2);
+
+        assertFalse(s1.equalsShip(s2));
+        assertFalse(s2.equalsShip(s1));
+    }
+
+    @Test
+    void testShipEqualsFalseSameName() {
+        ArrayList<Coordinate> coordList1 = new ArrayList<Coordinate>();
+        ArrayList<Coordinate> coordList2 = new ArrayList<Coordinate>();
+
+        Coordinate p11 = new Coordinate(1, 2);
+        Coordinate p12 = new Coordinate(3, 2);
+
+        Coordinate p21 = new Coordinate(5, 9);
+        Coordinate p22 = new Coordinate(1, 3);
+
+        coordList1.add(p11);
+        coordList1.add(p12);
+
+        coordList2.add(p21);
+        coordList2.add(p22);
+
+        Ship s1 = new Ship("s", coordList1);
+        Ship s2 = new Ship("s", coordList2);
 
         assertFalse(s1.equalsShip(s2));
         assertFalse(s2.equalsShip(s1));
