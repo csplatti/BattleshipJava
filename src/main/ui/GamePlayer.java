@@ -157,6 +157,18 @@ public class GamePlayer {
         String turnName = g.getTurnPlayer().getName();
         String oppName = g.getOpposingPlayer().getName();
         System.out.println("It is currently: " + turnName + "'s turn to attack " + oppName + "!");
+        System.out.print(turnName + " has sunk ");
+
+        ArrayList<Ship> shipsSunkByPlayerOne = g.getOpposingPlayer().getShipsSunk();
+        if (shipsSunkByPlayerOne.isEmpty()) {
+            System.out.print("none of " + oppName + "\'s ships!");
+            System.out.println();
+        } else {
+            System.out.println(oppName + "\'s...");
+            for (Ship s : shipsSunkByPlayerOne) {
+                System.out.println("    " + s.getName());
+            }
+        }
     }
 
     // EFFECTS: prints the title of the provided game g
