@@ -5,7 +5,6 @@ import model.GamePiece;
 import model.Player;
 import model.Ship;
 
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -14,16 +13,18 @@ import model.Coordinate;
 import model.Game;
 
 public class GamePlayer {
+
+    public static Scanner scanner = new Scanner(System.in);
     public static void main(String[] args) throws Exception {
         GameLauncher launcher = new GameLauncher();
         viewLauncher(launcher);
+        scanner.close();
     }
 
     // MODIFIES: launcher
     // EFFECTS: Gives the user all launcher information (currentGame & gameList)
     public static void viewLauncher(GameLauncher launcher) {
         ArrayList<Game> gameList = launcher.getGameList();
-        Game currentGame = launcher.getCurrentGame();
 
         System.out.flush();
         System.out.println("Welcome to the BattleShip Launcher!");
@@ -44,25 +45,11 @@ public class GamePlayer {
     //          any modifications made as a result of calling this class are
     //          from calling other classes.
     public static void giveMainCommands(GameLauncher launcher) {
-        Scanner scanner = new Scanner(System.in); // TODO: what is this warning?
         printMainCommandInstructions();
         String userCmd = scanner.nextLine();
 
         if (userCmd.equals("g")) {
-            viewGameList(launcher);
-            System.out.println("Enter the index of the game you would like to play:");
-            String indexString = scanner.nextLine();
-            int index;
-
-            try {
-                index = Integer.valueOf(indexString);
-                launcher.playGame(index);
-                playCurrentGame(launcher);
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid index, try again...");
-            } catch (Exception e) {
-                System.out.println("Invalid input, try again...");
-            }
+            playGameInGameList(launcher);
         } else if (userCmd.equals("gl")) {
             if (launcher.getGameList().size() == 0) {
                 System.out.println("Empty Game List, Nothing to See!");
@@ -82,8 +69,24 @@ public class GamePlayer {
         giveMainCommands(launcher);
     }
 
+    private static void playGameInGameList(GameLauncher launcher) {
+        viewGameList(launcher);
+        System.out.println("Enter the index of the game you would like to play:");
+        String indexString = scanner.nextLine();
+        int index;
+
+        try {
+            index = Integer.valueOf(indexString);
+            launcher.playGame(index);
+            playCurrentGame(launcher);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid index, try again...");
+        } catch (Exception e) {
+            System.out.println("Invalid input, try again...");
+        }
+    }
+
     public static void viewAndEditGameList(GameLauncher gl) {
-        Scanner scanner = new Scanner(System.in);
         viewGameList(gl);
 
         System.out.println("Do you want to remove any games? (y/n)");
@@ -120,54 +123,17 @@ public class GamePlayer {
     // EFFECTS: takes user through turns of player one and player two
     //          in current game in provided launcher
     public static void playCurrentGame(GameLauncher gl) {
-        Scanner scanner = new Scanner(System.in);
         Game g = gl.getCurrentGame();
-        String currentGameTitle = g.getPlayerOne().getName() + " vs " + g.getPlayerTwo().getName();
-        System.out.println("Playing: " + currentGameTitle);
+        displayCurrentGameTitle(g);
 
         while (true) {
             if (g.isOver()) {
-                System.out.println("The Game has Ended!");
-                System.out.println(g.getWinStatus());
-
-                System.out.println("Returning to main menu...");
+                displayGameResults(g);
                 break;
             }
-            String turnName = g.getTurnPlayer().getName();
-            String oppName = g.getOpposingPlayer().getName();
-            System.out.println("It is currently: " + turnName + "'s turn to attack " + oppName + "!");
-            System.out.println("Enter an x coordinate to attack");
-            String stringX = scanner.nextLine();
+            displayTurnInfo(g);
 
-            int x;
-            try {
-                x = Integer.valueOf(stringX);
-                if (!(0 <= x && x < Board.MAX_BOARD_SIZE)) { 
-                    //TODO: this logic should probably be handled by the model...
-                    System.out.println("Not a valid coordinate, try again...");
-                    continue;
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input, try again...");
-                continue;
-            }
-            System.out.println("Enter a y coordinate to attack");
-            String stringY = scanner.nextLine();
-            
-            int y;
-            try {
-                y = Integer.valueOf(stringY);
-                if (!(0 <= y && y < Board.MAX_BOARD_SIZE)) { 
-                    //TODO: this logic should probably be handled by the model...
-                    System.out.println("Not a valid coordinate, try again...");
-                    continue;
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input, try again...");
-                continue;
-            }
-
-            Coordinate attackCoord = new Coordinate(x, y);
+            Coordinate attackCoord = receiveCoordinateInput();
 
             GamePiece pieceAtAttackCoord = g.getTurnPlayer().getAttackBoard().getPieceAtCoord(attackCoord);
             if (!pieceAtAttackCoord.equals(GamePiece.EMPTY)) {
@@ -177,14 +143,7 @@ public class GamePlayer {
 
             boolean attackHit = g.playTurn(attackCoord);
 
-            if (attackHit) {
-                System.out.println("( " + x + ", " + y + ") is a HIT!");
-            } else {
-                System.out.println("( " + x + ", " + y + ") is a MISS...");
-            }
-
-            System.out.println("Enter \"n\" to initiate the next turn");
-            System.out.println("Enter any other key to return to the launcher menu");
+            printTurnResult(attackCoord, attackHit);
             String resp = scanner.nextLine();
 
             if (!resp.equals("n")) {
@@ -193,10 +152,81 @@ public class GamePlayer {
         }
     }
 
+    // EFFECTS: prints a statement informing the user of whos turn it is in the game g
+    private static void displayTurnInfo(Game g) {
+        String turnName = g.getTurnPlayer().getName();
+        String oppName = g.getOpposingPlayer().getName();
+        System.out.println("It is currently: " + turnName + "'s turn to attack " + oppName + "!");
+    }
+
+    // EFFECTS: prints the title of the provided game g
+    private static void displayCurrentGameTitle(Game g) {
+        String currentGameTitle = g.getPlayerOne().getName() + " vs " + g.getPlayerTwo().getName();
+        System.out.println("Playing: " + currentGameTitle);
+    }
+
+    // REQUIRES: g.isOver()
+    // EFFECTS: Prints that the game has ended, displays the win status of the game,
+    //          and displays a message telling the user that the game will return to 
+    //          the main menu
+    private static void displayGameResults(Game g) {
+        System.out.println("The Game has Ended!");
+        System.out.println(g.getWinStatus());
+        System.out.println("Returning to main menu...");
+    }
+
+    // EFFECTS: receives and returns an input i where 0 <= i < Board.MAX_BOARD_SIZE
+    public static Coordinate receiveCoordinateInput() {
+        int x = getCoordComponentInput();
+        
+        int y = getCoordComponentInput();
+
+        return new Coordinate(x, y);
+    }
+
+    // EFFECTS: receives a coordinate component input from user
+    //          and returns that input as an integer
+    private static int getCoordComponentInput() {
+        int n = -1;
+        while (!(0 <= n && n < Board.MAX_BOARD_SIZE)) {
+            System.out.println("Enter an x coordinate to attack");
+            String stringX = scanner.nextLine();
+            try {
+                n = Integer.valueOf(stringX);
+                if (!(0 <= n && n < Board.MAX_BOARD_SIZE)) { 
+                    //TODO: this logic should probably be handled by the model...
+                    System.out.println("Not a valid coordinate, try again...");
+                    continue;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input, try again...");
+                continue;
+            }
+        }
+        return n;
+    } 
+
+    // EFFECTS: prints results of a player's turn and gives command options
+    //          to exit or continue playing current game
+    private static void printTurnResult(Coordinate c, boolean attackHit) {
+        printAttackHitResult(c.getX(), c.getY(), attackHit);
+
+        System.out.println("Enter \"n\" to initiate the next turn");
+        System.out.println("Enter any other key to return to the launcher menu");
+    }
+
+    // EFFECTS: if attackHit, prints "( " + x + ", " + y + ") is a HIT!"
+    //          otherwise, prints "( " + x + ", " + y + ") is a MISS..."
+    private static void printAttackHitResult(int x, int y, boolean attackHit) {
+        if (attackHit) {
+            System.out.println("( " + x + ", " + y + ") is a HIT!");
+        } else {
+            System.out.println("( " + x + ", " + y + ") is a MISS...");
+        }
+    }
+
     public static void setGameListGameAsCurrent(GameLauncher gl) {
         viewGameList(gl);
-
-        Scanner scanner = new Scanner(System.in);
 
         ArrayList<Integer> indeces = new ArrayList<Integer>();
 
@@ -248,8 +278,6 @@ public class GamePlayer {
         System.out.println();
         System.out.println("Making a new Game!");
 
-        Scanner scanner = new Scanner(System.in);
-
         System.out.println("Enter a name for Player One:");
         String playerOneName = scanner.nextLine();
 
@@ -268,7 +296,6 @@ public class GamePlayer {
     // EFFECTS: Guides the user through setting up the ship positions for both players
     //          in the specified game g
     public static void setupGame(Game g, GameLauncher gameLauncher) {
-        Scanner scanner = new Scanner(System.in);
         playerShipSetupMessage(g.getPlayerOne(), g.getPlayerTwo());
         scanner.nextLine();
 
@@ -301,7 +328,6 @@ public class GamePlayer {
     // EFFECTS: guides the user through selecting a ship to move for
     //          the specified player p
     public static void setupPlayerShips(Player p) {
-        Scanner scanner = new Scanner(System.in);
         System.out.println();
         System.out.println("Here are Player " + p.getName() + "\'s Ships and their Coordinates:");
         displayShipList(p.getRemainingShips());
@@ -329,21 +355,14 @@ public class GamePlayer {
     // MODIFIES: p
     // EFFECTS: Guides the user through changing the actual coordinates of a ship of their choosing
     public static void editShipOrientation(Player p) {
-        Scanner scanner = new Scanner(System.in);
         ArrayList<String> shipNames = getShipNames(p.getRemainingShips());
 
-        System.out.println("Changing Ship Orientations for " + p.getName());
-        System.out.println("Current Ship Coordinates");
-        displayShipList(p.getRemainingShips());
-
-        System.out.println("Enter the name of the ship you would like to move: ");
+        initialShipEditingMessage(p);
 
         String shipToEditName = scanner.nextLine();
 
         while (!shipNames.contains(shipToEditName)) {
-            System.out.println("Invalid ship name");
-            displayShipList(p.getRemainingShips());
-            System.out.println("Please enter a valid ship name: ");
+            invalidShipNameInputResponse(p);
             shipToEditName = scanner.nextLine();
         }
 
@@ -365,8 +384,23 @@ public class GamePlayer {
         }
 
         boolean moveSuccessful = p.moveShip(shipToEditName, newCoords);
-
         printShipMoveFeedback(moveSuccessful);
+    }
+
+    // EFFECTS: prints messages to player when ship selection in
+    //          editShipOrientation method is invalid
+    private static void invalidShipNameInputResponse(Player p) {
+        System.out.println("Invalid ship name");
+        displayShipList(p.getRemainingShips());
+        System.out.println("Please enter a valid ship name: ");
+    }
+
+    // EFFECTS: prints initial messages for changing the ship orientations of player p
+    private static void initialShipEditingMessage(Player p) {
+        System.out.println("Changing Ship Orientations for " + p.getName());
+        System.out.println("Current Ship Coordinates");
+        displayShipList(p.getRemainingShips());
+        System.out.println("Enter the name of the ship you would like to move: ");
     }
 
     // EFFECTS: if moveSuccessful, then prints "Ship Moved Successfully!"
