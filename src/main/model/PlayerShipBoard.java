@@ -72,6 +72,10 @@ public class PlayerShipBoard extends Board {
     public boolean moveShip(String shipName, ArrayList<Coordinate> newCoords) {
         Ship targetShip = this.getShipByName(shipName);
 
+        if (targetShip.getOccupiedSquares().size() != newCoords.size()) {
+            return false;
+        }
+
         for (Coordinate c : newCoords) {
             if (this.getPieceAtCoord(c) != GamePiece.EMPTY) {
                 return false;
@@ -122,6 +126,7 @@ public class PlayerShipBoard extends Board {
     }
 
     // helper methods
+    // EFFECTS: returns the first ship in remainingShips with the given name
     private Ship getShipByName(String name) {
         for (Ship s : remainingShips) {
             if (s.getName().equals(name)) {
@@ -131,6 +136,8 @@ public class PlayerShipBoard extends Board {
         return null;
     }
 
+    // MODIFIES: this
+    // EFFECTS: places ship game pieces at the coordinates of each ship in remainingShips
     private void fillBoardWithRemainingShips() {
         for (Ship s : remainingShips) {
             for (Coordinate c : s.getOccupiedSquares()) {
@@ -139,6 +146,7 @@ public class PlayerShipBoard extends Board {
         }
     }
 
+    // EFFECTS: creates a list of all 5 default ships in battleship
     private ArrayList<Ship> initDefaultShipList() {
         ArrayList<Ship> defaultShipList = new ArrayList<Ship>();
         defaultShipList.add(initDestroyerShip());
@@ -149,6 +157,9 @@ public class PlayerShipBoard extends Board {
         return defaultShipList;
     }
 
+    // EFFECTS: creates and returns a destroyer ship (2 long)
+    //          coordinates are arbitrary but always the same
+    //          for all calls this method
     private Ship initDestroyerShip() {
         ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
 
@@ -160,6 +171,9 @@ public class PlayerShipBoard extends Board {
         return new Ship("Destroyer", coords);
     }
 
+    // EFFECTS: creates and returns a battleship (4 long)
+    //          coordinates are arbitrary but always the same
+    //          for all calls this method
     private Ship initBattleshipShip() {
         ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
 
@@ -173,6 +187,9 @@ public class PlayerShipBoard extends Board {
         return new Ship("Battleship", coords);
     }
 
+    // EFFECTS: creates and returns a carrier ship (5 long)
+    //          coordinates are arbitrary but always the same
+    //          for all calls this method
     private Ship initCarrierShip() {
         ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
 
@@ -188,6 +205,9 @@ public class PlayerShipBoard extends Board {
 
     }
 
+    // EFFECTS: creates and returns a cruiser ship (3 long)
+    //          coordinates are arbitrary but always the same
+    //          for all calls this method
     private Ship initCruiserShip() {
         ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
 
@@ -200,6 +220,9 @@ public class PlayerShipBoard extends Board {
         return new Ship("Cruiser", coords);
     }
 
+    // EFFECTS: creates and returns a submarine ship (3 long)
+    //          coordinates are arbitrary but always the same
+    //          for all calls this method
     private Ship initSubmarineShip() {
         ArrayList<Coordinate> coords = new ArrayList<Coordinate>();
 
