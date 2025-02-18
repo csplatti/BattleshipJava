@@ -6,7 +6,6 @@ import java.util.ArrayList;
 //  - name
 //  - attack board
 //  - ship board
-//  - number of ships sunk
 public class Player {
     PlayerAttackBoard attackBoard;
     PlayerShipBoard shipBoard;
@@ -39,7 +38,7 @@ public class Player {
         }
     }
 
-    // REQUIRE: shipBoard.getPieceAtCoord(c) is equal to GamePiece.SHIP OR GamePiece.EMPTY
+    // REQUIRES: shipBoard.getPieceAtCoord(c) is equal to GamePiece.SHIP OR GamePiece.EMPTY
     // MODIFIES: this
     // EFFECTS: returns true if there is a ship at coordinate c and changes the square to HIT
     //          returns false otherwise and places MISS at coordinate c
