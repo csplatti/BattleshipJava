@@ -12,3 +12,5 @@ User stories:
 - As a user, I want to be able to view my list of completed/ongoing Battleship games
 - As a user, I want to be able to select the coordinate locations and orientations of my battle ships at the beginning of a Battleship game
 - As a user, I want to be able to enter a coordinate on my oponents board to attack and afterwards receive feedback on whether or not I hit a ship
+- As a user, I want to have the option to save the current list of games to file
+- As a user, I want to have the option to load a previously saved list of games from a file
