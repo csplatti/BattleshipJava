@@ -2,7 +2,11 @@ package model;
 
 import java.util.ArrayList;
 
-public class Coordinate {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Coordinate implements Writable {
     private static final int MAX_AXIS_DISTANCE = 10;
     private int x;
     private int y;
@@ -51,5 +55,11 @@ public class Coordinate {
 
     public int getY() {
         return this.y;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 }
