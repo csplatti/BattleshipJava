@@ -68,7 +68,7 @@ public abstract class Board implements Writable {
             jsonBoardArray.put(rowArray);
         }
 
-        jObject.put("boardArray", jObject);
+        jObject.put("boardArray", jsonBoardArray);
         return jObject;
     }
 
