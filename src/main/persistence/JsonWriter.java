@@ -32,8 +32,7 @@ public class JsonWriter {
     // EFFECTS: writes JSON representation of workroom to file
     public void write(GameLauncher gl) {
         JSONObject json = gl.toJson();
-        System.out.println(json);
-        //saveToFile(json.toString(TAB));
+        saveToFile(json.toString(TAB));
     }
 
     public void writeAnyJsonObj(JSONObject obj) {

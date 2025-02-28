@@ -4,7 +4,9 @@ import model.GameLauncher;
 import model.GamePiece;
 import model.Player;
 import model.Ship;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -15,6 +17,7 @@ import model.Game;
 public class GamePlayer {
 
     private static Scanner scanner = new Scanner(System.in);
+    private static JsonWriter jWriter = new JsonWriter("./data/lastGameLauncherSave.json");
 
     public static void main(String[] args) throws Exception {
         GameLauncher launcher = new GameLauncher();
@@ -24,7 +27,7 @@ public class GamePlayer {
 
     // MODIFIES: launcher
     // EFFECTS: Gives the user all launcher information (currentGame & gameList)
-    public static void viewLauncher(GameLauncher launcher) {
+    public static void viewLauncher(GameLauncher launcher) throws FileNotFoundException {
         ArrayList<Game> gameList = launcher.getGameList();
 
         System.out.flush();
@@ -45,7 +48,7 @@ public class GamePlayer {
     // EFFECTS: gives user a number of main commands and handles their usage
     // any modifications made as a result of calling this class are
     // from calling other classes.
-    public static void giveMainCommands(GameLauncher launcher) {
+    public static void giveMainCommands(GameLauncher launcher) throws FileNotFoundException {
         printMainCommandInstructions();
         String userCmd = scanner.nextLine();
 
@@ -66,6 +69,10 @@ public class GamePlayer {
         } else if (userCmd.equals("q")) {
             System.out.println("Thanks for playing! Goodbye!");
             return;
+        } else if (userCmd.equals("s")) {
+            jWriter.open();
+            jWriter.write(launcher);
+            jWriter.close();
         } else {
             System.out.println("Invalid Command! Please try again.");
         }
@@ -128,6 +135,8 @@ public class GamePlayer {
         System.out.println("Enter \"g\" to continue playing a game in the game list");
         System.out.println("Enter \"gl\" to see and remove games from the game list");
         System.out.println("Enter \"ng\" to add a new game to the game list");
+        System.out.println();
+        System.out.println("Enter \"s\" to save all current games to file");
         System.out.println("Enter \"q\" to quit the launcher");
     }
 
