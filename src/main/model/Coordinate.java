@@ -59,6 +59,7 @@ public class Coordinate implements Writable {
     }
 
     // CITATION: templated based on toJson method in thingy class in CPSC210 JsonSerializableDemo Repository
+    // EFFECTS: produces a json object to represent a coordinate
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
