@@ -2,10 +2,13 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import persistence.JsonWriter;
 
 public class TestCoordinate {
     Coordinate testCoord1;
@@ -133,6 +136,13 @@ public class TestCoordinate {
     // To JSON
     @Test
     void testToJsonDoesntCrash() {
-        testCoord1.toJson();
+        JsonWriter writer = new JsonWriter("./data/coordTest.json");
+        try {
+            writer.open();
+        } catch (FileNotFoundException e) {
+            System.out.println("No Such File!");
+        }
+        writer.writeAnyJsonObj(testCoord1.toJson());
+        writer.close();
     }
 }

@@ -1,0 +1,17 @@
+{
+    "occupiedSquares": [
+        {
+            "x": 5,
+            "y": 3
+        },
+        {
+            "x": 5,
+            "y": 4
+        },
+        {
+            "x": 5,
+            "y": 5
+        }
+    ],
+    "name": "destroyer"
+}

@@ -2,10 +2,13 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import persistence.JsonWriter;
 
 public class TestPlayer {
     Player testPlayerOne;
@@ -262,7 +265,14 @@ public class TestPlayer {
     // To JSON
     @Test
     void testToJsonDoesntCrash() {
-        testPlayerOne.toJson();
+        JsonWriter writer = new JsonWriter("./data/playerTest.json");
+        try {
+            writer.open();
+        } catch (FileNotFoundException e) {
+            System.out.println("No Such File!");
+        }
+        writer.writeAnyJsonObj(testPlayerOne.toJson());
+        writer.close();
     }
     
 }
