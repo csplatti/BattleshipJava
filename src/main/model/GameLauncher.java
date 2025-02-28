@@ -2,8 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // holds list of games with methods for user to select and play games in it
-public class GameLauncher {
+public class GameLauncher implements Writable {
     ArrayList<Game> gameList;
     Game currentGame;
 
@@ -50,5 +54,12 @@ public class GameLauncher {
     //EFFECTS: sets gameList to provided games arraylist
     public void setGameList(ArrayList<Game> games) {
         this.gameList = games;
+    }
+
+    // EFFECTS: creates a representative JSON object for this GameLauncher
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 }
