@@ -2,10 +2,15 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Abstract class to be extended by both battleship game boards
 //  - player's = board with their own ships and opponents attacks on them
 //  - player's board to keep track of attacks on opponent
-public abstract class Board {
+public abstract class Board implements Writable {
     public static final int MAX_BOARD_SIZE = 10;
     protected ArrayList<ArrayList<GamePiece>> boardArray;
 
@@ -45,6 +50,26 @@ public abstract class Board {
             }
             boardArray.add(nextRow);
         }
+    }
+
+    // CITATION: this method was templated from the thingiesToJson method from the WorkRoom class
+    //           in the CPSC 210 JsonSerializableDemo Repository
+    // EFFECTS: returns the board array as a 2d JSON array
+    @Override
+    public JSONObject toJson() {
+        JSONObject jObject = new JSONObject();
+
+        JSONArray jsonBoardArray = new JSONArray();
+        for (ArrayList<GamePiece> row : boardArray) {
+            JSONArray rowArray = new JSONArray();
+            for (GamePiece p : row) {
+                rowArray.put(p.toString());
+            }
+            jsonBoardArray.put(rowArray);
+        }
+
+        jObject.put("boardArray", jObject);
+        return jObject;
     }
 
 }
