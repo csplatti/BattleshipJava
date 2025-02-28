@@ -46,4 +46,9 @@ public class GameLauncher {
     public Game getCurrentGame() {
         return currentGame;
     }
+
+    //EFFECTS: sets gameList to provided games arraylist
+    public void setGameList(ArrayList<Game> games) {
+        this.gameList = games;
+    }
 }
