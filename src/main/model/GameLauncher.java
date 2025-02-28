@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -59,7 +60,22 @@ public class GameLauncher implements Writable {
     // EFFECTS: creates a representative JSON object for this GameLauncher
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject jObject = new JSONObject();
+        JSONArray jsonGameList = gameListToJson();
+
+        jObject.put("gameList", jsonGameList);
+        jObject.put("currentGame", currentGame.toJson());
+
+        return jObject;
+    }
+
+    // EFFECTS: creates a representative JSON array of the game list
+    private JSONArray gameListToJson() {
+        JSONArray jsonGameList = new JSONArray();
+        for (Game g : gameList) {
+            jsonGameList.put(g.toJson());
+        }
+
+        return jsonGameList;
     }
 }
