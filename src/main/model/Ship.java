@@ -2,8 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // model for a Ship; holds ship length, name, and the squares it occupies
-public class Ship {
+public class Ship implements Writable {
     private String name;
     private ArrayList<Coordinate> occupiedSquares;
 
@@ -59,6 +63,12 @@ public class Ship {
     // EFFECTS: sets occupiedSquares to newCoords
     public void setNewCoords(ArrayList<Coordinate> newCoords) {
         this.occupiedSquares = newCoords;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 
 }
