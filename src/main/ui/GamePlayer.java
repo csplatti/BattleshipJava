@@ -38,17 +38,17 @@ public class GamePlayer {
         System.out.println();
 
         giveMainCommands(launcher);
-        
+
     }
 
     // MODIFIES: launcher
     // EFFECTS: gives user a number of main commands and handles their usage
-    //          any modifications made as a result of calling this class are
-    //          from calling other classes.
+    // any modifications made as a result of calling this class are
+    // from calling other classes.
     public static void giveMainCommands(GameLauncher launcher) {
         printMainCommandInstructions();
         String userCmd = scanner.nextLine();
-        
+
         if (userCmd.equals("g")) {
             if (launcher.getGameList().isEmpty()) {
                 System.out.println("Empty Game List, Initialize a Game First!");
@@ -75,7 +75,7 @@ public class GamePlayer {
     // REQUIRES: !launcher.getGameList().isEmpty()
     // MODIFIES: launcher
     // EFFECTS: guides the user through picking a game to play in the game list
-    //          and calling playCurrentGame to allow the user to play that game
+    // and calling playCurrentGame to allow the user to play that game
     private static void playGameInGameList(GameLauncher launcher) {
         viewGameList(launcher);
         System.out.println("Enter the index of the game you would like to play:");
@@ -95,7 +95,8 @@ public class GamePlayer {
 
     // REQUIRES: !gl.getGameList().isEmpty()
     // MODIFIES: gl
-    // EFFECTS: guides user through viewing and removing games from the launcher game list
+    // EFFECTS: guides user through viewing and removing games from the launcher
+    // game list
     public static void viewAndEditGameList(GameLauncher gl) {
         viewGameList(gl);
 
@@ -133,7 +134,7 @@ public class GamePlayer {
     // REQUIRES: currentGame is assigned to a game g that has been started
     // MODIFIES: gl
     // EFFECTS: takes user through turns of player one and player two
-    //          in current game in provided launcher
+    // in current game in provided launcher
     public static void playCurrentGame(GameLauncher gl) {
         Game g = gl.getCurrentGame();
         displayCurrentGameTitle(g);
@@ -164,7 +165,8 @@ public class GamePlayer {
         }
     }
 
-    // EFFECTS: prints a statement informing the user of whos turn it is in the game g
+    // EFFECTS: prints a statement informing the user of whos turn it is in the game
+    // g
     private static void displayTurnInfo(Game g) {
         String turnName = g.getTurnPlayer().getName();
         String oppName = g.getOpposingPlayer().getName();
@@ -191,8 +193,8 @@ public class GamePlayer {
 
     // REQUIRES: g.isOver()
     // EFFECTS: Prints that the game has ended, displays the win status of the game,
-    //          and displays a message telling the user that the game will return to 
-    //          the main menu
+    // and displays a message telling the user that the game will return to
+    // the main menu
     private static void displayGameResults(Game g) {
         System.out.println("The Game has Ended!");
         System.out.println(g.getWinStatus());
@@ -202,7 +204,7 @@ public class GamePlayer {
     // EFFECTS: receives and returns an input i where 0 <= i < Board.MAX_BOARD_SIZE
     public static Coordinate receiveCoordinateInput() {
         int x = getCoordComponentInput("x");
-        
+
         int y = getCoordComponentInput("y");
 
         return new Coordinate(x, y);
@@ -210,7 +212,7 @@ public class GamePlayer {
 
     // REQUIRES: axis is one of "x" or "y"
     // EFFECTS: receives a coordinate component input from user
-    //          and returns that input as an integer
+    // and returns that input as an integer
     private static int getCoordComponentInput(String axis) {
         int n = -1;
         while (!(0 <= n && n < Board.MAX_BOARD_SIZE)) {
@@ -218,8 +220,8 @@ public class GamePlayer {
             String stringX = scanner.nextLine();
             try {
                 n = Integer.valueOf(stringX);
-                if (!(0 <= n && n < Board.MAX_BOARD_SIZE)) { 
-                    //TODO: this logic should probably be handled by the model...
+                if (!(0 <= n && n < Board.MAX_BOARD_SIZE)) {
+                    // TODO: this logic should probably be handled by the model...
                     System.out.println("Not a valid coordinate, try again...");
                     continue;
                 }
@@ -229,19 +231,19 @@ public class GamePlayer {
             }
         }
         return n;
-    } 
+    }
 
     // EFFECTS: prints results of a player's turn and gives command options
-    //          to exit or continue playing current game
+    // to exit or continue playing current game
     private static void printTurnResult(Coordinate c, boolean attackHit) {
-        printAttackHitResult(c.getX(), c.getY(), attackHit);
+        printAttackHitResult(c.getPosX(), c.getPosY(), attackHit);
 
         System.out.println("Enter \"n\" to initiate the next turn");
         System.out.println("Enter any other key to return to the launcher menu");
     }
 
     // EFFECTS: if attackHit, prints "( " + x + ", " + y + ") is a HIT!"
-    //          otherwise, prints "( " + x + ", " + y + ") is a MISS..."
+    // otherwise, prints "( " + x + ", " + y + ") is a MISS..."
     private static void printAttackHitResult(int x, int y, boolean attackHit) {
         if (attackHit) {
             System.out.println("(" + x + ", " + y + ") is a HIT!");
@@ -251,7 +253,8 @@ public class GamePlayer {
     }
 
     // REQUIRES: !gl.getGameList().isEmpty()
-    // EFFECTS: prints out the index, title, and win status of each game in the game list
+    // EFFECTS: prints out the index, title, and win status of each game in the game
+    // list
     public static void viewGameList(GameLauncher gl) {
         System.out.println("Viewing Game List!");
 
@@ -268,8 +271,8 @@ public class GamePlayer {
 
     // MODIFIES: launcher
     // EFFECTS: guides the user through initializing a new game,
-    //          adding the game to the game list and (if the user chooses so)
-    //          makes the game the current game in the launcher
+    // adding the game to the game list and (if the user chooses so)
+    // makes the game the current game in the launcher
     public static void initNewGame(GameLauncher launcher) {
         Game newGame;
 
@@ -291,8 +294,9 @@ public class GamePlayer {
 
     // REQUIRES: !g.started()
     // MODIFIES: g, gameLauncher
-    // EFFECTS: Guides the user through setting up the ship positions for both players
-    //          in the specified game g
+    // EFFECTS: Guides the user through setting up the ship positions for both
+    // players
+    // in the specified game g
     public static void setupGame(Game g, GameLauncher gameLauncher) {
         playerShipSetupMessage(g.getPlayerOne(), g.getPlayerTwo());
         scanner.nextLine();
@@ -318,12 +322,11 @@ public class GamePlayer {
 
     // MODIFIES: p
     // EFFECTS: guides the user through selecting a ship to move for
-    //          the specified player p
+    // the specified player p
     public static void setupPlayerShips(Player p) {
         System.out.println();
         System.out.println("Here are Player " + p.getName() + "\'s Ships and their Coordinates:");
         displayShipList(p.getRemainingShips());
-
 
         System.out.println("Enter \"c\" to change a ship");
         System.out.println("Enter \"x\" to finalize Player " + p.getName() + "\'s ships");
@@ -345,7 +348,8 @@ public class GamePlayer {
     }
 
     // MODIFIES: p
-    // EFFECTS: Guides the user through changing the actual coordinates of a ship of their choosing
+    // EFFECTS: Guides the user through changing the actual coordinates of a ship of
+    // their choosing
     public static void editShipOrientation(Player p) {
         ArrayList<String> shipNames = getShipNames(p.getRemainingShips());
 
@@ -380,14 +384,15 @@ public class GamePlayer {
     }
 
     // EFFECTS: prints messages to player when ship selection in
-    //          editShipOrientation method is invalid
+    // editShipOrientation method is invalid
     private static void invalidShipNameInputResponse(Player p) {
         System.out.println("Invalid ship name");
         displayShipList(p.getRemainingShips());
         System.out.println("Please enter a valid ship name: ");
     }
 
-    // EFFECTS: prints initial messages for changing the ship orientations of player p
+    // EFFECTS: prints initial messages for changing the ship orientations of player
+    // p
     private static void initialShipEditingMessage(Player p) {
         System.out.println("Changing Ship Orientations for " + p.getName());
         System.out.println("Current Ship Coordinates");
@@ -396,7 +401,7 @@ public class GamePlayer {
     }
 
     // EFFECTS: if moveSuccessful, then prints "Ship Moved Successfully!"
-    //          otherwise prints "Ship Move Failed! Try Again..."
+    // otherwise prints "Ship Move Failed! Try Again..."
     private static void printShipMoveFeedback(boolean moveSuccessful) {
         if (moveSuccessful) {
             System.out.println("Ship Moved Successfully!");
@@ -420,7 +425,7 @@ public class GamePlayer {
     public static void displayShipInfo(Ship s) {
         System.out.print(s.getName() + "; COORDINATES: ");
         for (Coordinate c : s.getOccupiedSquares()) {
-            System.out.print("(" + c.getX() + ", " + c.getY() + ") ");
+            System.out.print("(" + c.getPosX() + ", " + c.getPosY() + ") ");
         }
         System.out.println();
     }

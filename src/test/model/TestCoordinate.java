@@ -11,7 +11,7 @@ public class TestCoordinate {
     Coordinate testCoord1;
     Coordinate testCoord2;
     Coordinate testCoord3;
- 
+
     @BeforeEach
     void runBefore() {
         testCoord1 = new Coordinate(5, 1);
@@ -21,14 +21,14 @@ public class TestCoordinate {
 
     @Test
     void testConstructor() {
-        assertEquals(5, testCoord1.getX());
-        assertEquals(1, testCoord1.getY());
+        assertEquals(5, testCoord1.getPosX());
+        assertEquals(1, testCoord1.getPosY());
 
-        assertEquals(0, testCoord2.getX());
-        assertEquals(1, testCoord2.getY());
+        assertEquals(0, testCoord2.getPosX());
+        assertEquals(1, testCoord2.getPosY());
 
-        assertEquals(5, testCoord3.getX());
-        assertEquals(3, testCoord3.getY());
+        assertEquals(5, testCoord3.getPosX());
+        assertEquals(3, testCoord3.getPosY());
     }
 
     @Test

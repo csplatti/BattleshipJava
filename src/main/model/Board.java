@@ -17,14 +17,14 @@ public abstract class Board {
 
     // MODIFIES: this
     // EFFECTS: places the game piece p at the specified coordinate
-    //          - returns true if the piece is placed successfully
-    //          - returns false if the place cannot be placed there
-    //            - will be different depending on which of subclass the board takes on
+    // - returns true if the piece is placed successfully
+    // - returns false if the place cannot be placed there
+    // - will be different depending on which of subclass the board takes on
     public abstract boolean placePieceAtCoord(Coordinate c, GamePiece p);
 
     // EFFECTS: returns the piece on the board at coordinate c
     public GamePiece getPieceAtCoord(Coordinate c) {
-        return boardArray.get(c.getY()).get(c.getX()); // stub
+        return boardArray.get(c.getPosY()).get(c.getPosX()); // stub
     }
 
     // EFFECTS: returns boardArray

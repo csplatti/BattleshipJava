@@ -19,7 +19,6 @@ public class TestPlayerShipBoard {
     Ship destroyer;
     Ship battleship;
 
-
     @BeforeEach
     void setup() {
         testPlayerShipBoard = new PlayerShipBoard();
@@ -38,14 +37,14 @@ public class TestPlayerShipBoard {
         assertTrue(testPlayerShipBoard.getSunkShips().isEmpty());
     }
 
-    //placePieceAtCoord tests
+    // placePieceAtCoord tests
     @Test
     void testPlaceHitPieceAtShipCoord() {
         Coordinate c = new Coordinate(1, 2);
         assertEquals(GamePiece.SHIP, testPlayerShipBoard.getPieceAtCoord(c));
 
         assertTrue(testPlayerShipBoard.placePieceAtCoord(c, GamePiece.HIT));
-        assertEquals(GamePiece.HIT, testPlayerShipBoard.getPieceAtCoord(c)); 
+        assertEquals(GamePiece.HIT, testPlayerShipBoard.getPieceAtCoord(c));
     }
 
     @Test
@@ -85,8 +84,9 @@ public class TestPlayerShipBoard {
 
         assertTrue(testPlayerShipBoard.receiveAttack(c));
 
-        assertEquals(GamePiece.HIT, testPlayerShipBoard.getPieceAtCoord(c)); 
+        assertEquals(GamePiece.HIT, testPlayerShipBoard.getPieceAtCoord(c));
     }
+
     @Test
     void testReceiveAttackMiss() {
         Coordinate c = new Coordinate(5, 7);
@@ -113,7 +113,6 @@ public class TestPlayerShipBoard {
         newCoords.add(c4);
         newCoords.add(c5);
 
-
         // checks that where the carrier ship will be moved is empty
         for (Coordinate c : newCoords) {
             assertEquals(GamePiece.EMPTY, testPlayerShipBoard.getPieceAtCoord(c));
@@ -135,8 +134,8 @@ public class TestPlayerShipBoard {
         for (Coordinate c : originalCoords) {
             assertEquals(GamePiece.SHIP, testPlayerShipBoard.getPieceAtCoord(c));
         }
-        
-        //verifies that carrier ship is moved successfully to new coords
+
+        // verifies that carrier ship is moved successfully to new coords
         assertTrue(testPlayerShipBoard.moveShip("Carrier", newCoords));
 
         // verifies that carrier ship is at new coords
@@ -164,7 +163,7 @@ public class TestPlayerShipBoard {
         for (Coordinate p1 : newCoords) {
             boolean foundCoord = false;
             for (Coordinate p2 : currentCoords) {
-                if (p1.getX() == p2.getX() && p1.getY() == p2.getY()) {
+                if (p1.getPosX() == p2.getPosX() && p1.getPosY() == p2.getPosY()) {
                     foundCoord = true;
                     break;
                 }
@@ -183,7 +182,6 @@ public class TestPlayerShipBoard {
         newCoords.add(c1);
         newCoords.add(c2);
         newCoords.add(c3);
-
 
         // checks that where the cruiser ship will be moved is empty
         for (Coordinate c : newCoords) {
@@ -204,8 +202,8 @@ public class TestPlayerShipBoard {
         for (Coordinate c : originalCoords) {
             assertEquals(GamePiece.SHIP, testPlayerShipBoard.getPieceAtCoord(c));
         }
-        
-        //verifies that cruiser ship is moved successfully to new coords
+
+        // verifies that cruiser ship is moved successfully to new coords
         assertTrue(testPlayerShipBoard.moveShip("Cruiser", newCoords));
 
         // verifies that cruiser ship is at new coords
@@ -233,7 +231,7 @@ public class TestPlayerShipBoard {
         for (Coordinate p1 : newCoords) {
             boolean foundCoord = false;
             for (Coordinate p2 : currentCoords) {
-                if (p1.getX() == p2.getX() && p1.getY() == p2.getY()) {
+                if (p1.getPosX() == p2.getPosX() && p1.getPosY() == p2.getPosY()) {
                     foundCoord = true;
                     break;
                 }
@@ -297,7 +295,7 @@ public class TestPlayerShipBoard {
         assertFalse(testPlayerShipBoard.defeated());
     }
 
-    @Test 
+    @Test
     void testDefeatedWhenDefeated() {
         sinkAllShips();
 
@@ -323,7 +321,7 @@ public class TestPlayerShipBoard {
     void sinkSubmarine() {
         assertTrue(testPlayerShipBoard.receiveAttack(new Coordinate(6, 8)));
         assertTrue(testPlayerShipBoard.receiveAttack(new Coordinate(7, 8)));
-        assertTrue(testPlayerShipBoard.receiveAttack(new Coordinate(8, 8))); 
+        assertTrue(testPlayerShipBoard.receiveAttack(new Coordinate(8, 8)));
     }
 
     void sinkDestroyer() {
@@ -363,7 +361,7 @@ public class TestPlayerShipBoard {
         coords.add(new Coordinate(1, 5));
         coords.add(new Coordinate(1, 6));
 
-        assertTrue(Coordinate.colinearAndParallelToAxis(coords)); 
+        assertTrue(Coordinate.colinearAndParallelToAxis(coords));
 
         carrier = new Ship("Carrier", coords);
 
@@ -376,7 +374,7 @@ public class TestPlayerShipBoard {
         coords.add(new Coordinate(4, 6));
         coords.add(new Coordinate(4, 7));
 
-        assertTrue(Coordinate.colinearAndParallelToAxis(coords)); 
+        assertTrue(Coordinate.colinearAndParallelToAxis(coords));
 
         cruiser = new Ship("Cruiser", coords);
     }
@@ -388,7 +386,7 @@ public class TestPlayerShipBoard {
         coords.add(new Coordinate(7, 8));
         coords.add(new Coordinate(8, 8));
 
-        assertTrue(Coordinate.colinearAndParallelToAxis(coords)); 
+        assertTrue(Coordinate.colinearAndParallelToAxis(coords));
 
         submarine = new Ship("Submarine", coords);
 
@@ -400,7 +398,7 @@ public class TestPlayerShipBoard {
         coords.add(new Coordinate(7, 1));
         coords.add(new Coordinate(8, 1));
 
-        assertTrue(Coordinate.colinearAndParallelToAxis(coords)); 
+        assertTrue(Coordinate.colinearAndParallelToAxis(coords));
 
         destroyer = new Ship("Destroyer", coords);
     }
@@ -413,7 +411,7 @@ public class TestPlayerShipBoard {
         coords.add(new Coordinate(5, 3));
         coords.add(new Coordinate(6, 3));
 
-        assertTrue(Coordinate.colinearAndParallelToAxis(coords)); 
+        assertTrue(Coordinate.colinearAndParallelToAxis(coords));
 
         battleship = new Ship("Battleship", coords);
     }
@@ -441,14 +439,14 @@ public class TestPlayerShipBoard {
 
         for (Ship s : defaultShipList) {
             for (Coordinate c : s.getOccupiedSquares()) {
-                defaultGameBoard.get(c.getY()).set(c.getX(), GamePiece.SHIP);
+                defaultGameBoard.get(c.getPosY()).set(c.getPosX(), GamePiece.SHIP);
             }
         }
     }
 
     void printBoard(ArrayList<ArrayList<GamePiece>> board) {
         for (ArrayList<GamePiece> arr : board) {
-            for (GamePiece p: arr) {
+            for (GamePiece p : arr) {
                 System.out.print(p.name() + " ");
             }
             System.out.println();
