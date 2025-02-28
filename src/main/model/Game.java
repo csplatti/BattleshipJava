@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Object storing all information in an ongoing or finished Battleship game
-public class Game {
+public class Game implements Writable {
     Player playerOne;
     Player playerTwo;
     Player turnPlayer;
@@ -110,6 +114,12 @@ public class Game {
     // EFFECTS: returns winStatus
     public String getWinStatus() {
         return winStatus; 
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
     
 }
