@@ -2,11 +2,15 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // represents a player in the game battleship with their own
 //  - name
 //  - attack board
 //  - ship board
-public class Player {
+public class Player implements Writable {
     PlayerAttackBoard attackBoard;
     PlayerShipBoard shipBoard;
     String name;
@@ -96,6 +100,12 @@ public class Player {
     // EFFECTS: returns the player's attack board
     public PlayerAttackBoard getAttackBoard() {
         return attackBoard;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 
 }
