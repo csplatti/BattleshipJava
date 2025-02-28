@@ -4,12 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.Writable;
-
 // board for player's own ships and opponent's attack markers
-public class PlayerShipBoard extends Board implements Writable {
+public class PlayerShipBoard extends Board {
     public static final int NUM_DEFAULT_SHIPS = 5;
     private ArrayList<Ship> sunkShips;
     private ArrayList<Ship> remainingShips;
@@ -244,10 +243,30 @@ public class PlayerShipBoard extends Board implements Writable {
 
     }
 
+    // EFFECTS: returns a json object for this PlayerShipBoard
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject jsonBoardObject = super.toJson();
+        JSONObject jsonPlayerShipBoard = new JSONObject();
+
+        JSONArray jsonSunkShipsArray = shipArrayToJsonArray(sunkShips);
+        JSONArray jsonRemainingShipsArray = shipArrayToJsonArray(remainingShips);
+
+        jsonPlayerShipBoard.put("board", jsonBoardObject);
+        jsonPlayerShipBoard.put("sunkShips", jsonSunkShipsArray);
+        jsonPlayerShipBoard.put("remainingShips", jsonRemainingShipsArray);
+        return jsonPlayerShipBoard;
+    }
+
+    // EFFECTS: produces a json array for the provided list of ships
+    private JSONArray shipArrayToJsonArray(ArrayList<Ship> ships) {
+        JSONArray shipsJsonArray = new JSONArray();
+
+        for (Ship s : ships) {
+            shipsJsonArray.put(s.toJson());
+        }
+
+        return shipsJsonArray;
     }
 
 }
