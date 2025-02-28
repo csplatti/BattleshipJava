@@ -64,7 +64,6 @@ public class GameLauncher implements Writable {
         JSONArray jsonGameList = gameListToJson();
 
         jObject.put("gameList", jsonGameList);
-        jObject.put("currentGame", currentGame.toJson());
 
         return jObject;
     }
