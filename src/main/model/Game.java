@@ -116,10 +116,28 @@ public class Game implements Writable {
         return winStatus; 
     }
 
+    // EFFECTS: creates and returns a representative JSON object for this game
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject jObject = new JSONObject();
+
+        jObject.put("playerOne", playerOne.toJson());
+        jObject.put("playerTwo", playerTwo.toJson());
+
+        if (playerOne == turnPlayer) {
+            jObject.put("turnPlayer", 1);
+            jObject.put("opposingPlayer", 2);
+        } else {
+            jObject.put("turnPlayer", 2);
+            jObject.put("opposingPlayer", 1);
+        }
+
+        jObject.put("gameStarted", gameStarted);
+        jObject.put("gameFinished", gameFinished);
+
+        jObject.put("winStatus", winStatus);
+
+        return jObject;
     }
     
 }
