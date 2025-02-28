@@ -1,5 +1,7 @@
 package model;
 
+import org.json.JSONObject;
+
 // Game board for player to track their attacks on their opponent
 // Board can only have HIT, MISS, and EMPTY squares
 public class PlayerAttackBoard extends Board {
@@ -28,6 +30,16 @@ public class PlayerAttackBoard extends Board {
     // EFFECTS: returns the gamePiece at coordinate c on playerAttackBoard
     public GamePiece getPieceAtCoord(Coordinate c) {
         return boardArray.get(c.getPosY()).get(c.getPosX());
+    }
+
+    // EFFECTS: creates and returns a JSON object for this PlayerAttackBoard
+    @Override
+    public JSONObject toJson() {
+        JSONObject jObject = new JSONObject();
+
+        jObject.put("board", super.toJson());
+
+        return jObject;
     }
 
 }
