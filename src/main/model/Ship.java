@@ -1,7 +1,9 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collection;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -65,10 +67,27 @@ public class Ship implements Writable {
         this.occupiedSquares = newCoords;
     }
 
+    // CITATION: templated based on toJson method in thingy class in CPSC210 JsonSerializableDemo Repository
+    // EFFECTS: Creates a representative JSON object of this ship
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("occupiedSquares", coordsToJson());
+        return json;
+    }
+
+    // CITATION: this method was templated from the thingiesToJson method from the WorkRoom class
+    //           in the CPSC 210 JsonSerializableDemo Repository
+    // EFFECTS: returns the coords list as a JSON array
+    private JSONArray coordsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Coordinate c : occupiedSquares) {
+            jsonArray.put(c.toJson());
+        }
+
+        return jsonArray;
     }
 
 }
