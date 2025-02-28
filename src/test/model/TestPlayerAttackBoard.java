@@ -66,4 +66,10 @@ public class TestPlayerAttackBoard {
 
         assertEquals(GamePiece.EMPTY, testPlayerAttackBoard.getPieceAtCoord(c));
     }
+
+    // To JSON
+    @Test
+    void testToJsonDoesntCrash() {
+        testPlayerAttackBoard.toJson();
+    }
 }

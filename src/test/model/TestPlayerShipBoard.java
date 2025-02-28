@@ -452,4 +452,10 @@ public class TestPlayerShipBoard {
             System.out.println();
         }
     }
+
+    // To JSON
+    @Test
+    void testToJsonDoesntCrash() {
+        testPlayerShipBoard.toJson();
+    }
 }

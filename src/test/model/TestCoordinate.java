@@ -129,4 +129,10 @@ public class TestCoordinate {
         assertFalse(p1.equalsCoord(p2));
         assertFalse(p2.equalsCoord(p1));
     }
+
+    // To JSON
+    @Test
+    void testToJsonDoesntCrash() {
+        testCoord1.toJson();
+    }
 }

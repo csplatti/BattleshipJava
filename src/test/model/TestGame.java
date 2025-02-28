@@ -169,4 +169,10 @@ public class TestGame {
         assertTrue(testGame.isOver());
         assertEquals("Jerry Has Won!", testGame.getWinStatus());
     }
+
+    // To JSON
+    @Test
+    void testToJsonDoesntCrash() {
+        testGame.toJson();
+    }
 }

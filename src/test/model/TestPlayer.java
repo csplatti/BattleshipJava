@@ -258,5 +258,11 @@ public class TestPlayer {
         assertTrue(p.receiveAttack(new Coordinate(4, 6)));
         assertTrue(p.receiveAttack(new Coordinate(4, 7)));
     }
+
+    // To JSON
+    @Test
+    void testToJsonDoesntCrash() {
+        testPlayerOne.toJson();
+    }
     
 }

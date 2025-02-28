@@ -158,4 +158,9 @@ public class TestShip {
         assertFalse(s2.equalsShip(s1));
     }
 
+    // To JSON
+    @Test
+    void testToJsonDoesntCrash() {
+        testShip1.toJson();
+    }
 }

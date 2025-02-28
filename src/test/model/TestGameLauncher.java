@@ -114,4 +114,10 @@ public class TestGameLauncher {
         assertEquals("Corbin", g.getPlayerOne().getName());
         assertEquals("Jacob", g.getPlayerTwo().getName());
     }
+
+    // To JSON
+    @Test
+    void testToJsonDoesntCrash() {
+        testLauncher.toJson();
+    }
 }
