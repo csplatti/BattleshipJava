@@ -102,10 +102,16 @@ public class Player implements Writable {
         return attackBoard;
     }
 
+    // EFFECTS: creates a representative json object for this player
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject jObject = new JSONObject();
+
+        jObject.put("name", name);
+        jObject.put("attackBoard", attackBoard.toJson());
+        jObject.put("shipBoard", shipBoard.toJson());
+
+        return jObject;
     }
 
 }
