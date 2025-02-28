@@ -4,8 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // board for player's own ships and opponent's attack markers
-public class PlayerShipBoard extends Board {
+public class PlayerShipBoard extends Board implements Writable {
     public static final int NUM_DEFAULT_SHIPS = 5;
     private ArrayList<Ship> sunkShips;
     private ArrayList<Ship> remainingShips;
@@ -238,6 +242,12 @@ public class PlayerShipBoard extends Board {
 
         return new Ship("Submarine", coords);
 
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 
 }
