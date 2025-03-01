@@ -29,6 +29,15 @@ public class JsonReader {
         this.source = source;
     }
 
+    // CITATION: directly copied method from JsonReader class in the JsonSerializationDemo repository
+    // EFFECTS: reads workroom from file and returns it;
+    // throws IOException if an error occurs reading data from file
+    public GameLauncher read() throws IOException {
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseGameLauncher(jsonObject);
+    }
+
     // CITATION: templated from parseWorkRoom method in JsonReader class in JsonSerializationDemo repo
     // EFFECTS: parses GameLauncher from json object and returns it
     public GameLauncher parseGameLauncher(JSONObject jsonObject) {
