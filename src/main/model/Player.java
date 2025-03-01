@@ -120,7 +120,7 @@ public class Player implements Writable {
     }
 
     // EFFECTS: sets attackBoard to the provided PlayerShipBoard
-    public void setShipBoard(PlayerAttackBoard pab) {
+    public void setAttackBoard(PlayerAttackBoard pab) {
         this.attackBoard = pab;
     }
 
