@@ -73,7 +73,7 @@ public class TestPlayerAttackBoard {
     // To JSON
     @Test
     void testToJsonDoesntCrash() {
-        JsonWriter writer = new JsonWriter("./data/playerAttackBoardTest.json");
+        JsonWriter writer = new JsonWriter("./data/testing/write/playerAttackBoardTest.json");
         try {
             writer.open();
         } catch (FileNotFoundException e) {

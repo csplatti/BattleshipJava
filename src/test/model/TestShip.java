@@ -164,7 +164,7 @@ public class TestShip {
     // To JSON
     @Test
     void testToJsonDoesntCrash() {
-        JsonWriter writer = new JsonWriter("./data/shipTest.json");
+        JsonWriter writer = new JsonWriter("./data/testing/write/shipTest.json");
         try {
             writer.open();
         } catch (FileNotFoundException e) {

@@ -136,7 +136,7 @@ public class TestCoordinate {
     // To JSON
     @Test
     void testToJsonDoesntCrash() {
-        JsonWriter writer = new JsonWriter("./data/coordTest.json");
+        JsonWriter writer = new JsonWriter("./data/testing/write/coordTest.json");
         try {
             writer.open();
         } catch (FileNotFoundException e) {

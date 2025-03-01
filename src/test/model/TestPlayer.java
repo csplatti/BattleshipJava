@@ -265,7 +265,7 @@ public class TestPlayer {
     // To JSON
     @Test
     void testToJsonDoesntCrash() {
-        JsonWriter writer = new JsonWriter("./data/playerTest.json");
+        JsonWriter writer = new JsonWriter("./data/testing/write/playerTest.json");
         try {
             writer.open();
         } catch (FileNotFoundException e) {

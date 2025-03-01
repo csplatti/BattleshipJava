@@ -459,7 +459,7 @@ public class TestPlayerShipBoard {
     // To JSON
     @Test
     void testToJsonDoesntCrash() {
-        JsonWriter writer = new JsonWriter("./data/playerShipBoardTest.json");
+        JsonWriter writer = new JsonWriter("./data/testing/write/playerShipBoardTest.json");
         try {
             writer.open();
         } catch (FileNotFoundException e) {
