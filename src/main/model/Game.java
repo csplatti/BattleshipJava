@@ -35,6 +35,11 @@ public class Game implements Writable {
         winStatus = "Game Not Started...";
     }
 
+    // EFFECTS: creates a Game object with no initialized fields
+    public Game() {
+
+    }
+
     // REQUIRES: !gameStarted
     // MODIFIES: this
     // EFFECTS: sets gameStarted to true and winStatus to "Game Ongoing..."
@@ -119,25 +124,71 @@ public class Game implements Writable {
     // EFFECTS: creates and returns a representative JSON object for this game
     @Override
     public JSONObject toJson() {
-        JSONObject jObject = new JSONObject();
+        JSONObject jsonObject = new JSONObject();
 
-        jObject.put("playerOne", playerOne.toJson());
-        jObject.put("playerTwo", playerTwo.toJson());
+        jsonObject.put("playerOne", playerOne.toJson());
+        jsonObject.put("playerTwo", playerTwo.toJson());
 
         if (playerOne == turnPlayer) {
-            jObject.put("turnPlayer", 1);
-            jObject.put("opposingPlayer", 2);
+            jsonObject.put("turnPlayer", 1);
+            jsonObject.put("opposingPlayer", 2);
         } else {
-            jObject.put("turnPlayer", 2);
-            jObject.put("opposingPlayer", 1);
+            jsonObject.put("turnPlayer", 2);
+            jsonObject.put("opposingPlayer", 1);
         }
 
-        jObject.put("gameStarted", gameStarted);
-        jObject.put("gameFinished", gameFinished);
+        jsonObject.put("gameStarted", gameStarted);
+        jsonObject.put("gameFinished", gameFinished);
 
-        jObject.put("winStatus", winStatus);
+        jsonObject.put("winStatus", winStatus);
 
-        return jObject;
+        return jsonObject;
+    }
+
+    // REQUIRES: p != playerTwo
+    // MODIFIES: this
+    // EFFECTS: sets playerOne to specified Player
+    public void setPlayerOne(Player p) {
+        this.playerOne = p;
+    }
+
+    // REQUIRES: p != playerOne
+    // MODIFIES: this
+    // EFFECTS: sets playerTwo to specified Player
+    public void setPlayerTwo(Player p) {
+        this.playerTwo = p;
+    }
+
+    // REQUIRES: p is one of playerOne or playerTwo
+    // MODIFIES: this
+    // EFFECTS: sets turnPlayer to specified Player
+    public void setTurnPlayer(Player p) {
+        this.turnPlayer = p;
+    } 
+
+    // REQUIRES: p is one of playerOne or playerTwo
+    // MODIFIES: this
+    // EFFECTS: sets opposingPlayer to specified Player
+    public void setOppPlayer(Player p) {
+        this.opposingPlayer = p;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets win status to given string
+    public void setWinStatus(String ws) {
+        this.winStatus = ws;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets gameStarted to given boolean
+    public void setStarted(Boolean s) {
+        this.gameStarted = s;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets gameFinished to given boolean
+    public void setGameFinished(Boolean s) {
+        this.gameFinished = s;
     }
     
 }
