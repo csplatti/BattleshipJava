@@ -114,4 +114,19 @@ public class Player implements Writable {
         return jObject;
     }
 
+    // EFFECTS: sets shipBoard to the provided PlayerShipBoard
+    public void setShipBoard(PlayerShipBoard psb) {
+        this.shipBoard = psb;
+    }
+
+    // EFFECTS: sets attackBoard to the provided PlayerShipBoard
+    public void setShipBoard(PlayerAttackBoard pab) {
+        this.attackBoard = pab;
+    }
+
+    // EFFECTS: sets name to provided name
+    public void setName(String name) {
+        this.name = name;
+    }
+
 }
