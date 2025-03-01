@@ -269,4 +269,14 @@ public class PlayerShipBoard extends Board {
         return shipsJsonArray;
     }
 
+    // EFFECTS: sets remainingShips to provided ships array
+    public void setRemainingShips(ArrayList<Ship> ships) {
+        this.remainingShips = ships;
+    }
+
+    // EFFECTS: sets sunkShips to provided ships array
+    public void setSunkShips(ArrayList<Ship> ships) {
+        this.sunkShips = ships;
+    }
+
 }

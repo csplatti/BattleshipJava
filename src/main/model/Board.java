@@ -72,4 +72,9 @@ public abstract class Board implements Writable {
         return jObject;
     }
 
+    // EFFECTS: sets board array to provided board array
+    public void setBoardArray(ArrayList<ArrayList<GamePiece>> boardArray) {
+        this.boardArray = boardArray;
+    }
+
 }
