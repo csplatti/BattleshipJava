@@ -342,12 +342,12 @@
                 "EMPTY"
             ]
         ]}},
-        "name": "a"
+        "name": "b"
     },
     "opposingPlayer": 2,
-    "winStatus": "Game Ongoing...",
+    "winStatus": "Game Not Started...",
     "turnPlayer": 1,
-    "gameStarted": true,
+    "gameStarted": false,
     "gameFinished": false,
     "playerOne": {
         "shipBoard": {
@@ -692,6 +692,6 @@
                 "EMPTY"
             ]
         ]}},
-        "name": "b"
+        "name": "a"
     }
 }]}

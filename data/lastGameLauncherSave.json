@@ -342,7 +342,7 @@
                 "EMPTY"
             ]
         ]}},
-        "name": ""
+        "name": "x"
     },
     "opposingPlayer": 2,
     "winStatus": "Game Ongoing...",
@@ -692,6 +692,6 @@
                 "EMPTY"
             ]
         ]}},
-        "name": "a"
+        "name": ""
     }
 }]}

@@ -45,8 +45,8 @@ public class TestJsonReader {
         assertEquals(1, gl.getGameList().size());
         Game g = gl.getGameList().get(0);
 
-        assertEquals("Game Ongoing...", g.getWinStatus());
-        assertTrue(g.started());
+        assertEquals("Game Not Started...", g.getWinStatus());
+        assertFalse(g.started());
         assertFalse(g.isOver());
 
         Player p1 = g.getPlayerOne();
@@ -54,24 +54,24 @@ public class TestJsonReader {
         assertEquals("a", p1.getName());
         assertEquals("b", p2.getName());
 
-        assertEquals(0, p1.getShipsSunk());
-        assertEquals(0, p2.getShipsSunk());
+        assertEquals(0, p1.getShipsSunk().size());
+        assertEquals(0, p2.getShipsSunk().size());
 
-        assertEquals(5, p1.getRemainingShips());
-        assertEquals(5, p2.getRemainingShips());
+        assertEquals(5, p1.getRemainingShips().size());
+        assertEquals(5, p2.getRemainingShips().size());
 
         Player testPlayer = new Player("test");
 
         assertBoardsEqual(testPlayer.getAttackBoard(), p1.getAttackBoard());
         assertBoardsEqual(testPlayer.getAttackBoard(), p2.getAttackBoard());
 
-        assertBoardsEqual(testPlayer.getAttackBoard(), p1.getShipBoard());
-        assertBoardsEqual(testPlayer.getAttackBoard(), p2.getShipBoard());
+        assertBoardsEqual(testPlayer.getShipBoard(), p1.getShipBoard());
+        assertBoardsEqual(testPlayer.getShipBoard(), p2.getShipBoard());
     }
 
     private void assertBoardsEqual(Board b1, Board b2) {
         for (int i = 0; i < b1.getGameArray().size(); i++) {
-            for (int j = 0; j < b1.getGameArray().get(j).size(); j++) {
+            for (int j = 0; j < b1.getGameArray().get(i).size(); j++) {
                 Coordinate c = new Coordinate(i, j);
                 assertEquals(b1.getPieceAtCoord(c), b2.getPieceAtCoord(c));
             }
