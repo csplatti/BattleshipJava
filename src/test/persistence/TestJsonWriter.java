@@ -7,17 +7,13 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.Board;
-import model.Coordinate;
 import model.Game;
 import model.GameLauncher;
-import model.Player;
 
 public class TestJsonWriter {
     String writerPath = "./data/testing/write/gameLauncherTest.json";
@@ -43,25 +39,15 @@ public class TestJsonWriter {
 
         try {
             testWriter.open();
+            testWriter.write(gl);
+            testWriter.close();
         } catch (FileNotFoundException e) {
             testWriter = null;
         }
-        testWriter.write(gl);
-        testWriter.close();
 
         try {
             String expected = readFile(readerPath);
-            //System.out.println(expected);
             String actual = readFile(writerPath);
-            System.out.println();
-            //System.out.println(actual);
-            System.out.println();
-            ArrayList<String> diffs = diffBetweenStrings(expected, actual);
-            for (String s : diffs) {
-                System.out.println(s);
-            }
-            System.out.println();
-            System.out.println();
             assertTrue(expected.equals(actual));
         } catch (IOException e) {
             fail("IOException Thrown!");
@@ -77,15 +63,5 @@ public class TestJsonWriter {
         }
 
         return contentBuilder.toString();
-    }
-
-    private ArrayList<String> diffBetweenStrings(String s1, String s2) {
-        ArrayList<String> diffs = new ArrayList<String>();
-        for (int i = 0; i < s1.length() && i < s2.length(); i++) {
-            if (s1.charAt(i) != s2.charAt(i)) {
-                diffs.add("" + s1.charAt(i) + s2.charAt(i));
-            }
-        }
-        return diffs;
     }
 }

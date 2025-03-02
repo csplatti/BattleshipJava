@@ -4,9 +4,11 @@ import model.GameLauncher;
 import model.GamePiece;
 import model.Player;
 import model.Ship;
+import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -18,6 +20,7 @@ public class GamePlayer {
 
     private static Scanner scanner = new Scanner(System.in);
     private static JsonWriter jWriter = new JsonWriter("./data/lastGameLauncherSave.json");
+    private static JsonReader jReader = new JsonReader("./data/lastGameLauncherSave.json");
 
     public static void main(String[] args) throws Exception {
         GameLauncher launcher = new GameLauncher();
@@ -73,6 +76,12 @@ public class GamePlayer {
             jWriter.open();
             jWriter.write(launcher);
             jWriter.close();
+        } else if (userCmd.equals("l")) {
+            try {
+                launcher = jReader.read();
+            } catch (IOException e) {
+                System.out.println("Error loading file, invalid file path!");
+            }
         } else {
             System.out.println("Invalid Command! Please try again.");
         }

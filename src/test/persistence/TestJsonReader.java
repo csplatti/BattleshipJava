@@ -2,11 +2,8 @@ package persistence;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import model.Board;
@@ -49,6 +46,10 @@ public class TestJsonReader {
         assertFalse(g.started());
         assertFalse(g.isOver());
 
+        assertExpectedPlayerStates(g);
+    }
+
+    private void assertExpectedPlayerStates(Game g) {
         Player p1 = g.getPlayerOne();
         Player p2 = g.getPlayerTwo();
         assertEquals("a", p1.getName());
