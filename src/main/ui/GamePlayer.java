@@ -34,6 +34,7 @@ public class GamePlayer {
         ArrayList<Game> gameList = launcher.getGameList();
 
         System.out.flush();
+        System.out.println("==========================================================");
         System.out.println("Welcome to the BattleShip Launcher!");
         System.out.println();
         if (gameList.size() != 0) {
@@ -145,6 +146,7 @@ public class GamePlayer {
         System.out.println("Enter \"gl\" to see and remove games from the game list");
         System.out.println("Enter \"ng\" to add a new game to the game list");
         System.out.println();
+        System.out.println("Enter \"l\" to load in the last save");
         System.out.println("Enter \"s\" to save all current games to file");
         System.out.println("Enter \"q\" to quit the launcher");
     }
