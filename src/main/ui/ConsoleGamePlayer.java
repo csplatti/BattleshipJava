@@ -16,7 +16,7 @@ import model.Board;
 import model.Coordinate;
 import model.Game;
 
-public class GamePlayer {
+public class ConsoleGamePlayer {
 
     private static Scanner scanner = new Scanner(System.in);
     private static JsonWriter jWriter = new JsonWriter("./data/lastGameLauncherSave.json");
