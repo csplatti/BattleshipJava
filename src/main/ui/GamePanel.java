@@ -3,12 +3,17 @@ package ui;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Rectangle;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+import org.w3c.dom.events.MouseEvent;
 
 // CITATION: This class was templated from the GamePanel class in the CPSC210 BO2-SpaceInvadersBase Repo
 //  link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
@@ -18,8 +23,16 @@ public class GamePanel extends JPanel {
     private static final int WINDOW_WIDTH = 800;
     private static final int WINDOW_HEIGHT = 600;
 
-    public GamePanel() {
+    BattleShipPlayer parentPlayer;
+
+    JButton viewOngoingGamesButton;
+    JButton newGameButton;
+    JButton loadLastSaveButton;
+    JButton saveCurrentGames;
+
+    public GamePanel(BattleShipPlayer parentPlayer) {
         super();
+        this.parentPlayer = parentPlayer;
         setPreferredSize(new Dimension(WINDOW_WIDTH, WINDOW_HEIGHT));
 
         setupPanel();
@@ -44,21 +57,17 @@ public class GamePanel extends JPanel {
     // MODIFIES: this
     // EFFECTS: adds buttons to this panel
     private void addButtons() {
-        JButton viewOngoingGamesButton = new JButton("View Ongoing Games");
-        viewOngoingGamesButton.setBounds(new Rectangle(200, 75));
-        placeCenteredAlongYAxis(viewOngoingGamesButton);
+        viewOngoingGamesButton = new JButton("View Ongoing Games");
+        setupNewButton(viewOngoingGamesButton);
 
-        JButton newGameButton = new JButton("Create New Game");
-        newGameButton.setBounds(new Rectangle(200, 75));
-        placeCenteredAlongYAxis(newGameButton);
+        newGameButton = new JButton("Create New Game");
+        setupNewButton(newGameButton);
 
-        JButton loadLastSave = new JButton("Load Last Save");
-        loadLastSave.setBounds(new Rectangle(200, 75));
-        placeCenteredAlongYAxis(loadLastSave);
+        loadLastSaveButton = new JButton("Load Last Save");
+        setupNewButton(loadLastSaveButton);
 
-        JButton saveCurrentGames = new JButton("Save Current Games");
-        saveCurrentGames.setBounds(new Rectangle(200, 75));
-        placeCenteredAlongYAxis(saveCurrentGames);
+        saveCurrentGames = new JButton("Save Current Games");
+        setupNewButton(saveCurrentGames);
 
 
 
@@ -68,6 +77,14 @@ public class GamePanel extends JPanel {
         //this.revalidate();
     }
 
+    // MODIFIES b, this
+    // EFFECTS: sets size of specified button and adds to this panel along center verital axis.
+    private void setupNewButton(JButton b) {
+        b.addActionListener(new buttonClickListener());
+        b.setBounds(new Rectangle(200, 75));
+        placeCenteredAlongYAxis(b);
+    }
+
     // MODIFIES: this, c
     // EFFECTS: places component c on this panel along the central vertical axis
     private void placeCenteredAlongYAxis(JComponent c) {
@@ -75,16 +92,39 @@ public class GamePanel extends JPanel {
         this.add(c);
     }
 
+    // MODIFIES: parentPlayer
+    // EFFECTS: removes self from parentPlayer
+    private void removeSelf() {
+        System.out.println("test");
+        parentPlayer.remove(this);
+    }
+
 
     // CITATION for centreString method
-    //  This method was DIRECTLY LIFTED from the GamePanel class in the CPSC210 BO2-SpaceInvadersBase Repo
-    //      link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
+    //  This method was DIRECTLY LIFTED from the DrawingEditor class in the CPSC210 SimpleDrawingPlayer-Starter Repo
+    //      link to repo: https://github.students.cs.ubc.ca/CPSC210/SimpleDrawingPlayer-Starter
 
-    // Centres a string on the screen
-	// modifies: g
-	// effects:  centres the string str horizontally onto g at vertical position yPos
-	// private void centreString(String str, Graphics g, FontMetrics fm, int yPos) {
-	// 	int width = fm.stringWidth(str);
-	// 	g.drawString(str, (WINDOW_WIDTH - width) / 2, yPos);
-	// }
+    // provides action listener functions for buttons
+    private class buttonClickListener implements ActionListener {
+
+        // MODIFIES: this
+        // EFFECTS: performs necessary action when one of the buttons is pressed
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (e.getSource().equals(viewOngoingGamesButton)) {
+                System.out.println("Viewing Ongoing Games...");
+            } else if (e.getSource().equals(newGameButton)){
+                System.out.println("Creating New Game...");
+            } else if (e.getSource().equals(loadLastSaveButton)) {
+                System.out.println("Loading last Save...");
+            } else if (e.getSource().equals(saveCurrentGames)) {
+                System.out.println("Saving Current Games...");
+                // removeSelf();
+            } else {
+                System.out.println("How did we get here..."); // should never happen
+            }
+        }
+    }
+
+    
 }
