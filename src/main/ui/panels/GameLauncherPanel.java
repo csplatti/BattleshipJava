@@ -79,7 +79,7 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
 
     // MODIFIES: this
     // EFFECTS: adds text to this jpanel to alert the user of some message
-    private void addAlert(String msg) {
+    public void addAlert(String msg) {
         if (this.isAncestorOf(this.alert)) {
             remove(alert);
         }

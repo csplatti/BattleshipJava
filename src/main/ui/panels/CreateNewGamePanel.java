@@ -15,6 +15,8 @@ import model.Game;
 import model.Player;
 import model.Ship;
 import ui.BattleShipPlayer;
+import ui.panels.Exceptions.CoordArraysNotSameLengthException;
+import ui.panels.Exceptions.InvalidCoordinateSelectionException;
 import ui.panels.Exceptions.NoSuchShipException;
 
 public class CreateNewGamePanel extends FullScreenYCenteredPanel {
@@ -86,6 +88,24 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         addGivenLabel("It is " + newGame.getPlayerOne().getName() + "'s turn to arrange their ships!");
         addGivenLabel(newGame.getPlayerOne().getName() + "'s Ships are shown below:");
         displayShips(newGame.getPlayerOne());
+        addEditButton();
+        addContinueButton();
+    }
+
+    // EFFECTS: sets up stage 4 setup panel; prompts player 2 to hide screen from player 1
+    private void setupPanelStage4() {
+        addGivenLabel("It is "+ newGame.getPlayerTwo().getName() +"'s turn to arrange their ships!");
+        addGivenLabel("Hide the screen from " + newGame.getPlayerOne().getName() +" and click continue!");
+        addContinueButton();
+    }
+
+    // REQUIRES: newGame has been initialized
+    // MODIFIES: this
+    // EFFECTS: sets up stage 3 setup panel; player 1 selecting their ships
+    private void setupPanelStage5() {
+        addGivenLabel("It is " + newGame.getPlayerTwo().getName() + "'s turn to arrange their ships!");
+        addGivenLabel(newGame.getPlayerTwo().getName() + "'s Ships are shown below:");
+        displayShips(newGame.getPlayerTwo());
         addEditButton();
         addContinueButton();
     }
@@ -193,11 +213,33 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: sets panel to state 2
+    // EFFECTS: sets panel to state 3
     private void setupState3() {
+        removeAll();
         currentSetupState = 3;
         setupPanel();
         setupPanelStage3();
+        refresh();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets panel to state 4; telling user to hide screen from player 1
+    private void setupState4() {
+        removeAll();
+        currentSetupState = 4;
+        setupPanel();
+        setupPanelStage4();
+        refresh();
+    }
+
+        // MODIFIES: this
+    // EFFECTS: sets panel to state 5; player 2 editing their ships
+    private void setupState5() {
+        removeAll();
+        currentSetupState = 5;
+        setupPanel();
+        setupPanelStage5();
+        refresh();
     }
 
     // MODIFIES: this
@@ -208,17 +250,28 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
             setupState2();
         } else if (currentSetupState == 2) {
             setupState3();
+        } else if (currentSetupState == 3) {
+            setupState4();
+        } else if (currentSetupState == 4) {
+            setupState5();
+        } else if (currentSetupState == 5) {
+            newGame.start();
+            parentPlayer.getGameLauncher().addNewGame(newGame);
+            addBackButton();
+            addAlert("Game Successfully Added!");
         }
     }
 
     // MODIFIES: this
     // EFFECTS: changes panel to reflect a player editing their ships
     private void setupSelectShipToEditPanel(Player p) {
+        removeAll();
         setupPanel();
         addGivenLabel(p.getName() + "is editing their ships!");
         addGivenLabel(newGame.getPlayerOne().getName() + "'s Ships are shown below:");
         displayShips(p);
         addShipEditorSelectorButton();
+        refresh();
     }
 
     // MODIFIES: this
@@ -309,6 +362,35 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         this.revalidate();
     }
 
+    private ArrayList<Coordinate> getSubmittedCoords() {
+        ArrayList<Coordinate> newCoords = new ArrayList<Coordinate>();
+        for (int i = 0; i < newXCoordinates.size(); i++) {
+            int newXCoord = Integer.valueOf(newXCoordinates.get(i).getText());
+            int newYCoord = Integer.valueOf(newYCoordinates.get(i).getText());
+
+            newCoords.add(new Coordinate(newXCoord, newYCoord));
+        }
+        return newCoords;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: receives and attempts to change the coordinates of the 
+    //  given ship to the provided coordinates. If the coordinates are
+    //  invalid, the appropriate exception is thrown
+    private void submitNewShipCoordinates(Ship s) throws InvalidCoordinateSelectionException {
+        ArrayList<Coordinate> newCoords = getSubmittedCoords();
+
+        boolean coordArraysSameLength = newCoords.size() == shipToEdit.getOccupiedSquares().size();
+        boolean validNewCoords = Coordinate.colinearAndParallelToAxis(newCoords);
+        if (!coordArraysSameLength) {
+            throw new CoordArraysNotSameLengthException();
+        } else if (!validNewCoords) {
+            throw new InvalidCoordinateSelectionException();
+        } else {
+            selectCurrentEditingPlayer().moveShip(shipToEdit.getName(), newCoords);
+        }
+    }
+
     // Action listener class for buttons
     private class NewGamePanelListener implements ActionListener {
 
@@ -342,7 +424,16 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
                 }
             } else if (e.getSource().equals(shipCoordinateSubmitButton)) {
                 System.out.println("submitted new coords!");
-                // submitNewShipCoordinates(shipToEdit);
+                try {
+                    submitNewShipCoordinates(shipToEdit);
+                    if (currentSetupState == 3) {
+                        setupState3();
+                    } else {
+                        setupState5();
+                    }
+                } catch (InvalidCoordinateSelectionException ex) {
+                    addAlert("Invalid Coordinate selection...");
+                }
             }
         }
     }
