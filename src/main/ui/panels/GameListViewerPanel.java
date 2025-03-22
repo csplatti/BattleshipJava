@@ -1,6 +1,7 @@
 package ui.panels;
 
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -9,6 +10,8 @@ import java.util.ArrayList;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 import model.Game;
 import ui.BattleShipPlayer;
@@ -18,6 +21,9 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
     private ArrayList<Game> games;
 
     private JButton back;
+    private JButton playButton;
+
+    private JTextField gameSelectorInput;
 
     public GameListViewerPanel(BattleShipPlayer parentPlayer) {
         super(parentPlayer);
@@ -29,11 +35,64 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         addBackButton();
         addHeader();
         generateGameList();
+        addGameSelector();
     }
 
+    private String getPlayGameInputMessage() {
+        if (games.isEmpty()) {
+            return "No Games to Play!";
+        } else if (games.size() == 1) {
+            return "Press play to play the only game!";
+        } else {
+            return "Enter game index:";
+        }
+    }
+
+    private void addGameSelector() {
+        JPanel container = new JPanel();
+
+        String msg = getPlayGameInputMessage();
+        JLabel msgLabel = new JLabel(msg);
+
+        playButton = new JButton("Play");
+        playButton.setBounds(new Rectangle(10, 5));
+
+        int numColumns;
+        numColumns = numColumnsForPlayInputField();
+        gameSelectorInput = new JTextField(numColumns);
+
+        container.add(msgLabel);
+        if (games.isEmpty()) {
+            container.setBounds(new Rectangle(50, 10));
+            placeCenteredAlongYAxis(container);
+            return;
+        }
+        if (games.size() > 1) {
+            container.add(gameSelectorInput);
+        }
+        container.add(playButton);
+
+        container.setBounds(new Rectangle(50, 10));
+        placeCenteredAlongYAxis(container);
+    }
+
+    // EFFECTS: produces the number of columns (same as number of digits) necessary
+    //  for the text field to fit all possible indeces
+    private int numColumnsForPlayInputField() {
+        int numColumns;
+        if (games.size() == 0) {
+            numColumns = 0;
+        } else {
+            numColumns = Math.max(1, (int) Math.ceil(Math.log10(games.size())));
+        }
+        return numColumns;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds back button to panel
     private void addBackButton() {
         back = new JButton("Back to launcher");
-        back.addActionListener(new BackButtonListener());
+        back.addActionListener(new GameListViewerButtonListener());
         back.setBounds(new Rectangle(25, 100));
         placeCenteredAlongYAxis(back);
 
@@ -77,7 +136,7 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         return i + ": " + gameName + game.getWinStatus();
     }
 
-    private class BackButtonListener implements ActionListener {
+    private class GameListViewerButtonListener implements ActionListener {
 
         // MODIFIES: this
         // EFFECTS: returns user to game launcher
