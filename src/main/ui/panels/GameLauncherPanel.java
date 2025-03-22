@@ -117,9 +117,8 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
     private void viewGameList() {
         ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
         removeSelf();
-        addNewFullscreenPanel(new GameListPanel(parentPlayer));
-        parentPlayer.repaint();
-        parentPlayer.revalidate();
+        addNewFullscreenPanel(new GameListViewerPanel(parentPlayer));
+        parentPlayer.refresh();
     }
 
 

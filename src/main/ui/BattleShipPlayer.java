@@ -71,6 +71,12 @@ public class BattleShipPlayer extends JFrame {
         this.gameLauncher = gl;
     }
 
+    // EFFECTS: repaints and revalidates this jframe
+    public void refresh() {
+        this.repaint();
+        this.revalidate();
+    }
+
     public static void main(String[] args) {
         new BattleShipPlayer();
     }
