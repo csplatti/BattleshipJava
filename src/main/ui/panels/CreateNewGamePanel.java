@@ -74,10 +74,11 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         addContinueButton();
     }
 
-    // EFFECTS: sets up stage 2 setup panel; prompts player 1 to hide screen from player 2
+    // EFFECTS: sets up stage 2 setup panel; prompts player 1 to hide screen from
+    // player 2
     private void setupPanelStage2() {
-        addGivenLabel("It is "+ newGame.getPlayerOne().getName() +"'s turn to arrange their ships!");
-        addGivenLabel("Hide the screen from " + newGame.getPlayerTwo().getName() +" and click continue!");
+        addGivenLabel("It is " + newGame.getPlayerOne().getName() + "'s turn to arrange their ships!");
+        addGivenLabel("Hide the screen from " + newGame.getPlayerTwo().getName() + " and click continue!");
         addContinueButton();
     }
 
@@ -92,10 +93,11 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         addContinueButton();
     }
 
-    // EFFECTS: sets up stage 4 setup panel; prompts player 2 to hide screen from player 1
+    // EFFECTS: sets up stage 4 setup panel; prompts player 2 to hide screen from
+    // player 1
     private void setupPanelStage4() {
-        addGivenLabel("It is "+ newGame.getPlayerTwo().getName() +"'s turn to arrange their ships!");
-        addGivenLabel("Hide the screen from " + newGame.getPlayerOne().getName() +" and click continue!");
+        addGivenLabel("It is " + newGame.getPlayerTwo().getName() + "'s turn to arrange their ships!");
+        addGivenLabel("Hide the screen from " + newGame.getPlayerOne().getName() + " and click continue!");
         addContinueButton();
     }
 
@@ -134,12 +136,12 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
             addGivenLabel(shipInfo);
         }
     }
-        
+
     private void addGivenLabel(String msg) {
         JLabel msgLabel = new JLabel(msg);
         placeCenteredAlongYAxis(msgLabel);
     }
-        
+
     // MODIFIES: this
     // EFFECTS: adds continue button to panel
     private void addContinueButton() {
@@ -148,9 +150,10 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
 
         placeCenteredAlongYAxis(next);
     }
-    
+
     // MODIFIES: this
-    // EFFECTS: performs necessary tasks to setup panel (i.e. adds defining components)
+    // EFFECTS: performs necessary tasks to setup panel (i.e. adds defining
+    // components)
     private void addBackButton() {
         back = new JButton("Back to launcher");
         back.addActionListener(new NewGamePanelListener());
@@ -232,7 +235,7 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         refresh();
     }
 
-        // MODIFIES: this
+    // MODIFIES: this
     // EFFECTS: sets panel to state 5; player 2 editing their ships
     private void setupState5() {
         removeAll();
@@ -307,7 +310,8 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: adds a submit button for the screen where the player edits their ships
+    // EFFECTS: adds a submit button for the screen where the player edits their
+    // ships
     private void addShipCoordinateSubmitButton() {
         shipCoordinateSubmitButton = new JButton("Submit");
         shipCoordinateSubmitButton.addActionListener(new NewGamePanelListener());
@@ -316,7 +320,8 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: changes panel to reflect a player editing the coordinates of one of their ships
+    // EFFECTS: changes panel to reflect a player editing the coordinates of one of
+    // their ships
     private void setupEditShipPanel(Ship s, Player p) {
         removeAll();
         addBackButton();
@@ -339,8 +344,9 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         }
     }
 
-    // EFFECTS: returns the ship with the given name, or throws NoSuchShipException if
-    //  no such ship exists
+    // EFFECTS: returns the ship with the given name, or throws NoSuchShipException
+    // if
+    // no such ship exists
     private Ship getShipByName(String name, ArrayList<Ship> ships) throws NoSuchShipException {
         for (Ship s : ships) {
             if (s.getName().equals(name)) {
@@ -374,9 +380,9 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: receives and attempts to change the coordinates of the 
-    //  given ship to the provided coordinates. If the coordinates are
-    //  invalid, the appropriate exception is thrown
+    // EFFECTS: receives and attempts to change the coordinates of the
+    // given ship to the provided coordinates. If the coordinates are
+    // invalid, the appropriate exception is thrown
     private void submitNewShipCoordinates(Ship s) throws InvalidCoordinateSelectionException {
         ArrayList<Coordinate> newCoords = getSubmittedCoords();
 

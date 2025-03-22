@@ -20,6 +20,9 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
     private JButton back;
     private JButton playButton;
 
+    private JButton remove;
+    private JTextField removeInput;
+
     private JTextField gameSelectorInput;
 
     public GameListViewerPanel(BattleShipPlayer parentPlayer) {
@@ -33,6 +36,29 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         addHeader();
         generateGameList();
         addGameSelector();
+        addGameRemover();
+    }
+
+    private void addGameRemover() {
+        if (games.isEmpty()) {
+            return;
+        }
+        JPanel removeContainer = new JPanel();
+
+        if (games.size() > 1) {
+            JLabel removeLabel = new JLabel("Enter an index to remove");
+            removeContainer.add(removeLabel);
+
+            removeInput = new JTextField(numColumnsForInputFields());
+
+            removeContainer.add(removeInput);
+        }
+
+        remove = new JButton("Remove");
+        remove.addActionListener(new GameListViewerButtonListener());
+        removeContainer.add(remove);
+
+        placeCenteredAlongYAxis(removeContainer);
     }
 
     private String getPlayGameInputMessage() {
@@ -55,7 +81,7 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         playButton.setBounds(new Rectangle(10, 5));
 
         int numColumns;
-        numColumns = numColumnsForPlayInputField();
+        numColumns = numColumnsForInputFields();
         gameSelectorInput = new JTextField(numColumns);
 
         container.add(msgLabel);
@@ -74,8 +100,8 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
     }
 
     // EFFECTS: produces the number of columns (same as number of digits) necessary
-    //  for the text field to fit all possible indeces
-    private int numColumnsForPlayInputField() {
+    // for the text field to fit all possible indeces
+    private int numColumnsForInputFields() {
         int numColumns;
         if (games.size() == 0) {
             numColumns = 0;
@@ -116,7 +142,7 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         this.repaint();
         this.revalidate();
     }
-            
+
     // MODIFIES: this
     // EFFECTS: adds specified game with index i to panel
     private void addGameComponent(int i, Game game) {
@@ -132,15 +158,35 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         return i + ": " + gameName + game.getWinStatus();
     }
 
+    // MODIFIES: this
+    // EFFECTS: removes the specified index, or the only game in the list from the
+    // game list
+    private void handleRemove() {
+        if (games.size() == 1) {
+            games.remove(0);
+        } else {
+            int removalIndex = Integer.valueOf(removeInput.getText());
+            games.remove(removalIndex);
+        }
+
+    }
+
     private class GameListViewerButtonListener implements ActionListener {
 
         // MODIFIES: this
         // EFFECTS: returns user to game launcher
         @Override
         public void actionPerformed(ActionEvent e) {
-            removeSelf();
-            parentPlayer.add(new GameLauncherPanel(parentPlayer));
-            parentPlayer.refresh();
+            if (e.getSource().equals(back)) {
+                removeSelf();
+                parentPlayer.add(new GameLauncherPanel(parentPlayer));
+                parentPlayer.refresh();
+            } else if (e.getSource().equals(remove)) {
+                handleRemove();
+                removeSelf();
+                parentPlayer.add(new GameListViewerPanel(parentPlayer));
+                parentPlayer.refresh();
+            }
         }
     }
 
