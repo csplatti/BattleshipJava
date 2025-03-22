@@ -1,15 +1,11 @@
 package ui.panels;
 
-import java.awt.Component;
-import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
-import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -23,11 +19,6 @@ import ui.ConsoleGamePlayer;
 
 // panel in which the battleship game is rendered
 public class GameLauncherPanel extends FullScreenYCenteredPanel {
-    private static final int WINDOW_WIDTH = 800;
-    private static final int WINDOW_HEIGHT = 600;
-
-    private BattleShipPlayer parentPlayer;
-
     private JButton viewOngoingGamesButton;
     private JButton newGameButton;
     private JButton loadLastSaveButton;
@@ -38,19 +29,16 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
     private JLabel alert;
 
     public GameLauncherPanel(BattleShipPlayer parentPlayer) {
-        super();
-        this.parentPlayer = parentPlayer;
+        super(parentPlayer);
         this.jReader = new JsonReader(BattleShipPlayer.READER_PATH);
-        setPreferredSize(new Dimension(WINDOW_WIDTH, WINDOW_HEIGHT));
+        // setPreferredSize(new Dimension(WINDOW_WIDTH, WINDOW_HEIGHT));
 
         setupPanel();
     }
 
     // MODIFIES: this
     // EFFECTS: adds all defining components to panel
-    private void setupPanel() {
-        System.out.println(this.getLayout());
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    protected void setupPanel() {
         addText();
         addButtons();
     }
@@ -89,11 +77,6 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         placeCenteredAlongYAxis(b);
     }
 
-    private void placeCenteredAlongYAxis(JComponent c) {
-        c.setAlignmentX(Component.CENTER_ALIGNMENT);
-        this.add(c);
-    }
-
     private void addAlert(String msg) {
         if (this.isAncestorOf(this.alert)) {
             remove(alert);
@@ -111,6 +94,10 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         parentPlayer.remove(this);
     }
 
+    private void addNewFullscreenPanel(JPanel jp) {
+        parentPlayer.add(jp);
+    }
+
     // MODIFIES: this
     // EFFECTS: loads last saved game launcher into this.parentPlayer.gameLauncher
     private void loadLastSave() {
@@ -123,6 +110,16 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
             System.out.println("IOException");
         }
         //ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
+    }
+
+    // MODIFIES: this
+    // EFFECTS: changes screen to game list panel
+    private void viewGameList() {
+        ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
+        removeSelf();
+        addNewFullscreenPanel(new GameListPanel(parentPlayer));
+        parentPlayer.repaint();
+        parentPlayer.revalidate();
     }
 
 
@@ -139,7 +136,7 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         public void actionPerformed(ActionEvent e) {
             if (e.getSource().equals(viewOngoingGamesButton)) {
                 System.out.println("Viewing Ongoing Games...");
-                ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
+                viewGameList();
             } else if (e.getSource().equals(newGameButton)){
                 System.out.println("Creating New Game...");
             } else if (e.getSource().equals(loadLastSaveButton)) {
@@ -152,6 +149,5 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
             }
         }
     }
-
     
 }
