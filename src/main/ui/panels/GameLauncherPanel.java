@@ -12,9 +12,6 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
-
-import org.w3c.dom.events.MouseEvent;
 
 import model.GameLauncher;
 import persistence.JsonReader;
@@ -25,7 +22,7 @@ import ui.ConsoleGamePlayer;
 //  link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
 
 // panel in which the battleship game is rendered
-public class GameLauncherPanel extends JPanel {
+public class GameLauncherPanel extends FullScreenYCenteredPanel {
     private static final int WINDOW_WIDTH = 800;
     private static final int WINDOW_HEIGHT = 600;
 
@@ -92,8 +89,6 @@ public class GameLauncherPanel extends JPanel {
         placeCenteredAlongYAxis(b);
     }
 
-    // MODIFIES: this, c
-    // EFFECTS: places component c on this panel along the central vertical axis
     private void placeCenteredAlongYAxis(JComponent c) {
         c.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.add(c);
