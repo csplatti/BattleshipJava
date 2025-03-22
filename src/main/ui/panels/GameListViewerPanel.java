@@ -12,6 +12,7 @@ import javax.swing.JTextField;
 
 import model.Game;
 import ui.BattleShipPlayer;
+import ui.panels.Exceptions.InvalidIndexException;
 
 public class GameListViewerPanel extends FullScreenYCenteredPanel {
 
@@ -24,6 +25,8 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
     private JTextField removeInput;
 
     private JTextField gameSelectorInput;
+
+    private JLabel alert;
 
     public GameListViewerPanel(BattleShipPlayer parentPlayer) {
         super(parentPlayer);
@@ -79,6 +82,7 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
 
         playButton = new JButton("Play");
         playButton.setBounds(new Rectangle(10, 5));
+        playButton.addActionListener(new GameListViewerButtonListener());
 
         int numColumns;
         numColumns = numColumnsForInputFields();
@@ -171,6 +175,32 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
 
     }
 
+    // MODIFIES: this
+    // EFFECTS: creates new GamePlayerPanel with the selected game
+    //  if the selected index is valid. Otherwise throws InvalidIndexException
+    private void playSelectedGame() throws InvalidIndexException {
+        int index = Integer.valueOf(gameSelectorInput.getText());
+        if (index < 0 || index >= games.size()) {
+            throw new InvalidIndexException();
+        } else {
+            removeSelf();
+            parentPlayer.add(new GamePlayerPanel(parentPlayer, games.get(index)));
+            parentPlayer.refresh();
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds text to this jpanel to alert the user of some message
+    public void addAlert(String msg) {
+        if (this.isAncestorOf(this.alert)) {
+            remove(alert);
+        }
+        alert = new JLabel(msg);
+        placeCenteredAlongYAxis(alert);
+        this.repaint();
+        this.revalidate();
+    }
+
     private class GameListViewerButtonListener implements ActionListener {
 
         // MODIFIES: this
@@ -186,6 +216,12 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
                 removeSelf();
                 parentPlayer.add(new GameListViewerPanel(parentPlayer));
                 parentPlayer.refresh();
+            } else if (e.getSource().equals(playButton)) {
+                try {
+                    playSelectedGame();
+                } catch (InvalidIndexException ex) {
+                    addAlert("Invalid index...");
+                }
             }
         }
     }
