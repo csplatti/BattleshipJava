@@ -29,6 +29,13 @@ public abstract class FullScreenYCenteredPanel extends JPanel {
         this.add(c);
     }
 
+        // MODIFIES: parentPlayer
+    // EFFECTS: removes self from parentPlayer
+    protected void removeSelf() {
+        System.out.println("test");
+        parentPlayer.remove(this);
+    }
+
     // EFFECTS: performs necessary tasks to setup panel (i.e. adds defining components)
     protected abstract void setupPanel();
 }

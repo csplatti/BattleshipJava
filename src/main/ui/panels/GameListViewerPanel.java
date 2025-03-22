@@ -1,8 +1,12 @@
 package ui.panels;
 
 import java.awt.Component;
+import java.awt.Rectangle;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 
@@ -13,6 +17,8 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
 
     private ArrayList<Game> games;
 
+    private JButton back;
+
     public GameListViewerPanel(BattleShipPlayer parentPlayer) {
         super(parentPlayer);
         this.games = parentPlayer.getGameLauncher().getGameList();
@@ -20,8 +26,17 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
     }
 
     protected void setupPanel() {
+        addBackButton();
         addHeader();
         generateGameList();
+    }
+
+    private void addBackButton() {
+        back = new JButton("Back to launcher");
+        back.addActionListener(new BackButtonListener());
+        back.setBounds(new Rectangle(25, 100));
+        placeCenteredAlongYAxis(back);
+
     }
 
     // MODIFIES: this
@@ -60,6 +75,18 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         String p2 = game.getPlayerTwo().getName();
         String gameName = p1 + " v.s. " + p2 + "; ";
         return i + ": " + gameName + game.getWinStatus();
+    }
+
+    private class BackButtonListener implements ActionListener {
+
+        // MODIFIES: this
+        // EFFECTS: returns user to game launcher
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            removeSelf();
+            parentPlayer.add(new GameLauncherPanel(parentPlayer));
+            parentPlayer.refresh();
+        }
     }
 
 }

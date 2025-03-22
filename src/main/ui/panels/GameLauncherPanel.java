@@ -87,13 +87,6 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         this.revalidate();
     }
 
-    // MODIFIES: parentPlayer
-    // EFFECTS: removes self from parentPlayer
-    private void removeSelf() {
-        System.out.println("test");
-        parentPlayer.remove(this);
-    }
-
     private void addNewFullscreenPanel(JPanel jp) {
         parentPlayer.add(jp);
     }
