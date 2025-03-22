@@ -6,11 +6,17 @@ import java.awt.Toolkit;
 
 import javax.swing.JFrame;
 
+import model.GameLauncher;
+import ui.panels.GameLauncherPanel;
+
 // CITATION: This class was templated from the SpaceInvaders class in the CPSC210 BO2-SpaceInvadersBase Repo
 //  link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
 
 // Represents main window in which battleship game is played
 public class BattleShipPlayer extends JFrame {
+    public static final String READER_PATH = "./data/lastGameLauncherSave.json";
+
+    GameLauncher gameLauncher;
 
     // CITATION for BattleShipPlayer constructor
     //  This method was DIRECTLY LIFTED from the SpaceInvaders class in the CPSC210 BO2-SpaceInvadersBase Repo
@@ -21,7 +27,7 @@ public class BattleShipPlayer extends JFrame {
         super("Space Invaders");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setUndecorated(false);
-        add(new GamePanel(this));
+        add(new GameLauncherPanel(this));
 		// game = new SIGame();
 		// gp = new GamePanel(game);
 		// sp = new ScorePanel(game);
@@ -32,15 +38,15 @@ public class BattleShipPlayer extends JFrame {
 		centreOnScreen();
 		setVisible(true);
 		// addTimer();
+        gameLauncher = new GameLauncher();
     }
 
     // CITATION for centreOnScreen method
     //  This method was DIRECTLY LIFTED from the SpaceInvaders class in the CPSC210 BO2-SpaceInvadersBase Repo
     //      link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
 
-    // Centres frame on desktop
-	// modifies: this
-	// effects:  location of frame is set so frame is centred on desktop
+	// MODIFIES: this
+	// EFFECTS:  location of frame is set so frame is centred on desktop
 	private void centreOnScreen() {
 		Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
 		setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
@@ -52,6 +58,17 @@ public class BattleShipPlayer extends JFrame {
         super.remove(c);
         this.repaint();
         this.revalidate();
+    }
+
+    // EFFECTS: returns this game launcher
+    public GameLauncher getGameLauncher() {
+        return this.gameLauncher;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets gameLauncher to provided gl
+    public void setGameLauncher(GameLauncher gl) {
+        this.gameLauncher = gl;
     }
 
     public static void main(String[] args) {

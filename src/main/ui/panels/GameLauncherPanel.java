@@ -1,10 +1,11 @@
-package ui;
+package ui.panels;
 
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -15,24 +16,32 @@ import javax.swing.SwingUtilities;
 
 import org.w3c.dom.events.MouseEvent;
 
+import model.GameLauncher;
+import persistence.JsonReader;
+import ui.BattleShipPlayer;
+import ui.ConsoleGamePlayer;
+
 // CITATION: This class was templated from the GamePanel class in the CPSC210 BO2-SpaceInvadersBase Repo
 //  link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
 
 // panel in which the battleship game is rendered
-public class GamePanel extends JPanel {
+public class GameLauncherPanel extends JPanel {
     private static final int WINDOW_WIDTH = 800;
     private static final int WINDOW_HEIGHT = 600;
 
-    BattleShipPlayer parentPlayer;
+    private BattleShipPlayer parentPlayer;
 
-    JButton viewOngoingGamesButton;
-    JButton newGameButton;
-    JButton loadLastSaveButton;
-    JButton saveCurrentGames;
+    private JButton viewOngoingGamesButton;
+    private JButton newGameButton;
+    private JButton loadLastSaveButton;
+    private JButton saveCurrentGames;
 
-    public GamePanel(BattleShipPlayer parentPlayer) {
+    private JsonReader jReader;
+
+    public GameLauncherPanel(BattleShipPlayer parentPlayer) {
         super();
         this.parentPlayer = parentPlayer;
+        this.jReader = new JsonReader(BattleShipPlayer.READER_PATH);
         setPreferredSize(new Dimension(WINDOW_WIDTH, WINDOW_HEIGHT));
 
         setupPanel();
@@ -69,10 +78,6 @@ public class GamePanel extends JPanel {
         saveCurrentGames = new JButton("Save Current Games");
         setupNewButton(saveCurrentGames);
 
-
-
-
-
         //this.repaint();
         //this.revalidate();
     }
@@ -99,6 +104,18 @@ public class GamePanel extends JPanel {
         parentPlayer.remove(this);
     }
 
+    // MODIFIES: this
+    // EFFECTS: loads last saved game launcher into this.parentPlayer.gameLauncher
+    private void loadLastSave() {
+        try {
+            GameLauncher lastSave = jReader.read();
+            parentPlayer.setGameLauncher(lastSave);
+        } catch (IOException ex) {
+            System.out.println("IOException");
+        }
+        ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
+    }
+
 
     // CITATION for centreString method
     //  This method was DIRECTLY LIFTED from the DrawingEditor class in the CPSC210 SimpleDrawingPlayer-Starter Repo
@@ -117,9 +134,9 @@ public class GamePanel extends JPanel {
                 System.out.println("Creating New Game...");
             } else if (e.getSource().equals(loadLastSaveButton)) {
                 System.out.println("Loading last Save...");
+                loadLastSave();
             } else if (e.getSource().equals(saveCurrentGames)) {
                 System.out.println("Saving Current Games...");
-                // removeSelf();
             } else {
                 System.out.println("How did we get here..."); // should never happen
             }
