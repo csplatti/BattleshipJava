@@ -10,8 +10,8 @@ import javax.swing.JPanel;
 import ui.BattleShipPlayer;
 
 public abstract class FullScreenYCenteredPanel extends JPanel {
-    protected static final int WINDOW_WIDTH = 800;
-    protected static final int WINDOW_HEIGHT = 600;
+    protected static final int WINDOW_WIDTH = 400;
+    protected static final int WINDOW_HEIGHT = 300;
 
     protected BattleShipPlayer parentPlayer;
 
@@ -27,13 +27,21 @@ public abstract class FullScreenYCenteredPanel extends JPanel {
     protected void placeCenteredAlongYAxis(JComponent c) {
         c.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.add(c);
+        refresh();
     }
 
-        // MODIFIES: parentPlayer
+    // MODIFIES: parentPlayer
     // EFFECTS: removes self from parentPlayer
     protected void removeSelf() {
         System.out.println("test");
         parentPlayer.remove(this);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: repaints and revalidates this jpanel
+    protected void refresh() {
+        repaint();
+        revalidate();
     }
 
     // EFFECTS: performs necessary tasks to setup panel (i.e. adds defining components)
