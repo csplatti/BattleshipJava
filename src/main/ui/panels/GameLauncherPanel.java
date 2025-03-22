@@ -38,6 +38,8 @@ public class GameLauncherPanel extends JPanel {
 
     private JsonReader jReader;
 
+    private JLabel alert;
+
     public GameLauncherPanel(BattleShipPlayer parentPlayer) {
         super();
         this.parentPlayer = parentPlayer;
@@ -97,6 +99,16 @@ public class GameLauncherPanel extends JPanel {
         this.add(c);
     }
 
+    private void addAlert(String msg) {
+        if (this.isAncestorOf(this.alert)) {
+            remove(alert);
+        }
+        alert = new JLabel(msg);
+        placeCenteredAlongYAxis(alert);
+        this.repaint();
+        this.revalidate();
+    }
+
     // MODIFIES: parentPlayer
     // EFFECTS: removes self from parentPlayer
     private void removeSelf() {
@@ -110,10 +122,12 @@ public class GameLauncherPanel extends JPanel {
         try {
             GameLauncher lastSave = jReader.read();
             parentPlayer.setGameLauncher(lastSave);
+            addAlert("Save Successfully Loaded!");
         } catch (IOException ex) {
+            addAlert("Error Loading Save!");
             System.out.println("IOException");
         }
-        ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
+        //ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
     }
 
 
@@ -130,6 +144,7 @@ public class GameLauncherPanel extends JPanel {
         public void actionPerformed(ActionEvent e) {
             if (e.getSource().equals(viewOngoingGamesButton)) {
                 System.out.println("Viewing Ongoing Games...");
+                ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
             } else if (e.getSource().equals(newGameButton)){
                 System.out.println("Creating New Game...");
             } else if (e.getSource().equals(loadLastSaveButton)) {
