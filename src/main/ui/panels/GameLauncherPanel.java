@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 
 import model.GameLauncher;
 import persistence.JsonReader;
+import persistence.JsonWriter;
 import ui.BattleShipPlayer;
 import ui.ConsoleGamePlayer;
 
@@ -25,12 +26,14 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
     private JButton saveCurrentGames;
 
     private JsonReader jReader;
+    private JsonWriter jWriter;
 
     private JLabel alert;
 
     public GameLauncherPanel(BattleShipPlayer parentPlayer) {
         super(parentPlayer);
-        this.jReader = new JsonReader(BattleShipPlayer.READER_PATH);
+        this.jReader = new JsonReader(BattleShipPlayer.SAVE_FILE_PATH);
+        this.jWriter = new JsonWriter(BattleShipPlayer.SAVE_FILE_PATH);
         // setPreferredSize(new Dimension(WINDOW_WIDTH, WINDOW_HEIGHT));
 
         setupPanel();
@@ -42,7 +45,7 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         addText();
         addButtons();
     }
-        
+
     // MODIFIES: this
     // EFFECTS: adds text to this panel
     private void addText() {
@@ -65,12 +68,13 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         saveCurrentGames = new JButton("Save Current Games");
         setupNewButton(saveCurrentGames);
 
-        //this.repaint();
-        //this.revalidate();
+        // this.repaint();
+        // this.revalidate();
     }
 
     // MODIFIES b, this
-    // EFFECTS: sets size of specified button and adds to this panel along center verital axis.
+    // EFFECTS: sets size of specified button and adds to this panel along center
+    // verital axis.
     private void setupNewButton(JButton b) {
         b.addActionListener(new buttonClickListener());
         b.setBounds(new Rectangle(200, 75));
@@ -104,7 +108,7 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
             addAlert("Error Loading Save!");
             System.out.println("IOException");
         }
-        //ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
+        // ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
     }
 
     // MODIFIES: this
@@ -116,10 +120,24 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         parentPlayer.refresh();
     }
 
+    private void saveCurrentGame() {
+        try {
+            jWriter.open();
+            jWriter.write(parentPlayer.getGameLauncher());
+            jWriter.close();
+            addAlert("Save Successfully Loaded!");
+        } catch (IOException ex) {
+            addAlert("Error Saving File!");
+            System.out.println("IOException");
+        }
+        // ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
+    }
 
     // CITATION for centreString method
-    //  This method was DIRECTLY LIFTED from the DrawingEditor class in the CPSC210 SimpleDrawingPlayer-Starter Repo
-    //      link to repo: https://github.students.cs.ubc.ca/CPSC210/SimpleDrawingPlayer-Starter
+    // This method was DIRECTLY LIFTED from the DrawingEditor class in the CPSC210
+    // SimpleDrawingPlayer-Starter Repo
+    // link to repo:
+    // https://github.students.cs.ubc.ca/CPSC210/SimpleDrawingPlayer-Starter
 
     // provides action listener functions for buttons
     private class buttonClickListener implements ActionListener {
@@ -129,20 +147,21 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         @Override
         public void actionPerformed(ActionEvent e) {
             if (e.getSource().equals(viewOngoingGamesButton)) {
-                //System.out.println("Viewing Ongoing Games...");
+                // System.out.println("Viewing Ongoing Games...");
                 switchToNewFSPanel(new GameListViewerPanel(parentPlayer));
-            } else if (e.getSource().equals(newGameButton)){
+            } else if (e.getSource().equals(newGameButton)) {
                 System.out.println("Creating New Game...");
                 switchToNewFSPanel(new CreateNewGamePanel(parentPlayer));
             } else if (e.getSource().equals(loadLastSaveButton)) {
-                //System.out.println("Loading last Save...");
+                // System.out.println("Loading last Save...");
                 loadLastSave();
             } else if (e.getSource().equals(saveCurrentGames)) {
-                System.out.println("Saving Current Games...");
+                // System.out.println("Saving Current Games...");
+                saveCurrentGame();
             } else {
                 System.out.println("How did we get here..."); // should never happen
             }
         }
     }
-    
+
 }

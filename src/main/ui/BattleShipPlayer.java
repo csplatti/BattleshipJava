@@ -14,43 +14,45 @@ import ui.panels.GameLauncherPanel;
 
 // Represents main window in which battleship game is played
 public class BattleShipPlayer extends JFrame {
-    public static final String READER_PATH = "./data/lastGameLauncherSave.json";
+    public static final String SAVE_FILE_PATH = "./data/lastGameLauncherSave.json";
 
     GameLauncher gameLauncher;
 
     // CITATION for BattleShipPlayer constructor
-    //  This method was DIRECTLY LIFTED from the SpaceInvaders class in the CPSC210 BO2-SpaceInvadersBase Repo
-    //      link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
+    // This method was DIRECTLY LIFTED from the SpaceInvaders class in the CPSC210
+    // BO2-SpaceInvadersBase Repo
+    // link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
 
     // EFFECTS: sets up all necessary components to run the BattleShip GUI
     public BattleShipPlayer() {
         super("Space Invaders");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setUndecorated(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setUndecorated(false);
         add(new GameLauncherPanel(this));
-		// game = new SIGame();
-		// gp = new GamePanel(game);
-		// sp = new ScorePanel(game);
-		// add(gp);
-		// add(sp, BorderLayout.NORTH);
-		// addKeyListener(new KeyHandler());
-		pack();
-		centreOnScreen();
-		setVisible(true);
-		// addTimer();
+        // game = new SIGame();
+        // gp = new GamePanel(game);
+        // sp = new ScorePanel(game);
+        // add(gp);
+        // add(sp, BorderLayout.NORTH);
+        // addKeyListener(new KeyHandler());
+        pack();
+        centreOnScreen();
+        setVisible(true);
+        // addTimer();
         gameLauncher = new GameLauncher();
     }
 
     // CITATION for centreOnScreen method
-    //  This method was DIRECTLY LIFTED from the SpaceInvaders class in the CPSC210 BO2-SpaceInvadersBase Repo
-    //      link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
+    // This method was DIRECTLY LIFTED from the SpaceInvaders class in the CPSC210
+    // BO2-SpaceInvadersBase Repo
+    // link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
 
-	// MODIFIES: this
-	// EFFECTS:  location of frame is set so frame is centred on desktop
-	private void centreOnScreen() {
-		Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
-		setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
-	}
+    // MODIFIES: this
+    // EFFECTS: location of frame is set so frame is centred on desktop
+    private void centreOnScreen() {
+        Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
+    }
 
     // MODIFIES: this
     // EFFECTS: Removes component from this JFrame
