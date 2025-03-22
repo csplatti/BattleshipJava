@@ -107,10 +107,10 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
 
     // MODIFIES: this
     // EFFECTS: changes screen to game list panel
-    private void viewGameList() {
+    private void switchToNewFSPanel(FullScreenYCenteredPanel fsp) {
         ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
         removeSelf();
-        addNewFullscreenPanel(new GameListViewerPanel(parentPlayer));
+        addNewFullscreenPanel(fsp);
         parentPlayer.refresh();
     }
 
@@ -127,12 +127,13 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         @Override
         public void actionPerformed(ActionEvent e) {
             if (e.getSource().equals(viewOngoingGamesButton)) {
-                System.out.println("Viewing Ongoing Games...");
-                viewGameList();
+                //System.out.println("Viewing Ongoing Games...");
+                switchToNewFSPanel(new GameListViewerPanel(parentPlayer));
             } else if (e.getSource().equals(newGameButton)){
                 System.out.println("Creating New Game...");
+                switchToNewFSPanel(new CreateNewGamePanel(parentPlayer));
             } else if (e.getSource().equals(loadLastSaveButton)) {
-                System.out.println("Loading last Save...");
+                //System.out.println("Loading last Save...");
                 loadLastSave();
             } else if (e.getSource().equals(saveCurrentGames)) {
                 System.out.println("Saving Current Games...");

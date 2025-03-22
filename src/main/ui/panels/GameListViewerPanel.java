@@ -1,14 +1,11 @@
 package ui.panels;
 
-import java.awt.Component;
-import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 import javax.swing.JButton;
-import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
@@ -95,7 +92,6 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         back.addActionListener(new GameListViewerButtonListener());
         back.setBounds(new Rectangle(25, 100));
         placeCenteredAlongYAxis(back);
-
     }
 
     // MODIFIES: this
