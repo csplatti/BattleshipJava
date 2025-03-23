@@ -14,6 +14,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.TableColumnModel;
@@ -31,6 +32,10 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
 
     private JButton back;
     private JButton next;
+    private JButton submitAttack;
+
+    private JTextField xAttackInputField;
+    private JTextField yAttackInputField;
     
     private Game game;
 
@@ -115,8 +120,8 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     }
 
     // EFFECTS: creates a jpanel to displaly the current player's ship board
-    private JPanel createShipBoardPanel() {
-        JPanel newPanel = new JPanel();
+    private JPanel createShipBoardPanel(JPanel newPanel) {
+        // JPanel newPanel = new JPanel();
 
         String playerName = game.getTurnPlayer().getName();
         newPanel.add(new JLabel(playerName + "'s Ship Board:"));
@@ -129,8 +134,8 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     }
 
     // EFFECTS: creates a jpanel to display the current player's attack board
-    private JPanel createAttackBoardPanel() {
-        JPanel newPanel = new JPanel();
+    private JPanel addAttackBoardPanel(JPanel newPanel) {
+        // JPanel newPanel = new JPanel();
 
         String playerName = game.getTurnPlayer().getName();
         newPanel.add(new JLabel(playerName + "'s Attack Board:"));
@@ -167,29 +172,63 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     // MODIFIES: this
     // EFFECTS: creates panels for player boards and adds to panel
     private void drawPlayerBoards() {
-        JPanel playerShipBoardPanel = createShipBoardPanel();
+        JPanel container = new JPanel();
 
-        placeCenteredAlongYAxis(playerShipBoardPanel);
+        createShipBoardPanel(container);
+        addAttackBoardPanel(container);
 
-        JPanel playerAttackBoardPanel = createAttackBoardPanel();
+        container.setBounds(new Rectangle(200, 75));
 
-        placeCenteredAlongYAxis(playerAttackBoardPanel);
+        this.add(container);
     }
 
     // MODIFIES: this
     // EFFECTS: adds panel displaying which ships have been sunk so far by the current player
     private void showShipsSunkSoFar() {
-        ArrayList<Ship> sunkShips = game.getTurnPlayer().getShipsSunk();
-        if (sunkShips.isEmpty()) {
-            return;
-        }
+        ArrayList<Ship> sunkShips = game.getOpposingPlayer().getShipsSunk();
+
         String currentPlayerName = game.getTurnPlayer().getName();
         String opposingPlayerName = game.getOpposingPlayer().getName();
+
+        if (sunkShips.isEmpty()) {
+            addGivenLabel(currentPlayerName + " has sunk none of " + opposingPlayerName + "'s ships!");
+            return;
+        }
         addGivenLabel(currentPlayerName + " has sunken " + opposingPlayerName + "'s ...");
 
         for (Ship s : sunkShips) {
             addGivenLabel("- " + s.getName());
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds input field and submit button for user to send an attack on their turn
+    private void addAttackInputField() {
+        JPanel container = new JPanel();
+
+        xAttackInputField = new JTextField(2);
+        JPanel xSub = getAttackInputSubContainer("x: ", xAttackInputField);
+        yAttackInputField = new JTextField(2);
+        JPanel ySub = getAttackInputSubContainer("y: ", yAttackInputField);
+
+        submitAttack = new JButton("Attack");
+
+        submitAttack.addActionListener(new GamePlayerPanelListener());
+
+        container.add(xSub);
+        container.add(ySub);
+        container.add(submitAttack);
+
+        this.add(container);
+    }
+
+    // EFFECTS: produces the text field for the user to input the x coordinate of their intended attack
+    private JPanel getAttackInputSubContainer(String msg, JTextField tf) {
+        JPanel subContainer = new JPanel();
+        subContainer.add(new JLabel(msg));
+        tf.addActionListener(new GamePlayerPanelListener());
+        subContainer.add(tf);
+        return subContainer;
     }
 
     // MODIFIES: this
@@ -201,6 +240,7 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
         addTurnIndicator();
         drawPlayerBoards();
         showShipsSunkSoFar();
+        addAttackInputField();
         refresh();
     }
     

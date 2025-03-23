@@ -699,8 +699,7 @@
     {
         "playerTwo": {
             "shipBoard": {
-                "sunkShips": [],
-                "remainingShips": [
+                "sunkShips": [
                     {
                         "occupiedSquares": [
                             {
@@ -714,6 +713,33 @@
                         ],
                         "name": "Destroyer"
                     },
+                    {
+                        "occupiedSquares": [
+                            {
+                                "x": 1,
+                                "y": 2
+                            },
+                            {
+                                "x": 1,
+                                "y": 3
+                            },
+                            {
+                                "x": 1,
+                                "y": 4
+                            },
+                            {
+                                "x": 1,
+                                "y": 5
+                            },
+                            {
+                                "x": 1,
+                                "y": 6
+                            }
+                        ],
+                        "name": "Carrier"
+                    }
+                ],
+                "remainingShips": [
                     {
                         "occupiedSquares": [
                             {
@@ -755,31 +781,6 @@
                     {
                         "occupiedSquares": [
                             {
-                                "x": 1,
-                                "y": 2
-                            },
-                            {
-                                "x": 1,
-                                "y": 3
-                            },
-                            {
-                                "x": 1,
-                                "y": 4
-                            },
-                            {
-                                "x": 1,
-                                "y": 5
-                            },
-                            {
-                                "x": 1,
-                                "y": 6
-                            }
-                        ],
-                        "name": "Carrier"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
                                 "x": 6,
                                 "y": 8
                             },
@@ -816,37 +817,13 @@
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
-                        "SHIP",
-                        "SHIP",
+                        "HIT",
+                        "HIT",
                         "EMPTY"
                     ],
                     [
                         "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
+                        "HIT",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
@@ -858,10 +835,22 @@
                     ],
                     [
                         "EMPTY",
+                        "HIT",
+                        "EMPTY",
+                        "SHIP",
+                        "SHIP",
+                        "SHIP",
                         "SHIP",
                         "EMPTY",
                         "EMPTY",
-                        "SHIP",
+                        "EMPTY"
+                    ],
+                    [
+                        "EMPTY",
+                        "HIT",
+                        "EMPTY",
+                        "EMPTY",
+                        "EMPTY",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
@@ -870,12 +859,24 @@
                     ],
                     [
                         "EMPTY",
-                        "SHIP",
+                        "HIT",
                         "EMPTY",
                         "EMPTY",
                         "SHIP",
+                        "MISS",
                         "EMPTY",
                         "EMPTY",
+                        "EMPTY",
+                        "EMPTY"
+                    ],
+                    [
+                        "EMPTY",
+                        "HIT",
+                        "EMPTY",
+                        "EMPTY",
+                        "SHIP",
+                        "EMPTY",
+                        "MISS",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY"
@@ -939,25 +940,13 @@
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
+                    "HIT",
+                    "HIT",
                     "EMPTY"
                 ],
                 [
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
+                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -969,9 +958,21 @@
                 ],
                 [
                     "EMPTY",
+                    "HIT",
+                    "EMPTY",
+                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "HIT",
+                    "EMPTY",
+                    "MISS",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -1005,7 +1006,7 @@
                 ],
                 [
                     "EMPTY",
-                    "EMPTY",
+                    "MISS",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -1049,8 +1050,7 @@
         "gameFinished": false,
         "playerOne": {
             "shipBoard": {
-                "sunkShips": [],
-                "remainingShips": [
+                "sunkShips": [
                     {
                         "occupiedSquares": [
                             {
@@ -1064,6 +1064,33 @@
                         ],
                         "name": "Destroyer"
                     },
+                    {
+                        "occupiedSquares": [
+                            {
+                                "x": 1,
+                                "y": 2
+                            },
+                            {
+                                "x": 1,
+                                "y": 3
+                            },
+                            {
+                                "x": 1,
+                                "y": 4
+                            },
+                            {
+                                "x": 1,
+                                "y": 5
+                            },
+                            {
+                                "x": 1,
+                                "y": 6
+                            }
+                        ],
+                        "name": "Carrier"
+                    }
+                ],
+                "remainingShips": [
                     {
                         "occupiedSquares": [
                             {
@@ -1105,31 +1132,6 @@
                     {
                         "occupiedSquares": [
                             {
-                                "x": 1,
-                                "y": 2
-                            },
-                            {
-                                "x": 1,
-                                "y": 3
-                            },
-                            {
-                                "x": 1,
-                                "y": 4
-                            },
-                            {
-                                "x": 1,
-                                "y": 5
-                            },
-                            {
-                                "x": 1,
-                                "y": 6
-                            }
-                        ],
-                        "name": "Carrier"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
                                 "x": 6,
                                 "y": 8
                             },
@@ -1166,39 +1168,39 @@
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
-                        "SHIP",
-                        "SHIP",
+                        "HIT",
+                        "HIT",
                         "EMPTY"
                     ],
                     [
                         "EMPTY",
-                        "SHIP",
+                        "HIT",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY"
                     ],
                     [
                         "EMPTY",
+                        "HIT",
+                        "EMPTY",
+                        "HIT",
+                        "SHIP",
+                        "SHIP",
                         "SHIP",
                         "EMPTY",
                         "EMPTY",
+                        "EMPTY"
+                    ],
+                    [
+                        "EMPTY",
+                        "HIT",
+                        "EMPTY",
+                        "MISS",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
@@ -1232,7 +1234,7 @@
                     ],
                     [
                         "EMPTY",
-                        "EMPTY",
+                        "MISS",
                         "EMPTY",
                         "EMPTY",
                         "SHIP",
@@ -1289,25 +1291,13 @@
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
+                    "HIT",
+                    "HIT",
                     "EMPTY"
                 ],
                 [
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
+                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -1319,19 +1309,7 @@
                 ],
                 [
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
+                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -1343,12 +1321,36 @@
                 ],
                 [
                     "EMPTY",
+                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "HIT",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "MISS",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "HIT",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "MISS",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY"
