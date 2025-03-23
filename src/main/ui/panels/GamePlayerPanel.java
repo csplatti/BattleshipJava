@@ -26,6 +26,8 @@ import model.Game;
 import model.GamePiece;
 import model.Ship;
 import ui.BattleShipPlayer;
+import ui.panels.Exceptions.AlreadyAttackedException;
+import ui.panels.Exceptions.EmptyAttackException;
 
 public class GamePlayerPanel extends FullScreenYCenteredPanel {
     private static final int DEFAULT_GRID_SQUARE_SIZE = 15;
@@ -36,12 +38,16 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
 
     private JTextField xAttackInputField;
     private JTextField yAttackInputField;
+
+    private JLabel alert;
+    private JLabel attackFeedbackLabel;
     
     private Game game;
 
     public GamePlayerPanel(BattleShipPlayer parentPlayer, Game g) {
         super(parentPlayer);
         game = g;
+        attackFeedbackLabel = new JLabel("");
         setupPanel();
     }
 
@@ -50,10 +56,14 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     //  turn to the panel
     @Override
     protected void setupPanel() {
-        addBackButton();
-        addGameHeader();
-        addTurnIndicator();
-        addContinueButton();
+        if (game.isOver()) {
+            initiateGameOver();
+        } else {
+            addBackButton();
+            addGameHeader();
+            addTurnIndicator();
+            addContinueButton();
+        }
     }
 
     // MODIFIES: this
@@ -218,6 +228,7 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
         container.add(xSub);
         container.add(ySub);
         container.add(submitAttack);
+        container.add(attackFeedbackLabel);
 
         this.add(container);
     }
@@ -243,6 +254,82 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
         addAttackInputField();
         refresh();
     }
+
+    // MODIFIES: this
+    // EFFECTS: adds text to this jpanel to alert the user of some message
+    public void addAlert(String msg) {
+        if (this.isAncestorOf(this.alert)) {
+            remove(alert);
+        }
+        alert = new JLabel(msg);
+        placeCenteredAlongYAxis(alert);
+        this.repaint();
+        this.revalidate();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sends attack to opposing player
+    private boolean handleAttack() throws AlreadyAttackedException, EmptyAttackException {
+        String xInputString = xAttackInputField.getText();
+        String yInputString = yAttackInputField.getText();
+
+        if (xInputString.equals("") || yInputString.equals("")) {
+            throw new EmptyAttackException();
+        }
+
+        int xCoord = Integer.valueOf(xAttackInputField.getText());
+        int yCoord = Integer.valueOf(yAttackInputField.getText());
+        Coordinate attackCoord = new Coordinate(xCoord, yCoord);
+
+        String attackBoardPieceAtCoord = game.getTurnPlayer().getAttackBoard().getPieceAtCoord(attackCoord).toString();
+
+        if (!attackBoardPieceAtCoord.equals("EMPTY")) {
+            throw new AlreadyAttackedException(attackBoardPieceAtCoord);
+        }
+
+        return game.playTurn(attackCoord);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds header stating that the game is over, and who the winning player is
+    private void addGameOverLabel() {
+        addGivenLabel(game.getWinStatus());
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds components to panel to show game over screen
+    private void initiateGameOver() {
+        removeAll();
+        addBackButton();
+        addGameHeader();
+        addGameOverLabel();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles logic of processing an attack; updating panel and logging in game model
+    private void processAttack() {
+        attackFeedbackLabel = new JLabel("");
+        try {
+            Boolean turnHitQM = handleAttack();
+            removeAll();
+            if (turnHitQM) {
+                attackFeedbackLabel = new JLabel("Hit!");
+                if (game.isOver()) {
+                    initiateGameOver();
+                } else {
+                    initiateTurn();
+                }
+            } else {
+                setupPanel();
+                addAlert("Last Turn Was a MISS!");
+            }
+        } catch (AlreadyAttackedException ex) {
+            addAlert("Already attacked this coord! (" + ex.getMessage() + ")");
+        } catch (EmptyAttackException ex) {
+            addAlert("Enter coordinates...");
+        }
+        refresh();
+    }
     
     private class GamePlayerPanelListener implements ActionListener {
 
@@ -256,6 +343,8 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
                 parentPlayer.refresh();
             } else if (e.getSource().equals(next)) {
                 initiateTurn();
+            } else if (e.getSource().equals(submitAttack)); {
+                processAttack();
             }
         }
     }

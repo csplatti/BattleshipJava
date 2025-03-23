@@ -179,7 +179,12 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
     // EFFECTS: creates new GamePlayerPanel with the selected game
     //  if the selected index is valid. Otherwise throws InvalidIndexException
     private void playSelectedGame() throws InvalidIndexException {
-        int index = Integer.valueOf(gameSelectorInput.getText());
+        int index;
+        if (games.size() == 1) {
+            index = 0;
+        } else {
+            index = Integer.valueOf(gameSelectorInput.getText());
+        }
         if (index < 0 || index >= games.size()) {
             throw new InvalidIndexException();
         } else {
