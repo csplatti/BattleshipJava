@@ -797,7 +797,7 @@
                 ],
                 "board": {"boardArray": [
                     [
-                        "EMPTY",
+                        "MISS",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
@@ -934,19 +934,7 @@
                 [
                     "EMPTY",
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
+                    "MISS",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -993,7 +981,19 @@
                 ],
                 [
                     "EMPTY",
+                    "HIT",
                     "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -1161,7 +1161,7 @@
                     [
                         "EMPTY",
                         "EMPTY",
-                        "EMPTY",
+                        "MISS",
                         "EMPTY",
                         "EMPTY",
                         "EMPTY",
@@ -1208,7 +1208,7 @@
                     ],
                     [
                         "EMPTY",
-                        "SHIP",
+                        "HIT",
                         "EMPTY",
                         "EMPTY",
                         "SHIP",
@@ -1220,7 +1220,7 @@
                     ],
                     [
                         "EMPTY",
-                        "SHIP",
+                        "HIT",
                         "EMPTY",
                         "EMPTY",
                         "SHIP",
@@ -1270,7 +1270,7 @@
             },
             "attackBoard": {"board": {"boardArray": [
                 [
-                    "EMPTY",
+                    "MISS",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",

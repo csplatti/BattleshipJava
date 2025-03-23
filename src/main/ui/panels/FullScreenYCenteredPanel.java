@@ -10,8 +10,8 @@ import javax.swing.JPanel;
 import ui.BattleShipPlayer;
 
 public abstract class FullScreenYCenteredPanel extends JPanel {
-    protected static final int WINDOW_WIDTH = 400;
-    protected static final int WINDOW_HEIGHT = 300;
+    protected static final int WINDOW_WIDTH = 1000;
+    protected static final int WINDOW_HEIGHT = 1000;
 
     protected BattleShipPlayer parentPlayer;
 

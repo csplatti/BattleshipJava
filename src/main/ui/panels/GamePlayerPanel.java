@@ -1,22 +1,42 @@
 package ui.panels;
 
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.GridLayout;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.border.Border;
+import javax.swing.table.AbstractTableModel;
+import javax.swing.table.TableColumnModel;
+import javax.swing.table.TableModel;
 
+import model.Board;
+import model.Coordinate;
 import model.Game;
+import model.GamePiece;
+import model.Ship;
 import ui.BattleShipPlayer;
 
 public class GamePlayerPanel extends FullScreenYCenteredPanel {
+    private static final int DEFAULT_GRID_SQUARE_SIZE = 15;
 
     private JButton back;
+    private JButton next;
     
     private Game game;
 
     public GamePlayerPanel(BattleShipPlayer parentPlayer, Game g) {
         super(parentPlayer);
+        game = g;
         setupPanel();
     }
 
@@ -26,7 +46,40 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     @Override
     protected void setupPanel() {
         addBackButton();
+        addGameHeader();
+        addTurnIndicator();
+        addContinueButton();
+    }
 
+    // MODIFIES: this
+    // EFFECTS: adds continue button to
+    private void addContinueButton() {
+        next = new JButton("Initiate Turn");
+        next.addActionListener(new GamePlayerPanelListener());
+        placeCenteredAlongYAxis(next);
+    }
+    // MODIFIES: this
+    // EFFECTS: adds label indicating which player's turn it is
+    private void addTurnIndicator() {
+        String msg = "It is \"" + game.getTurnPlayer().getName() + "\"'s turn..."; 
+        addGivenLabel(msg);
+        addGivenLabel("Hide the screen from \"" + game.getOpposingPlayer().getName() + "\"!");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds a given label with the provided message to the JPanel
+    private void addGivenLabel(String msg) {
+        JLabel msgLabel = new JLabel(msg);
+        placeCenteredAlongYAxis(msgLabel);
+    }
+
+    private void addGameHeader() {
+        String p1 = game.getPlayerOne().getName();
+        String p2 = game.getPlayerTwo().getName();
+
+        String newHeader = "Playing game: " + p1 + " v.s. " + p2;
+
+        addGivenLabel(newHeader);
     }
 
     // MODIFIES: this
@@ -36,6 +89,119 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
         back.addActionListener(new GamePlayerPanelListener());
         back.setBounds(new Rectangle(25, 100));
         placeCenteredAlongYAxis(back);
+    }
+
+    // EFFECTS: returns corresponding string for piece at coordinate of ship board
+    private String getPieceFromBoard(int row, int col, Board b) {
+        if (row == 0 && col == 0) {
+            return "";
+        } else if (row == 0) {
+            return (col - 1) + "";
+        } else if (col == 0) {
+            return (row - 1) + "";
+        }
+
+        GamePiece piece = b.getPieceAtCoord(new Coordinate(col - 1, row - 1));
+
+        if (piece.equals(GamePiece.MISS)) {
+            return "M";
+        } else if (piece.equals(GamePiece.HIT)) {
+            return "H";
+        } else if (piece.equals(GamePiece.SHIP)) {
+            return "S";
+        } else {
+            return "";
+        }
+    }
+
+    // EFFECTS: creates a jpanel to displaly the current player's ship board
+    private JPanel createShipBoardPanel() {
+        JPanel newPanel = new JPanel();
+
+        String playerName = game.getTurnPlayer().getName();
+        newPanel.add(new JLabel(playerName + "'s Ship Board:"));
+
+        JTable gameBoard = createBoardGrid(game.getTurnPlayer().getShipBoard());
+
+        newPanel.add(gameBoard);
+
+        return newPanel;
+    }
+
+    // EFFECTS: creates a jpanel to display the current player's attack board
+    private JPanel createAttackBoardPanel() {
+        JPanel newPanel = new JPanel();
+
+        String playerName = game.getTurnPlayer().getName();
+        newPanel.add(new JLabel(playerName + "'s Attack Board:"));
+
+        JTable gameBoard = createBoardGrid(game.getTurnPlayer().getAttackBoard());
+
+        newPanel.add(gameBoard);
+
+        return newPanel;
+    }
+
+    // EFFECTS: creates a JTable to represent the values in the given board
+    private JTable createBoardGrid(Board b) {
+        // CITATION (source: https://docs.oracle.com/javase/7/docs/api/javax/swing/JTable.html)
+        //  The code for tableModel was templated/copied from the documentation above
+        TableModel tableModel = new AbstractTableModel() {
+          public int getColumnCount() { return 11; }
+          public int getRowCount() { return 11;}
+          public Object getValueAt(int row, int col) {
+            return getPieceFromBoard(row, col, b); 
+        }
+        };
+
+        JTable gameBoard = new JTable(tableModel);
+        for (int i = 0; i < Board.MAX_BOARD_SIZE + 1; i++) {
+            gameBoard.getColumnModel().getColumn(i).setPreferredWidth(DEFAULT_GRID_SQUARE_SIZE);
+        }
+        gameBoard.setRowHeight(DEFAULT_GRID_SQUARE_SIZE);
+        gameBoard.setGridColor(Color.black);
+        gameBoard.setShowGrid(true);
+        return gameBoard;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: creates panels for player boards and adds to panel
+    private void drawPlayerBoards() {
+        JPanel playerShipBoardPanel = createShipBoardPanel();
+
+        placeCenteredAlongYAxis(playerShipBoardPanel);
+
+        JPanel playerAttackBoardPanel = createAttackBoardPanel();
+
+        placeCenteredAlongYAxis(playerAttackBoardPanel);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds panel displaying which ships have been sunk so far by the current player
+    private void showShipsSunkSoFar() {
+        ArrayList<Ship> sunkShips = game.getTurnPlayer().getShipsSunk();
+        if (sunkShips.isEmpty()) {
+            return;
+        }
+        String currentPlayerName = game.getTurnPlayer().getName();
+        String opposingPlayerName = game.getOpposingPlayer().getName();
+        addGivenLabel(currentPlayerName + " has sunken " + opposingPlayerName + "'s ...");
+
+        for (Ship s : sunkShips) {
+            addGivenLabel("- " + s.getName());
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds information for current player to play turn to panel
+    private void initiateTurn() {
+        removeAll();
+        addBackButton();
+        addGameHeader();
+        addTurnIndicator();
+        drawPlayerBoards();
+        showShipsSunkSoFar();
+        refresh();
     }
     
     private class GamePlayerPanelListener implements ActionListener {
@@ -48,6 +214,8 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
                 removeSelf();
                 parentPlayer.add(new GameLauncherPanel(parentPlayer));
                 parentPlayer.refresh();
+            } else if (e.getSource().equals(next)) {
+                initiateTurn();
             }
         }
     }

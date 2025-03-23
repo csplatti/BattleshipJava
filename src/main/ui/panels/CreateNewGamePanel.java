@@ -137,6 +137,8 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds a label with the given message to this panel
     private void addGivenLabel(String msg) {
         JLabel msgLabel = new JLabel(msg);
         placeCenteredAlongYAxis(msgLabel);
