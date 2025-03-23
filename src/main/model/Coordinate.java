@@ -7,7 +7,6 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 public class Coordinate implements Writable {
-    private static final int MAX_AXIS_DISTANCE = 10;
     private int posX;
     private int posY;
 
