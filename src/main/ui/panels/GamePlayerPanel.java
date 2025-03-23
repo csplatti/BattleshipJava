@@ -48,6 +48,8 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
         super(parentPlayer);
         game = g;
         attackFeedbackLabel = new JLabel("");
+        // xAttackInputField = new JTextField();
+        // yAttackInputField = new JTextField();
         setupPanel();
     }
 
@@ -341,6 +343,7 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
                 removeSelf();
                 parentPlayer.add(new GameLauncherPanel(parentPlayer));
                 parentPlayer.refresh();
+                return;
             } else if (e.getSource().equals(next)) {
                 initiateTurn();
             } else if (e.getSource().equals(submitAttack)); {
