@@ -1,4 +1,4 @@
-package ui.panels;
+package ui.gui.panels;
 
 import java.awt.Color;
 import java.awt.Rectangle;
@@ -19,10 +19,11 @@ import model.Coordinate;
 import model.Game;
 import model.GamePiece;
 import model.Ship;
-import ui.BattleShipPlayer;
-import ui.panels.Exceptions.AlreadyAttackedException;
-import ui.panels.Exceptions.EmptyAttackException;
+import ui.gui.BattleShipPlayer;
+import ui.gui.panels.exceptions.AlreadyAttackedException;
+import ui.gui.panels.exceptions.EmptyAttackException;
 
+// represents panel through which user plays games
 public class GamePlayerPanel extends FullScreenYCenteredPanel {
     private static final int DEFAULT_GRID_SQUARE_SIZE = 15;
 
@@ -30,24 +31,26 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     private JButton next;
     private JButton submitAttack;
 
-    private JTextField xAttackInputField;
-    private JTextField yAttackInputField;
+    private JTextField attackXInputField;
+    private JTextField attackYInputField;
 
     private JLabel alert;
     private JLabel attackFeedbackLabel;
     
     private Game game;
 
+    // MODIFIES: this
+    // EFFECTS: sets game to given game and initializes attackFeedbackLabel 
+    //   (to avoid null pointers later, not ideal I know)
+    //  and sets up game
     public GamePlayerPanel(BattleShipPlayer parentPlayer, Game g) {
         super(parentPlayer);
         game = g;
         attackFeedbackLabel = new JLabel("");
-        // xAttackInputField = new JTextField();
-        // yAttackInputField = new JTextField();
         setupPanel();
     }
 
-    // MODIFIES:
+    // MODIFIES: this
     // EFFECTS: adds all information about the current game and the current player's
     //  turn to the panel
     @Override
@@ -69,6 +72,7 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
         next.addActionListener(new GamePlayerPanelListener());
         placeCenteredAlongYAxis(next);
     }
+
     // MODIFIES: this
     // EFFECTS: adds label indicating which player's turn it is
     private void addTurnIndicator() {
@@ -84,6 +88,8 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
         placeCenteredAlongYAxis(msgLabel);
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds title of game to panel
     private void addGameHeader() {
         String p1 = game.getPlayerOne().getName();
         String p2 = game.getPlayerTwo().getName();
@@ -158,11 +164,17 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
         // CITATION (source: https://docs.oracle.com/javase/7/docs/api/javax/swing/JTable.html)
         //  The code for tableModel was templated/copied from the documentation above
         TableModel tableModel = new AbstractTableModel() {
-          public int getColumnCount() { return 11; }
-          public int getRowCount() { return 11;}
-          public Object getValueAt(int row, int col) {
-            return getPieceFromBoard(row, col, b); 
-        }
+            public int getColumnCount() { 
+                return 11; 
+            }
+
+            public int getRowCount() { 
+                return 11;
+            }
+
+            public Object getValueAt(int row, int col) {
+                return getPieceFromBoard(row, col, b); 
+            }
         };
 
         JTable gameBoard = new JTable(tableModel);
@@ -212,17 +224,17 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     private void addAttackInputField() {
         JPanel container = new JPanel();
 
-        xAttackInputField = new JTextField(2);
-        JPanel xSub = getAttackInputSubContainer("x: ", xAttackInputField);
-        yAttackInputField = new JTextField(2);
-        JPanel ySub = getAttackInputSubContainer("y: ", yAttackInputField);
+        attackXInputField = new JTextField(2);
+        JPanel subX = getAttackInputSubContainer("x: ", attackXInputField);
+        attackYInputField = new JTextField(2);
+        JPanel subY = getAttackInputSubContainer("y: ", attackYInputField);
 
         submitAttack = new JButton("Attack");
 
         submitAttack.addActionListener(new GamePlayerPanelListener());
 
-        container.add(xSub);
-        container.add(ySub);
+        container.add(subX);
+        container.add(subY);
         container.add(submitAttack);
         container.add(attackFeedbackLabel);
 
@@ -266,16 +278,16 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     // MODIFIES: this
     // EFFECTS: sends attack to opposing player
     private boolean handleAttack() throws AlreadyAttackedException, EmptyAttackException {
-        String xInputString = xAttackInputField.getText();
-        String yInputString = yAttackInputField.getText();
+        String inputXString = attackXInputField.getText();
+        String inputYString = attackYInputField.getText();
 
-        if (xInputString.equals("") || yInputString.equals("")) {
+        if (inputXString.equals("") || inputYString.equals("")) {
             throw new EmptyAttackException();
         }
 
-        int xCoord = Integer.valueOf(xAttackInputField.getText());
-        int yCoord = Integer.valueOf(yAttackInputField.getText());
-        Coordinate attackCoord = new Coordinate(xCoord, yCoord);
+        int coordX = Integer.valueOf(attackXInputField.getText());
+        int coordY = Integer.valueOf(attackYInputField.getText());
+        Coordinate attackCoord = new Coordinate(coordX, coordY);
 
         String attackBoardPieceAtCoord = game.getTurnPlayer().getAttackBoard().getPieceAtCoord(attackCoord).toString();
 
@@ -330,17 +342,17 @@ public class GamePlayerPanel extends FullScreenYCenteredPanel {
     private class GamePlayerPanelListener implements ActionListener {
 
         // MODIFIES: this
-        // EFFECTS: returns user to game launcher
+        // EFFECTS: handles button events
         @Override
         public void actionPerformed(ActionEvent e) {
             if (e.getSource().equals(back)) {
                 removeSelf();
-                parentPlayer.add(new GameLauncherPanel(parentPlayer));
-                parentPlayer.refresh();
+                parentPlayer.setLauncherTo(new GameLauncherPanel(parentPlayer));
+                // parentPlayer.refresh();
                 return;
             } else if (e.getSource().equals(next)) {
                 initiateTurn();
-            } else if (e.getSource().equals(submitAttack)); {
+            } else if (e.getSource().equals(submitAttack)) {
                 processAttack();
             }
         }

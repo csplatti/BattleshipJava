@@ -1,4 +1,4 @@
-package ui.panels;
+package ui.gui.panels;
 
 import java.awt.Component;
 import java.awt.Dimension;
@@ -7,14 +7,15 @@ import javax.swing.BoxLayout;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
-import ui.BattleShipPlayer;
+import ui.gui.BattleShipPlayer;
 
 public abstract class FullScreenYCenteredPanel extends JPanel {
-    protected static final int WINDOW_WIDTH = 1000;
-    protected static final int WINDOW_HEIGHT = 1000;
+    public static final int WINDOW_WIDTH = 1000;
+    public static final int WINDOW_HEIGHT = 1000;
 
     protected BattleShipPlayer parentPlayer;
 
+    // EFFECTS: adds given BattleShipPlayer as player, sets dimensions, and sets layout to BoxLayout.Y_AXIS
     public FullScreenYCenteredPanel(BattleShipPlayer parentPlayer) {
         super();
         this.parentPlayer = parentPlayer;

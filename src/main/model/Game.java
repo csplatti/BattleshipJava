@@ -71,7 +71,7 @@ public class Game implements Writable {
     //         and adding their name to the winStatus
     private void setWinner(Player p) {
         gameFinished = true;
-        winStatus = p.getName() + " Has Won!";
+        winStatus = p.getName() + " has won!";
     }
 
     // REQUIRES: gameStarted is true

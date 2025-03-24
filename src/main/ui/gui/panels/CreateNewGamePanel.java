@@ -1,4 +1,4 @@
-package ui.panels;
+package ui.gui.panels;
 
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
@@ -14,13 +14,14 @@ import model.Coordinate;
 import model.Game;
 import model.Player;
 import model.Ship;
-import ui.BattleShipPlayer;
-import ui.panels.Exceptions.CoordArraysNotSameLengthException;
-import ui.panels.Exceptions.InvalidCoordinateSelectionException;
-import ui.panels.Exceptions.NoSuchShipException;
+import ui.gui.BattleShipPlayer;
+import ui.gui.panels.exceptions.CoordArraysNotSameLengthException;
+import ui.gui.panels.exceptions.InvalidCoordinateSelectionException;
+import ui.gui.panels.exceptions.NoSuchShipException;
 
+// Panel interface through which user creates a game
 public class CreateNewGamePanel extends FullScreenYCenteredPanel {
-    private final int NUM_NAME_INPUT_COLS = 8;
+    private static final int NUM_NAME_INPUT_COLS = 8;
 
     private JButton back;
     private JButton next;
@@ -129,6 +130,8 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         return msg;
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds information for all ships of player p to panel
     private void displayShips(Player p) {
         ArrayList<Ship> ships = p.getRemainingShips();
         for (Ship s : ships) {
@@ -175,6 +178,7 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         placeCenteredAlongYAxis(playerTwoInputContainer);
     }
 
+    // EFFECTS: returns a container panel with the provided test input field with a prompt (msg) preceeding it
     private JPanel createTextInput(String msg, JTextField tf) {
         JPanel container = new JPanel();
 
@@ -370,6 +374,7 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         this.revalidate();
     }
 
+    // EFFECTS: returns the coordinates submitted by the user as coordinate objects
     private ArrayList<Coordinate> getSubmittedCoords() {
         ArrayList<Coordinate> newCoords = new ArrayList<Coordinate>();
         for (int i = 0; i < newXCoordinates.size(); i++) {
@@ -399,17 +404,47 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: performs necessary actions when user submits new ship location
+    private void handleShipSelectorSubmitButton() {
+        System.out.println("submitting...");
+        Player p = selectCurrentEditingPlayer();
+        try {
+            shipToEdit = getShipByName(shipEditorSelector.getText(), p.getRemainingShips());
+            setupEditShipPanel(shipToEdit, p);
+            System.out.println("Ship selected!");
+        } catch (NoSuchShipException ex) {
+            addAlert("No such ship...");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles user submitted coordinate for location of new ship
+    private void handleShipCoordinateSubmit() {
+        System.out.println("submitted new coords!");
+        try {
+            submitNewShipCoordinates(shipToEdit);
+            if (currentSetupState == 3) {
+                setupState3();
+            } else {
+                setupState5();
+            }
+        } catch (InvalidCoordinateSelectionException ex) {
+            addAlert("Invalid Coordinate selection...");
+        }
+    }
+
     // Action listener class for buttons
     private class NewGamePanelListener implements ActionListener {
 
         // MODIFIES: this
-        // EFFECTS: returns user to game launcher
+        // EFFECTS: handles button actions
         @Override
         public void actionPerformed(ActionEvent e) {
             if (e.getSource().equals(back)) {
                 removeSelf();
-                parentPlayer.add(new GameLauncherPanel(parentPlayer));
-                parentPlayer.refresh();
+                parentPlayer.setLauncherTo(new GameLauncherPanel(parentPlayer));
+                // parentPlayer.refresh();
             } else if (e.getSource().equals(next)) {
                 removeAll();
                 moveToNextSetupStage();
@@ -420,28 +455,9 @@ public class CreateNewGamePanel extends FullScreenYCenteredPanel {
                 setupSelectShipToEditPanel(p);
                 refresh();
             } else if (e.getSource().equals(shipEditorSelectorSubmit)) {
-                System.out.println("submitting...");
-                Player p = selectCurrentEditingPlayer();
-
-                try {
-                    shipToEdit = getShipByName(shipEditorSelector.getText(), p.getRemainingShips());
-                    setupEditShipPanel(shipToEdit, p);
-                    System.out.println("Ship selected!");
-                } catch (NoSuchShipException ex) {
-                    addAlert("No such ship...");
-                }
+                handleShipSelectorSubmitButton();
             } else if (e.getSource().equals(shipCoordinateSubmitButton)) {
-                System.out.println("submitted new coords!");
-                try {
-                    submitNewShipCoordinates(shipToEdit);
-                    if (currentSetupState == 3) {
-                        setupState3();
-                    } else {
-                        setupState5();
-                    }
-                } catch (InvalidCoordinateSelectionException ex) {
-                    addAlert("Invalid Coordinate selection...");
-                }
+                handleShipCoordinateSubmit();
             }
         }
     }

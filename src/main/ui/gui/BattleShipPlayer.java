@@ -1,13 +1,17 @@
-package ui;
+package ui.gui;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.Toolkit;
 
 import javax.swing.JFrame;
 
 import model.GameLauncher;
-import ui.panels.GameLauncherPanel;
+import ui.gui.panels.FullScreenYCenteredPanel;
+import ui.gui.panels.GameLauncherPanel;
 
 // CITATION: This class was templated from the SpaceInvaders class in the CPSC210 BO2-SpaceInvadersBase Repo
 //  link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
@@ -16,7 +20,9 @@ import ui.panels.GameLauncherPanel;
 public class BattleShipPlayer extends JFrame {
     public static final String SAVE_FILE_PATH = "./data/lastGameLauncherSave.json";
 
-    GameLauncher gameLauncher;
+    private GameLauncher gameLauncher;
+
+    private boolean atLauncher;
 
     // CITATION for BattleShipPlayer constructor
     // This method was DIRECTLY LIFTED from the SpaceInvaders class in the CPSC210
@@ -25,21 +31,68 @@ public class BattleShipPlayer extends JFrame {
 
     // EFFECTS: sets up all necessary components to run the BattleShip GUI
     public BattleShipPlayer() {
-        super("Space Invaders");
+        super("BattleShip");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setUndecorated(false);
-        add(new GameLauncherPanel(this));
-        // game = new SIGame();
-        // gp = new GamePanel(game);
-        // sp = new ScorePanel(game);
-        // add(gp);
-        // add(sp, BorderLayout.NORTH);
-        // addKeyListener(new KeyHandler());
+        // try {
+        //     TimeUnit.SECONDS.sleep(2);
+        // } catch (InterruptedException e) {
+        //     // cuts splash page short
+        // }
+        // removeAll();
+        setLauncherTo(new GameLauncherPanel(this));
+        // add(new GameSplashPagePanel());
         pack();
         centreOnScreen();
         setVisible(true);
-        // addTimer();
         gameLauncher = new GameLauncher();
+        // repaint();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: returns player to launcher state
+    public void setLauncherTo(FullScreenYCenteredPanel p) {
+        add(p);
+        if (p instanceof GameLauncherPanel) {
+            atLauncher = true;
+        } else {
+            atLauncher = false;
+        }
+        refresh();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds logo to game launcher panel if at game launcher screen
+    @Override
+    public void paint(Graphics g) {
+        super.paint(g);
+
+        if (atLauncher) {
+            g.setFont(new Font("Impact", 3, 40));
+
+            g.setColor(Color.GRAY);
+            // g.fillRect(300, 500, 400, 50);
+
+            g.fillRect(460, 250, 20, 180);
+            g.fillArc(300, 300, 400, 200, 180, 180);
+
+            g.setColor(Color.RED);
+            g.fillRect(480, 250, 80, 60);
+
+            g.setColor(Color.BLACK);
+            g.drawString("BATTLESHIP", FullScreenYCenteredPanel.WINDOW_WIDTH / 2 - 75, 450);
+
+            g.setColor(new Color(247, 125, 17));
+            g.fillOval(345, 375, 60, 60);
+
+            g.setColor(Color.RED);
+            g.fillOval(345 + 10, 375 + 10, 40, 40);
+
+            g.setColor(Color.BLACK);
+            g.fillOval(650, 420, 20, 20);
+
+            g.fillOval(550, 470, 20, 20);
+        }
     }
 
     // CITATION for centreOnScreen method

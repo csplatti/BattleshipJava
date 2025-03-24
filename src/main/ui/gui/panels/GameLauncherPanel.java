@@ -1,4 +1,4 @@
-package ui.panels;
+package ui.gui.panels;
 
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
@@ -7,13 +7,12 @@ import java.io.IOException;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 
 import model.GameLauncher;
 import persistence.JsonReader;
 import persistence.JsonWriter;
-import ui.BattleShipPlayer;
 import ui.ConsoleGamePlayer;
+import ui.gui.BattleShipPlayer;
 
 // CITATION: This class was templated from the GamePanel class in the CPSC210 BO2-SpaceInvadersBase Repo
 //  link to repo: https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
@@ -25,16 +24,15 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
     private JButton loadLastSaveButton;
     private JButton saveCurrentGames;
 
-    private JsonReader jReader;
-    private JsonWriter jWriter;
+    private JsonReader jsonReader;
+    private JsonWriter jsonWriter;
 
     private JLabel alert;
 
     public GameLauncherPanel(BattleShipPlayer parentPlayer) {
         super(parentPlayer);
-        this.jReader = new JsonReader(BattleShipPlayer.SAVE_FILE_PATH);
-        this.jWriter = new JsonWriter(BattleShipPlayer.SAVE_FILE_PATH);
-        // setPreferredSize(new Dimension(WINDOW_WIDTH, WINDOW_HEIGHT));
+        this.jsonReader = new JsonReader(BattleShipPlayer.SAVE_FILE_PATH);
+        this.jsonWriter = new JsonWriter(BattleShipPlayer.SAVE_FILE_PATH);
 
         setupPanel();
     }
@@ -76,7 +74,7 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
     // EFFECTS: sets size of specified button and adds to this panel along center
     // verital axis.
     private void setupNewButton(JButton b) {
-        b.addActionListener(new buttonClickListener());
+        b.addActionListener(new ButtonClickListener());
         b.setBounds(new Rectangle(200, 75));
         placeCenteredAlongYAxis(b);
     }
@@ -93,22 +91,23 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         this.revalidate();
     }
 
-    private void addNewFullscreenPanel(JPanel jp) {
-        parentPlayer.add(jp);
+    // EFFECTS: changes the current panel to the provided FullSCreenYCenteredPanel
+    private void addNewFullscreenPanel(FullScreenYCenteredPanel jp) {
+        parentPlayer.setLauncherTo(jp);
     }
 
     // MODIFIES: this
     // EFFECTS: loads last saved game launcher into this.parentPlayer.gameLauncher
     private void loadLastSave() {
         try {
-            GameLauncher lastSave = jReader.read();
+            GameLauncher lastSave = jsonReader.read();
             parentPlayer.setGameLauncher(lastSave);
             addAlert("Save Successfully Loaded!");
         } catch (IOException ex) {
             addAlert("Error Loading Save!");
             System.out.println("IOException");
         }
-        // ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
+        parentPlayer.refresh();
     }
 
     // MODIFIES: this
@@ -120,16 +119,18 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
         parentPlayer.refresh();
     }
 
+    // EFFECTS: saves current game to the save file
     private void saveCurrentGame() {
         try {
-            jWriter.open();
-            jWriter.write(parentPlayer.getGameLauncher());
-            jWriter.close();
+            jsonWriter.open();
+            jsonWriter.write(parentPlayer.getGameLauncher());
+            jsonWriter.close();
             addAlert("Save Successfully Loaded!");
         } catch (IOException ex) {
             addAlert("Error Saving File!");
             System.out.println("IOException");
         }
+        parentPlayer.refresh();
         // ConsoleGamePlayer.viewGameList(parentPlayer.getGameLauncher());
     }
 
@@ -140,7 +141,7 @@ public class GameLauncherPanel extends FullScreenYCenteredPanel {
     // https://github.students.cs.ubc.ca/CPSC210/SimpleDrawingPlayer-Starter
 
     // provides action listener functions for buttons
-    private class buttonClickListener implements ActionListener {
+    private class ButtonClickListener implements ActionListener {
 
         // MODIFIES: this
         // EFFECTS: performs necessary action when one of the buttons is pressed

@@ -1,4 +1,4 @@
-package ui.panels;
+package ui.gui.panels;
 
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
@@ -11,9 +11,10 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import model.Game;
-import ui.BattleShipPlayer;
-import ui.panels.Exceptions.InvalidIndexException;
+import ui.gui.BattleShipPlayer;
+import ui.gui.panels.exceptions.InvalidIndexException;
 
+// Panel through which user views the game list
 public class GameListViewerPanel extends FullScreenYCenteredPanel {
 
     private ArrayList<Game> games;
@@ -28,12 +29,15 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
 
     private JLabel alert;
 
+    // adds parentPlayer's gameLauncher's game list to games and sets up panel
     public GameListViewerPanel(BattleShipPlayer parentPlayer) {
         super(parentPlayer);
         this.games = parentPlayer.getGameLauncher().getGameList();
         setupPanel();
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets up default panel state
     protected void setupPanel() {
         addBackButton();
         addHeader();
@@ -42,6 +46,8 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         addGameRemover();
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds user input elements for removing games from the game list
     private void addGameRemover() {
         if (games.isEmpty()) {
             return;
@@ -64,6 +70,8 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         placeCenteredAlongYAxis(removeContainer);
     }
 
+    // MODIFIES: this
+    // EFFECTS: returns appropriate message to preceed the play game selector
     private String getPlayGameInputMessage() {
         if (games.isEmpty()) {
             return "No Games to Play!";
@@ -74,6 +82,8 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds user input elements for selecting a game to play
     private void addGameSelector() {
         JPanel container = new JPanel();
 
@@ -189,8 +199,8 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
             throw new InvalidIndexException();
         } else {
             removeSelf();
-            parentPlayer.add(new GamePlayerPanel(parentPlayer, games.get(index)));
-            parentPlayer.refresh();
+            parentPlayer.setLauncherTo(new GamePlayerPanel(parentPlayer, games.get(index)));
+            // parentPlayer.refresh();
         }
     }
 
@@ -209,18 +219,16 @@ public class GameListViewerPanel extends FullScreenYCenteredPanel {
     private class GameListViewerButtonListener implements ActionListener {
 
         // MODIFIES: this
-        // EFFECTS: returns user to game launcher
+        // EFFECTS: handles buttons on panel
         @Override
         public void actionPerformed(ActionEvent e) {
             if (e.getSource().equals(back)) {
                 removeSelf();
-                parentPlayer.add(new GameLauncherPanel(parentPlayer));
-                parentPlayer.refresh();
+                parentPlayer.setLauncherTo(new GameLauncherPanel(parentPlayer));
             } else if (e.getSource().equals(remove)) {
                 handleRemove();
                 removeSelf();
-                parentPlayer.add(new GameListViewerPanel(parentPlayer));
-                parentPlayer.refresh();
+                parentPlayer.setLauncherTo(new GameListViewerPanel(parentPlayer));
             } else if (e.getSource().equals(playButton)) {
                 try {
                     playSelectedGame();
