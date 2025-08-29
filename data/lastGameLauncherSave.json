@@ -1,588 +1,103 @@
-{"gameList": [
-    {
-        "playerTwo": {
-            "shipBoard": {
-                "sunkShips": [],
-                "remainingShips": [
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 7,
-                                "y": 1
-                            },
-                            {
-                                "x": 8,
-                                "y": 1
-                            }
-                        ],
-                        "name": "Destroyer"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 3,
-                                "y": 3
-                            },
-                            {
-                                "x": 4,
-                                "y": 3
-                            },
-                            {
-                                "x": 5,
-                                "y": 3
-                            },
-                            {
-                                "x": 6,
-                                "y": 3
-                            }
-                        ],
-                        "name": "Battleship"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 4,
-                                "y": 5
-                            },
-                            {
-                                "x": 4,
-                                "y": 6
-                            },
-                            {
-                                "x": 4,
-                                "y": 7
-                            }
-                        ],
-                        "name": "Cruiser"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 1,
-                                "y": 2
-                            },
-                            {
-                                "x": 1,
-                                "y": 3
-                            },
-                            {
-                                "x": 1,
-                                "y": 4
-                            },
-                            {
-                                "x": 1,
-                                "y": 5
-                            },
-                            {
-                                "x": 1,
-                                "y": 6
-                            }
-                        ],
-                        "name": "Carrier"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 6,
-                                "y": 8
-                            },
-                            {
-                                "x": 7,
-                                "y": 8
-                            },
-                            {
-                                "x": 8,
-                                "y": 8
-                            }
-                        ],
-                        "name": "Submarine"
-                    }
-                ],
-                "board": {"boardArray": [
-                    [
-                        "EMPTY",
-                        "MISS",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "MISS",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ]
-                ]}
-            },
-            "attackBoard": {"board": {"boardArray": [
-                [
-                    "HIT",
-                    "HIT",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "MISS",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "MISS",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ]
-            ]}},
-            "name": "dsjfkl"
-        },
-        "opposingPlayer": 2,
-        "winStatus": "Game Ongoing...",
-        "turnPlayer": 1,
-        "gameStarted": true,
-        "gameFinished": false,
-        "playerOne": {
-            "shipBoard": {
-                "sunkShips": [{
+{"gameList": [{
+    "playerTwo": {
+        "shipBoard": {
+            "sunkShips": [],
+            "remainingShips": [
+                {
                     "occupiedSquares": [
                         {
-                            "x": 0,
-                            "y": 0
+                            "x": 7,
+                            "y": 1
                         },
                         {
-                            "x": 1,
-                            "y": 0
+                            "x": 8,
+                            "y": 1
                         }
                     ],
                     "name": "Destroyer"
-                }],
-                "remainingShips": [
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 3,
-                                "y": 3
-                            },
-                            {
-                                "x": 4,
-                                "y": 3
-                            },
-                            {
-                                "x": 5,
-                                "y": 3
-                            },
-                            {
-                                "x": 6,
-                                "y": 3
-                            }
-                        ],
-                        "name": "Battleship"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 4,
-                                "y": 5
-                            },
-                            {
-                                "x": 4,
-                                "y": 6
-                            },
-                            {
-                                "x": 4,
-                                "y": 7
-                            }
-                        ],
-                        "name": "Cruiser"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 1,
-                                "y": 2
-                            },
-                            {
-                                "x": 1,
-                                "y": 3
-                            },
-                            {
-                                "x": 1,
-                                "y": 4
-                            },
-                            {
-                                "x": 1,
-                                "y": 5
-                            },
-                            {
-                                "x": 1,
-                                "y": 6
-                            }
-                        ],
-                        "name": "Carrier"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 6,
-                                "y": 8
-                            },
-                            {
-                                "x": 7,
-                                "y": 8
-                            },
-                            {
-                                "x": 8,
-                                "y": 8
-                            }
-                        ],
-                        "name": "Submarine"
-                    }
-                ],
-                "board": {"boardArray": [
-                    [
-                        "HIT",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
+                },
+                {
+                    "occupiedSquares": [
+                        {
+                            "x": 3,
+                            "y": 3
+                        },
+                        {
+                            "x": 4,
+                            "y": 3
+                        },
+                        {
+                            "x": 5,
+                            "y": 3
+                        },
+                        {
+                            "x": 6,
+                            "y": 3
+                        }
                     ],
-                    [
-                        "MISS",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
+                    "name": "Battleship"
+                },
+                {
+                    "occupiedSquares": [
+                        {
+                            "x": 4,
+                            "y": 5
+                        },
+                        {
+                            "x": 4,
+                            "y": 6
+                        },
+                        {
+                            "x": 4,
+                            "y": 7
+                        }
                     ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
+                    "name": "Cruiser"
+                },
+                {
+                    "occupiedSquares": [
+                        {
+                            "x": 1,
+                            "y": 2
+                        },
+                        {
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "x": 1,
+                            "y": 4
+                        },
+                        {
+                            "x": 1,
+                            "y": 5
+                        },
+                        {
+                            "x": 1,
+                            "y": 6
+                        }
                     ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
+                    "name": "Carrier"
+                },
+                {
+                    "occupiedSquares": [
+                        {
+                            "x": 6,
+                            "y": 8
+                        },
+                        {
+                            "x": 7,
+                            "y": 8
+                        },
+                        {
+                            "x": 8,
+                            "y": 8
+                        }
                     ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "MISS",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ]
-                ]}
-            },
-            "attackBoard": {"board": {"boardArray": [
-                [
-                    "EMPTY",
-                    "MISS",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
+                    "name": "Submarine"
+                }
+            ],
+            "board": {"boardArray": [
                 [
                     "MISS",
                     "EMPTY",
@@ -603,49 +118,37 @@
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
+                    "SHIP",
+                    "SHIP",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "SHIP",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "MISS",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "HIT",
+                    "EMPTY",
+                    "SHIP",
+                    "SHIP",
+                    "SHIP",
+                    "SHIP",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY"
                 ],
                 [
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
+                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -657,10 +160,34 @@
                 ],
                 [
                     "EMPTY",
+                    "HIT",
+                    "EMPTY",
+                    "EMPTY",
+                    "SHIP",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "HIT",
+                    "EMPTY",
+                    "EMPTY",
+                    "SHIP",
+                    "EMPTY",
+                    "MISS",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "MISS",
+                    "EMPTY",
+                    "EMPTY",
+                    "SHIP",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -674,9 +201,9 @@
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
+                    "SHIP",
+                    "SHIP",
+                    "SHIP",
                     "EMPTY"
                 ],
                 [
@@ -691,585 +218,237 @@
                     "EMPTY",
                     "EMPTY"
                 ]
-            ]}},
-            "name": "coolperson 1"
-        }
-    },
-    {
-        "playerTwo": {
-            "shipBoard": {
-                "sunkShips": [
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 7,
-                                "y": 1
-                            },
-                            {
-                                "x": 8,
-                                "y": 1
-                            }
-                        ],
-                        "name": "Destroyer"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 1,
-                                "y": 2
-                            },
-                            {
-                                "x": 1,
-                                "y": 3
-                            },
-                            {
-                                "x": 1,
-                                "y": 4
-                            },
-                            {
-                                "x": 1,
-                                "y": 5
-                            },
-                            {
-                                "x": 1,
-                                "y": 6
-                            }
-                        ],
-                        "name": "Carrier"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 3,
-                                "y": 3
-                            },
-                            {
-                                "x": 4,
-                                "y": 3
-                            },
-                            {
-                                "x": 5,
-                                "y": 3
-                            },
-                            {
-                                "x": 6,
-                                "y": 3
-                            }
-                        ],
-                        "name": "Battleship"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 6,
-                                "y": 8
-                            },
-                            {
-                                "x": 7,
-                                "y": 8
-                            },
-                            {
-                                "x": 8,
-                                "y": 8
-                            }
-                        ],
-                        "name": "Submarine"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 4,
-                                "y": 5
-                            },
-                            {
-                                "x": 4,
-                                "y": 6
-                            },
-                            {
-                                "x": 4,
-                                "y": 7
-                            }
-                        ],
-                        "name": "Cruiser"
-                    }
-                ],
-                "remainingShips": [],
-                "board": {"boardArray": [
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "HIT",
-                        "HIT",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "HIT",
-                        "EMPTY",
-                        "HIT",
-                        "HIT",
-                        "HIT",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "HIT",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "HIT",
-                        "HIT",
-                        "HIT",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "MISS",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ]
-                ]}
-            },
-            "attackBoard": {"board": {"boardArray": [
-                [
-                    "MISS",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ]
-            ]}},
-            "name": "maria"
+            ]}
         },
-        "opposingPlayer": 2,
-        "winStatus": "corbin has won!",
-        "turnPlayer": 1,
-        "gameStarted": true,
-        "gameFinished": true,
-        "playerOne": {
-            "shipBoard": {
-                "sunkShips": [],
-                "remainingShips": [
+        "attackBoard": {"board": {"boardArray": [
+            [
+                "HIT",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "HIT",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "MISS",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "MISS",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "MISS",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ]
+        ]}},
+        "name": "2"
+    },
+    "opposingPlayer": 1,
+    "winStatus": "Game Ongoing...",
+    "turnPlayer": 2,
+    "gameStarted": true,
+    "gameFinished": false,
+    "playerOne": {
+        "shipBoard": {
+            "sunkShips": [{
+                "occupiedSquares": [
                     {
-                        "occupiedSquares": [
-                            {
-                                "x": 7,
-                                "y": 1
-                            },
-                            {
-                                "x": 8,
-                                "y": 1
-                            }
-                        ],
-                        "name": "Destroyer"
+                        "x": 0,
+                        "y": 0
                     },
                     {
-                        "occupiedSquares": [
-                            {
-                                "x": 3,
-                                "y": 3
-                            },
-                            {
-                                "x": 4,
-                                "y": 3
-                            },
-                            {
-                                "x": 5,
-                                "y": 3
-                            },
-                            {
-                                "x": 6,
-                                "y": 3
-                            }
-                        ],
-                        "name": "Battleship"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 4,
-                                "y": 5
-                            },
-                            {
-                                "x": 4,
-                                "y": 6
-                            },
-                            {
-                                "x": 4,
-                                "y": 7
-                            }
-                        ],
-                        "name": "Cruiser"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 1,
-                                "y": 2
-                            },
-                            {
-                                "x": 1,
-                                "y": 3
-                            },
-                            {
-                                "x": 1,
-                                "y": 4
-                            },
-                            {
-                                "x": 1,
-                                "y": 5
-                            },
-                            {
-                                "x": 1,
-                                "y": 6
-                            }
-                        ],
-                        "name": "Carrier"
-                    },
-                    {
-                        "occupiedSquares": [
-                            {
-                                "x": 6,
-                                "y": 8
-                            },
-                            {
-                                "x": 7,
-                                "y": 8
-                            },
-                            {
-                                "x": 8,
-                                "y": 8
-                            }
-                        ],
-                        "name": "Submarine"
+                        "x": 0,
+                        "y": 1
                     }
                 ],
-                "board": {"boardArray": [
-                    [
-                        "MISS",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
+                "name": "Destroyer"
+            }],
+            "remainingShips": [
+                {
+                    "occupiedSquares": [
+                        {
+                            "x": 3,
+                            "y": 3
+                        },
+                        {
+                            "x": 4,
+                            "y": 3
+                        },
+                        {
+                            "x": 5,
+                            "y": 3
+                        },
+                        {
+                            "x": 6,
+                            "y": 3
+                        }
                     ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY"
+                    "name": "Battleship"
+                },
+                {
+                    "occupiedSquares": [
+                        {
+                            "x": 4,
+                            "y": 5
+                        },
+                        {
+                            "x": 4,
+                            "y": 6
+                        },
+                        {
+                            "x": 4,
+                            "y": 7
+                        }
                     ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
+                    "name": "Cruiser"
+                },
+                {
+                    "occupiedSquares": [
+                        {
+                            "x": 1,
+                            "y": 2
+                        },
+                        {
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "x": 1,
+                            "y": 4
+                        },
+                        {
+                            "x": 1,
+                            "y": 5
+                        },
+                        {
+                            "x": 1,
+                            "y": 6
+                        }
                     ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
+                    "name": "Carrier"
+                },
+                {
+                    "occupiedSquares": [
+                        {
+                            "x": 6,
+                            "y": 8
+                        },
+                        {
+                            "x": 7,
+                            "y": 8
+                        },
+                        {
+                            "x": 8,
+                            "y": 8
+                        }
                     ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "SHIP",
-                        "SHIP",
-                        "SHIP",
-                        "EMPTY"
-                    ],
-                    [
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY",
-                        "EMPTY"
-                    ]
-                ]}
-            },
-            "attackBoard": {"board": {"boardArray": [
+                    "name": "Submarine"
+                }
+            ],
+            "board": {"boardArray": [
                 [
-                    "EMPTY",
+                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -1281,20 +460,8 @@
                     "EMPTY"
                 ],
                 [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
                     "HIT",
-                    "HIT",
-                    "EMPTY"
-                ],
-                [
                     "EMPTY",
-                    "HIT",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -1305,20 +472,8 @@
                     "EMPTY"
                 ],
                 [
-                    "EMPTY",
-                    "HIT",
-                    "EMPTY",
-                    "HIT",
-                    "HIT",
-                    "HIT",
-                    "HIT",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "HIT",
+                    "MISS",
+                    "SHIP",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY",
@@ -1330,66 +485,212 @@
                 ],
                 [
                     "EMPTY",
-                    "HIT",
+                    "SHIP",
                     "EMPTY",
-                    "EMPTY",
-                    "HIT",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "HIT",
-                    "EMPTY",
-                    "EMPTY",
-                    "HIT",
-                    "EMPTY",
-                    "EMPTY",
+                    "SHIP",
+                    "SHIP",
+                    "SHIP",
+                    "SHIP",
                     "EMPTY",
                     "EMPTY",
                     "EMPTY"
                 ],
                 [
                     "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "HIT",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "HIT",
-                    "HIT",
-                    "HIT",
-                    "EMPTY"
-                ],
-                [
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
-                    "EMPTY",
+                    "SHIP",
                     "EMPTY",
                     "MISS",
                     "EMPTY",
                     "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "SHIP",
+                    "EMPTY",
+                    "MISS",
+                    "SHIP",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "SHIP",
+                    "EMPTY",
+                    "EMPTY",
+                    "SHIP",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "SHIP",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "SHIP",
+                    "SHIP",
+                    "SHIP",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
                     "EMPTY"
                 ]
-            ]}},
-            "name": "corbin"
-        }
+            ]}
+        },
+        "attackBoard": {"board": {"boardArray": [
+            [
+                "MISS",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "MISS",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "HIT",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "HIT",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "HIT",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "HIT",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "MISS",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "MISS",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ],
+            [
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY",
+                "EMPTY"
+            ]
+        ]}},
+        "name": "plaeyr1"
     }
-]}
+}]}
